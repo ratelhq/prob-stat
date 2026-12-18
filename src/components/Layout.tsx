@@ -90,7 +90,7 @@ export function Layout() {
   const screens = [<Home />, course, <Exercices />, <Examens />]
 
   return (
-    <div className="relative flex flex-col">
+    <div className="app-shell relative flex flex-col">
       {/* Every screen carries its own sticky header with the switch in it;
           only the not-found page has none, so it keeps the floating one. */}
       {known(pathname) ? null : <ThemeSwitch />}

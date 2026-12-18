@@ -4374,3 +4374,89 @@
     margin-left: -12px;
   }
 }
+
+/* ------------------------------------------------- the dock as a side rail */
+/* From 1024 px the dock leaves the foot of the screen and stands on the right,
+   centred: the same plate, the same five places, the same active state, turned
+   on end. The page keeps clear of it, and the foot no longer reserves the room
+   the bar needed. */
+@media (min-width: 1024px) {
+  .app-shell {
+    padding-right: 116px;
+  }
+
+  .dock {
+    left: auto;
+    right: 20px;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: 76px;
+    height: auto;
+    grid-template-columns: none;
+    grid-template-rows: repeat(5, 62px);
+    padding: 6px 0;
+  }
+
+  .dock[data-hide='true'] {
+    transform: translate(200%, -50%);
+  }
+
+  .dock .plate {
+    border-radius: 30px;
+  }
+
+  /* The bump the blob makes in the goo stands to the left of the rail, not
+     above the bar. */
+  .dock .blob {
+    top: 0;
+    left: -15px;
+  }
+
+  .dock .tab {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dock .lbl {
+    position: static;
+    margin-top: 2px;
+  }
+
+  /* Inside a vertical pill the icon has nowhere to rise: the active tab fills
+     and its label appears, as on the phone, without the lift. */
+  .dock .tab.active svg,
+  .dock .tab.active:active svg {
+    transform: none;
+  }
+
+  .dock .tab:active svg {
+    transform: scale(0.92);
+  }
+
+  .dock-fade {
+    display: none;
+  }
+
+  /* The sommaire opens beside the rail, at the same height. */
+  .sheet {
+    left: auto;
+    right: 116px;
+    top: 50%;
+    bottom: auto;
+    translate: none;
+    transform: translateY(-50%);
+    transform-origin: 100% 50%;
+    max-height: min(660px, calc(100vh - 80px));
+  }
+
+  /* No dock at the foot any more: the pages go back to a normal margin. */
+  .a-page,
+  .ex-page {
+    padding-bottom: 28px;
+  }
+
+  .page-foot {
+    padding-bottom: 2rem;
+  }
+}

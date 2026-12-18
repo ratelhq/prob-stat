@@ -31,6 +31,21 @@ function barHeight(i: number, n: number) {
 
 const LIFT = [-10, -4, -1.5]
 
+/** True from the width where the dock leaves the bottom for the right rail. */
+function useRail() {
+  const [rail, setRail] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches,
+  )
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 1024px)')
+    const on = () => setRail(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+  return rail
+}
+
 export function Dock({
   open,
   onOpen,
@@ -53,13 +68,21 @@ export function Dock({
   const blob = useRef<HTMLSpanElement>(null)
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
   const orb = useRef<HTMLButtonElement>(null)
+  const rail = useRail()
   const cur = sectionIndex(pathname)
   const target = useRef(0)
   target.current = open ? 2 : dockColumn(cur)
 
+  /* The blob travels along the bar: sideways at the foot of the phone, down the
+     rail on a desktop. */
   const centreOf = useCallback(
-    (el: HTMLElement | null) => (el ? el.offsetLeft + el.offsetWidth / 2 - BLOB / 2 : 0),
-    [],
+    (el: HTMLElement | null) =>
+      el
+        ? rail
+          ? el.offsetTop + el.offsetHeight / 2 - BLOB / 2
+          : el.offsetLeft + el.offsetWidth / 2 - BLOB / 2
+        : 0,
+    [rail],
   )
 
   /* Three motions, and the class is only touched when the motion changes, never
@@ -88,8 +111,8 @@ export function Dock({
       b.classList.toggle('drag-anim', next === 'drag')
       mode.current = next
     }
-    b.style.transform = `translateX(${x}px)`
-  }, [])
+    b.style.transform = rail ? `translateY(${x}px)` : `translateX(${x}px)`
+  }, [rail])
 
   const columnCentre = useCallback(
     (column: number) => {
@@ -126,7 +149,7 @@ export function Dock({
   useEffect(() => {
     let last = window.scrollY
     const onScroll = () => {
-      if (open) return
+      if (open || rail) return
       const y = window.scrollY
       const d = y - last
       const max = document.documentElement.scrollHeight - window.innerHeight
@@ -136,7 +159,7 @@ export function Dock({
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
-  }, [open])
+  }, [open, rail])
 
   useEffect(() => {
     setHidden(false)
@@ -212,7 +235,7 @@ export function Dock({
     <>
       <svg className="dock-defs" width="0" height="0" aria-hidden="true">
         <defs>
-          <filter id="dock-goo" x="-10%" y="-90%" width="120%" height="280%" colorInterpolationFilters="sRGB">
+          <filter id="dock-goo" x="-120%" y="-120%" width="340%" height="340%" colorInterpolationFilters="sRGB">
             <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b" />
             <feColorMatrix
               in="b"
@@ -225,7 +248,13 @@ export function Dock({
 
       <div className="dock-fade" data-hide={hidden} aria-hidden="true" />
 
-      <nav className="dock" data-hide={hidden} data-sheet={open} aria-label="Navigation principale">
+      <nav
+        className="dock"
+        data-hide={hidden}
+        data-sheet={open}
+        data-rail={rail ? '' : undefined}
+        aria-label="Navigation principale"
+      >
         <div className="shape">
           <span className="plate" />
           <span className="blob no-anim" ref={blob} />
