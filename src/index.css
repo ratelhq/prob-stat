@@ -957,7 +957,6 @@
 .swipe-viewport {
   position: relative;
   overflow-x: clip;
-  min-height: 50vh;
 }
 
 .swipe-track {
@@ -979,9 +978,10 @@
   padding-bottom: 2rem;
 }
 
-/* The dock is the only navigation at every width, so every page clears it. */
+/* The foot follows the last block with a normal gap; his own 120px below it,
+   and nothing stretches a short page to the height of the window. */
 .page-foot {
-  padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
+  padding-bottom: 120px;
 }
 
 /* ------------------------------------------------------------ exercises */

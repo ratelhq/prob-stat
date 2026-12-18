@@ -41,25 +41,16 @@ export function Layout() {
   const screens = [<Home />, course, <Exercices />, <Examens />]
 
   return (
-    <div className="flex min-h-screen flex-col pt-[72px]">
+    <div className="flex flex-col pt-[72px] pb-[120px]">
       <ThemeSwitch />
 
       {known(pathname) ? (
         <SwipeTrack screens={screens} />
       ) : (
-        <main className="flex-1">
+        <main>
           <NotFound />
         </main>
       )}
-
-      <footer className="mt-20 border-b border-line md:border-b-0">
-        <div className="page-foot mx-auto flex w-full max-w-page flex-col gap-2 px-5 pt-8 text-[0.78rem] text-faint md:flex-row md:items-baseline md:justify-between md:px-8">
-          <p className="m-0">
-            Contenu tiré du cours, des séries de TD et des sujets d’examen du module de Probabilités et statistique.
-          </p>
-          <p className="m-0">Site en construction, section par section.</p>
-        </div>
-      </footer>
 
       <Dock open={sheet} onOpen={() => setSheet(true)} onClose={() => setSheet(false)} />
     </div>

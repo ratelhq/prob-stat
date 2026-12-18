@@ -1,19 +1,14 @@
+import { PageHead } from '../components/PageHead'
 import { exams } from '../data/course'
 
 export function Examens() {
   return (
     <div className="mx-auto w-full max-w-page px-5 md:px-8">
-      <header className="max-w-prose border-b border-line pb-10 pt-12 md:pt-16">
-        <p className="eyebrow m-0">Examens</p>
-        <h1 className="mt-3 font-serif text-[1.72rem] leading-[1.16] tracking-tight md:text-[2.5rem]">
-          Les sujets d’examen
-        </h1>
-        <p className="course mt-5 text-soft">
-          Cinq sujets complets, avec le barème détaillé de chaque question et le corrigé. Ils suivent tous la même
-          ossature : une ou deux questions de probabilité ou de statistique descriptive en ouverture, puis un exercice
-          long de statistique bivariée ou d’estimation, puis des tests.
-        </p>
-      </header>
+      <PageHead
+        className="pb-10"
+        title="Les sujets d’examen"
+        sub="Cinq sujets complets, avec le barème détaillé de chaque question et le corrigé. Ils suivent tous la même ossature : une ou deux questions de probabilité ou de statistique descriptive en ouverture, puis un exercice long de statistique bivariée ou d’estimation, puis des tests."
+      />
 
       <section className="py-10">
         <ol className="m-0 list-none border-t border-line p-0">
