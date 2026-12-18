@@ -162,7 +162,8 @@ sections: [
       {
         num: '3.1',
         title: 'Échantillonnage',
-        status: 'pending',
+        status: 'written',
+        slug: '3-1',
         covers: 'Méthodes de sondage, distribution d’échantillonnage de la moyenne, théorème central limite, Student, proportion, variance.',
       },
       {
