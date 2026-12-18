@@ -143,9 +143,15 @@
 /* His reading text: the serif at 18px on 1.7. */
 .course {
   @apply font-serif text-ink;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.7;
   text-align: left;
+}
+
+@media (min-width: 768px) {
+  .course {
+    font-size: 17px;
+  }
 }
 
 @media (min-width: 768px) {
@@ -1471,17 +1477,23 @@
 .page-title {
   margin: 0;
   font-family: theme(fontFamily.serif);
-  font-size: 32px;
+  font-size: 26px;
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: normal;
+}
+
+@media (min-width: 768px) {
+  .page-title {
+    font-size: 48px;
+  }
 }
 
 /* His body: 18px at line-height 1.7. */
 .page-sub {
   margin: 12px 0 0;
   font-family: theme(fontFamily.serif);
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.7;
   color: rgb(var(--ink-soft));
 }
@@ -1684,7 +1696,7 @@
   margin: 0;
   font-family: theme(fontFamily.serif);
   font-weight: 500;
-  font-size: 22px;
+  font-size: 19px;
   line-height: 1.2;
   color: var(--d-ink);
 }
@@ -1692,7 +1704,7 @@
 .sheet-count {
   font-family: theme(fontFamily.sans);
   font-weight: 600;
-  font-size: 12px;
+  font-size: 11px;
   color: var(--d-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -1788,7 +1800,7 @@
   display: block;
   font-family: theme(fontFamily.serif);
   font-weight: 500;
-  font-size: 26px;
+  font-size: 20px;
   line-height: 1.2;
   margin-top: 5px;
   color: var(--d-ink);
