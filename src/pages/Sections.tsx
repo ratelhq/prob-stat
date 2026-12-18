@@ -12,11 +12,11 @@ function Head({ num, title, lead }: { num: string; title: string; lead: React.Re
 }
 
 function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="mt-12 font-serif text-[1.35rem] leading-tight md:text-[1.7rem]">{children}</h2>
+  return <h2 className="mt-14 font-serif text-[1.35rem] leading-tight md:mt-16 md:text-[1.7rem]">{children}</h2>
 }
 
 function H3({ children }: { children: React.ReactNode }) {
-  return <h3 className="mt-9 font-serif text-[1.15rem] leading-snug md:text-[1.25rem]">{children}</h3>
+  return <h3 className="mt-10 font-serif text-[1.15rem] leading-snug md:text-[1.25rem]">{children}</h3>
 }
 
 function Def({ children }: { children: React.ReactNode }) {

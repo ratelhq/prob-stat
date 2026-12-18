@@ -387,7 +387,7 @@ export function Section11() {
         </article>
 
         <aside className="hidden lg:block">
-          <nav className="sticky top-24 mt-16 border-t border-line pt-4">
+          <nav className="mt-16 border-t border-line pt-4">
             <p className="eyebrow m-0">Sur cette page</p>
             <ul className="mt-3 list-none space-y-2 p-0">
               {toc.map((t) => (

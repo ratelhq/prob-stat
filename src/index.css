@@ -190,6 +190,11 @@
 
 .katex-display {
   margin: 0;
+  /* A long line scrolls inside its own box rather than pushing the page: the
+     blocks that already sit in .formula-body do this, the bare ones did not. */
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .formula {
