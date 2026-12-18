@@ -214,19 +214,22 @@ sections: [
       {
         num: '4.3',
         title: 'Test d’indépendance du khi-deux',
-        status: 'pending',
+        status: 'written',
+        slug: '4-3',
         covers: 'Deux variables qualitatives, tableau de contingence, conditions de validité.',
       },
       {
         num: '4.4',
         title: 'Tests d’homogénéité',
-        status: 'pending',
+        status: 'written',
+        slug: '4-4',
         covers: 'Comparaison de deux proportions, de deux variances, de deux moyennes.',
       },
       {
         num: '4.5',
         title: 'Test de normalité de Shapiro et Wilk',
-        status: 'pending',
+        status: 'written',
+        slug: '4-5',
         covers: 'Petits échantillons, coefficients de la table, statistique W.',
       },
       {

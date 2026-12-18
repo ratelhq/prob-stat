@@ -6,7 +6,7 @@ import { Examens } from '../pages/Examens'
 import { Section21, Section22, Section23, Section24 } from '../pages/Chapter2'
 import { Section31, Section32 } from '../pages/Chapter3'
 import { Section33 } from '../pages/Chapter3Exercises'
-import { Section41, Section42 } from '../pages/Chapter4'
+import { Section41, Section42, Section43, Section44, Section45 } from '../pages/Chapter4'
 import { Exercices } from '../pages/Exercices'
 import { Home } from '../pages/Home'
 import { NotFound } from '../pages/NotFound'
@@ -79,6 +79,9 @@ export function Layout() {
     '3-3': <Section33 />,
     '4-1': <Section41 />,
     '4-2': <Section42 />,
+    '4-3': <Section43 />,
+    '4-4': <Section44 />,
+    '4-5': <Section45 />,
   }
   const course = section ? written[section] : pathname.startsWith('/cours') ? <Course /> : <ChapterPage slug={slug} />
   const screens = [<Home />, course, <Exercices />, <Examens />]
