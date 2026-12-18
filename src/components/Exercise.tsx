@@ -17,26 +17,42 @@ export function Note({ children }: { children: React.ReactNode }) {
   return <div className="course mt-6 border-l border-line pl-4 text-[0.95rem] text-soft">{children}</div>
 }
 
+/**
+ * The question is set on one line at phone width. Its size is derived from its
+ * length so a long question shrinks instead of wrapping, with a floor that
+ * keeps it readable and a ceiling that keeps it a headline on a wide screen.
+ */
+function titleSize(title: string) {
+  const n = title.length
+  return Math.max(13.5, Math.min(17, Math.round((735 / n) * 10) / 10))
+}
+
 export function Exercise({ data }: { data: ExerciseData }) {
   const [open, setOpen] = useState(false)
   const [hint, setHint] = useState(false)
   const id = useId()
 
   return (
-    <article className="border-t border-line py-9 first:border-t-0 first:pt-0">
-      <header className="flex items-baseline gap-4 md:gap-5">
-        <span className="font-serif text-[1.3rem] leading-none tabular-nums text-accent md:text-[1.45rem]">
-          {String(data.n).padStart(2, '0')}
-        </span>
-        <div className="min-w-0">
-          <span className="ex-level">{data.level}</span>
-          <h3 className="ex-title mt-1.5 font-serif text-[1.18rem] leading-snug md:text-[1.3rem]">{data.title}</h3>
-        </div>
-      </header>
+    <article className="ex">
+      {/* One unit: the number and the level ride a single rule above the
+          question, the actions sit under the statement. The question is the
+          only thing the eye has to find. */}
+      <div className="flex items-center gap-3">
+        <span className="ex-num">{String(data.n).padStart(2, '0')}</span>
+        <span className="ex-level">{data.level}</span>
+        <span className="h-px flex-1 bg-line" aria-hidden="true" />
+      </div>
 
-      <div className="course mt-5 text-[1.02rem] md:pl-16">{data.statement}</div>
+      <h3
+        className="ex-title mt-4 font-serif text-ink"
+        style={{ '--ex-fs': `${titleSize(data.title)}px` } as React.CSSProperties}
+      >
+        {data.title}
+      </h3>
 
-      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 md:pl-16">
+      <div className="course ex-statement mt-3">{data.statement}</div>
+
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
         {data.hint ? (
           <button
             type="button"
@@ -54,7 +70,7 @@ export function Exercise({ data }: { data: ExerciseData }) {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={id}
-          className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-1.5 text-[0.82rem] text-ink transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex items-center gap-2 text-[0.82rem] text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
         >
           <span>{open ? 'Masquer la réponse' : 'Voir la réponse'}</span>
           <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }} aria-hidden="true">
@@ -72,7 +88,7 @@ export function Exercise({ data }: { data: ExerciseData }) {
             transition={{ duration: 0.22, ease: 'easeOut' }}
             className="overflow-hidden"
           >
-            <div className="course mt-4 border-l border-line pl-4 text-[0.98rem] text-soft md:ml-16">{data.hint}</div>
+            <div className="course mt-4 border-l border-line pl-4 text-[0.98rem] text-soft">{data.hint}</div>
           </motion.div>
         ) : null}
       </AnimatePresence>
@@ -87,7 +103,7 @@ export function Exercise({ data }: { data: ExerciseData }) {
             transition={{ duration: 0.32, ease: [0.22, 0.61, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="mt-7 border-t border-line pt-6 md:pl-16">{data.answer}</div>
+            <div className="mt-7 border-t border-line pt-6">{data.answer}</div>
           </motion.div>
         ) : null}
       </AnimatePresence>

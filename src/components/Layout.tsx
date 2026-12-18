@@ -19,6 +19,7 @@ const destinations = [
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [sheetOpen, setSheetOpen] = useState(false)
+  const [fabVisible, setFabVisible] = useState(true)
   const location = useLocation()
   const currentSection = location.pathname
     .split('/')
@@ -30,6 +31,30 @@ export function Layout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setSheetOpen(false)
   }, [location.pathname])
+
+  /* The phone control is a helper, not furniture: it stays out of the way
+     while the reader moves down the page, and only comes back when they
+     scroll back up. It never sits over a line of prose while they read. */
+  useEffect(() => {
+    let lastY = window.scrollY
+    let timer: number | undefined
+    const onScroll = () => {
+      const y = window.scrollY
+      if (y > lastY + 6) {
+        setFabVisible(false)
+      } else if (y < lastY - 6) {
+        setFabVisible(true)
+        window.clearTimeout(timer)
+        timer = window.setTimeout(() => setFabVisible(false), 2400)
+      }
+      lastY = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.clearTimeout(timer)
+    }
+  }, [])
 
   useEffect(() => {
     document.body.style.overflow = sheetOpen ? 'hidden' : ''
@@ -97,6 +122,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           onClick={() => setSheetOpen(true)}
           aria-expanded={sheetOpen}
           aria-label="Ouvrir le sommaire"
+          data-visible={fabVisible}
           className="fab fixed z-40 md:hidden"
         >
           {currentSection ? (

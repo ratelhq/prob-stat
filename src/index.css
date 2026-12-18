@@ -235,18 +235,66 @@
   border-color: rgb(var(--line));
 }
 
-/* Exercise block: the level label reads comfortably, and the question never
-   hyphenates and never leaves a short orphan line. */
+/* Exercise block. One composed unit: a numbered rule above, the question as
+   the headline, the statement under it, the actions last. The question is set
+   on a single line at phone width; its size comes from its length. */
+.ex {
+  border-top: 1px solid rgb(var(--line));
+  padding-top: 2.4rem;
+  padding-bottom: 2.4rem;
+}
+
+.ex:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.ex-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85rem;
+  height: 1.85rem;
+  padding: 0 0.35rem;
+  border: 1px solid rgb(var(--accent) / 0.35);
+  border-radius: 0.4rem;
+  font-family: theme(fontFamily.serif);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: rgb(var(--accent));
+}
+
 .ex-level {
-  @apply font-sans text-[0.8rem] uppercase tracking-[0.14em] text-soft;
+  @apply font-sans uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: rgb(var(--ink-soft));
 }
 
 .ex-title {
+  font-size: var(--ex-fs, 1.05rem);
+  line-height: 1.22;
+  letter-spacing: -0.005em;
   hyphens: none;
   -webkit-hyphens: none;
+  white-space: nowrap;
   text-wrap: balance;
-  word-break: keep-all;
-  overflow-wrap: break-word;
+}
+
+.ex-statement {
+  font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  .ex-title {
+    font-size: 1.32rem;
+    white-space: normal;
+  }
+
+  .ex-statement {
+    font-size: 1.02rem;
+  }
 }
 
 /* Small caps label used for section numbers and eyebrows. */
@@ -281,6 +329,7 @@
 /* One small control, low and to the right, where the thumb is. Nothing else
    sits along the bottom of the page. */
 .fab {
+  transition: opacity 0.18s ease, transform 0.18s ease;
   right: 1rem;
   bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
   display: flex;
@@ -295,6 +344,12 @@
   backdrop-filter: blur(6px);
   box-shadow: 0 6px 20px -14px rgba(26, 25, 20, 0.45);
   transition: color 160ms ease, border-color 160ms ease;
+}
+
+.fab[data-visible='false'] {
+  opacity: 0;
+  transform: translateY(0.4rem) scale(0.94);
+  pointer-events: none;
 }
 
 .fab:hover,
