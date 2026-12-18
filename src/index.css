@@ -2929,7 +2929,7 @@
   display: block;
   height: 3px;
   border-radius: 2px;
-  background: rgb(var(--brand-tint));
+  background: rgb(var(--line));
 }
 
 .ms i:nth-child(1) {
