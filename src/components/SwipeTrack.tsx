@@ -134,22 +134,17 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
           next = dx < 0 ? Math.min(SECTIONS.length - 1, cur + 1) : Math.max(0, cur - 1)
         }
         if (next !== cur) {
-          /* A swipe has already carried part of the distance, so the settle is
-             scaled to what is left: 220ms when the finger did nearly all of it,
-             320ms when it did almost nothing, and the blob takes the same
-             duration and curve so the two come to rest on the same frame. */
-          const left = Math.min(1, Math.max(0, 1 - Math.abs(dx) / w))
-          const dur = Math.round(220 + 100 * left)
+          /* His timings, nothing scaled: the panel travels on .45s and the blob
+             on its own .6s, each with his curve, so the release reads as one
+             slow move instead of a fast snap. */
           dock.setActive(next)
-          dock.setCommit(dur)
-          window.setTimeout(() => dock.setCommit(null), dur + 60)
-          dock.setBlobAt(dock.columnCentre(dockColumn(next)), 'commit', dur)
-          animate(x, -next * w, { duration: dur / 1000, ease: [0.22, 1, 0.36, 1] }).then(() => {
+          dock.setBlobAt(dock.columnCentre(dockColumn(next)), 'settle')
+          animate(x, -next * w, { duration: 0.45, ease: [0.22, 1, 0.36, 1] }).then(() => {
             navigate(SECTIONS[next].path)
           })
         } else {
           dock.setActive(null)
-          animate(x, -cur * w, { duration: 0.35, ease: [0.22, 1, 0.36, 1] })
+          animate(x, -cur * w, { duration: 0.45, ease: [0.22, 1, 0.36, 1] })
           dock.setBlobAt(dock.columnCentre(dockColumn(cur)), 'settle')
           setHeight(screensRef.current[cur]?.offsetHeight ?? null)
         }

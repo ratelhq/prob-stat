@@ -47,7 +47,6 @@ export function Dock({
   /* The tab the blob is nearest to while a finger is down; null when nothing
      is being dragged, and the route decides as usual. */
   const [liveActive, setLiveActive] = useState<number | null>(null)
-  const [commitMs, setCommitMs] = useState<number | null>(null)
   const [capIn, setCapIn] = useState(0)
   const hist = useRef<HTMLDivElement>(null)
   const scrubbing = useRef(false)
@@ -93,19 +92,14 @@ export function Dock({
     b.style.transform = `translateX(${x}px)`
   }, [])
 
-  const setDisc = useCallback((x: number, dur = 0) => {
+  /* The disc moves on its own .6s curve from the stylesheet: 'animate' only
+     decides whether that transition is live or the move is placed. */
+  const setDisc = useCallback((x: number, animate = false) => {
     const d = disc.current
     if (!d) return
-    if (dur) {
-      d.classList.remove('no-anim')
-      d.style.transitionDuration = `${dur}ms`
-      d.style.transitionTimingFunction = 'cubic-bezier(0.3, 1.45, 0.5, 1)'
-    } else {
-      d.classList.add('no-anim')
-      d.style.transitionDuration = ''
-    }
+    d.classList.toggle('no-anim', !animate)
     d.style.transform = `translateX(${x + 7}px)`
-    if (!dur) {
+    if (!animate) {
       void d.offsetWidth
       d.classList.remove('no-anim')
     }
@@ -124,7 +118,6 @@ export function Dock({
     dock.columnCentre = columnCentre
     dock.isSheetOpen = () => open
     dock.setActive = setLiveActive
-    dock.setCommit = setCommitMs
   }, [setBlob, columnCentre, open])
 
   // The page changed: the blob re-seats on the tab that is now current.
@@ -138,7 +131,7 @@ export function Dock({
   const seated = useRef(false)
   useEffect(() => {
     const col = open ? 2 : dockColumn(liveActive ?? cur)
-    setDisc(columnCentre(col), seated.current ? 200 : 0)
+    setDisc(columnCentre(col), seated.current)
     seated.current = true
   }, [cur, open, liveActive, setDisc, columnCentre])
 
@@ -228,7 +221,7 @@ export function Dock({
     const path = SECTIONS[index].path
     if (path === pathname) {
       setBlob(columnCentre(dockColumn(index)), 'settle')
-      setDisc(columnCentre(dockColumn(index)), 200)
+      setDisc(columnCentre(dockColumn(index)), true)
       return
     }
     try {
@@ -262,8 +255,6 @@ export function Dock({
         className="dock"
         data-hide={hidden}
         data-sheet={open}
-        data-commit={commitMs !== null ? 'true' : undefined}
-        style={commitMs !== null ? ({ '--commit': `${commitMs}ms` } as React.CSSProperties) : undefined}
         aria-label="Navigation principale"
       >
         <div className="dock-shape">
@@ -457,9 +448,7 @@ export function Dock({
 
               <div className="sheet-cap" key={capIn} data-in="true">
                 <div className="sheet-cap-text">
-                  <small>
-                    Chapitre {sections[sel].chapterN} · {sections[sel].chapterTitle}
-                  </small>
+                  <small>Ch. {sections[sel].chapterN} · {sections[sel].chapterTitle}</small>
                   <b>{sections[sel].title}</b>
                 </div>
                 <button type="button" className="sheet-go" onClick={commit} aria-label="Ouvrir la section">
