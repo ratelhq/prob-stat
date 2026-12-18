@@ -1141,11 +1141,11 @@
 
 .ex-head {
   display: grid;
-  grid-template-columns: 44px 1fr auto;
-  align-items: start;
-  column-gap: 6px;
+  grid-template-columns: 88px 1fr auto 28px;
+  align-items: center;
+  column-gap: 16px;
   width: 100%;
-  padding: 22px 0 20px;
+  padding: 28px 0;
   background: none;
   border: 0;
   color: inherit;
@@ -1161,12 +1161,14 @@
 
 .ex-num {
   font-family: theme(fontFamily.serif);
-  font-weight: 300;
-  font-size: 44px;
-  line-height: 0.9;
-  color: rgb(var(--ink-faint));
+  font-size: clamp(3rem, 8vw, 4.2rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgb(var(--ink));
   font-variant-numeric: lining-nums;
-  transition: color 0.3s var(--ease);
+  transition:
+    color 0.5s var(--ease),
+    transform 0.5s var(--ease);
 }
 
 .ex-head:hover .ex-num {
@@ -1179,45 +1181,42 @@
 
 .ex-title {
   font-family: theme(fontFamily.serif);
-  font-size: 19px;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.005em;
-  text-wrap: balance;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 .ex-tag {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: 0;
+  gap: 6px;
+  padding: 6px 12px 6px 10px;
+  background: rgb(var(--brand-tint));
+  border: 1px solid rgb(var(--edge));
+  border-radius: 999px;
   font-family: theme(fontFamily.sans);
-  font-size: 12.5px;
+  font-size: 0.78rem;
   font-weight: 500;
   white-space: nowrap;
-  color: rgb(var(--ink-soft));
+  color: rgb(var(--ink));
 }
 
 .ex-tag i {
-  width: 4px;
-  height: 12px;
-  border: 0;
-  border-radius: 2px;
-  background: rgb(var(--line));
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
   transition: transform 0.4s var(--ease);
 }
 
 .ex-tag[data-level='1'] i:nth-child(-n + 1),
 .ex-tag[data-level='2'] i:nth-child(-n + 2),
 .ex-tag[data-level='3'] i:nth-child(-n + 3) {
-  background: rgb(var(--green));
+  background: currentColor;
 }
 
 .ex-tag span {
-  margin-left: 7px;
+  margin-left: 4px;
 }
 
 .ex-head:hover .ex-tag i {
@@ -1225,7 +1224,9 @@
 }
 
 .ex-icon {
-  display: none;
+  position: relative;
+  width: 22px;
+  height: 22px;
 }
 
 .ex-icon::before,
@@ -1432,6 +1433,28 @@
   margin-top: 28px;
 }
 
+/* His answer type, not ours: the steps are .95rem on 1.6 in the muted ink, the
+   mathematics inside them is ink, and no block carries a size or an offset of
+   its own. */
+.ex-answer .ex-step,
+.ex-answer .ex-step p,
+.ex-answer .course,
+.ex-answer .course p {
+  margin: 0;
+  font-family: theme(fontFamily.sans);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgb(var(--ink-soft));
+}
+
+.ex-answer .ex-step + .ex-step {
+  margin-top: 0.9rem;
+}
+
+.ex-answer .katex {
+  color: rgb(var(--ink));
+}
+
 .ex-step {
   margin: 0;
   color: rgb(var(--ink-soft));
@@ -1512,15 +1535,33 @@
 }
 
 @media (max-width: 620px) {
-  /* His row on a phone: the number in the margin, the title beside it, the
-     level at the right of the first line. */
+  /* His row on a phone: the number, then the title, then the tag and the
+     plus on the same line. */
   .ex-head {
-    padding: 22px 0 20px;
+    grid-template-columns: auto 1fr 28px;
+    grid-template-areas:
+      'num . icon'
+      'title title title'
+      'tag tag tag';
+    row-gap: 10px;
+    padding: 22px 0;
+  }
+
+  .ex-num {
+    grid-area: num;
+  }
+
+  .ex-title {
+    grid-area: title;
   }
 
   .ex-tag {
-    justify-self: end;
-    margin-top: 5px;
+    grid-area: tag;
+    justify-self: start;
+  }
+
+  .ex-icon {
+    grid-area: icon;
   }
 
   .ex-body {
@@ -2430,18 +2471,29 @@
   color: var(--a-faint);
 }
 
+/* A group never runs into the exercises above it: clear space, then the
+   hairline, then its exercises. One line per boundary, never two. */
+.ex-group {
+  margin-top: 40px;
+}
+
+.a-chaprow + .ex-group {
+  margin-top: 26px;
+}
+
 .ex-grouphead {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding: 18px 0 6px;
+  padding: 0 0 10px;
   font: 600 12.5px/1.3 theme(fontFamily.sans);
   color: var(--a-muted);
 }
 
 .ex-group .exercise-list {
   border-top: 1px solid var(--a-line);
+  border-bottom: 0;
 }
 
 .a-examrow {
