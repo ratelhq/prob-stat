@@ -16,8 +16,9 @@ export function fitFormulas(root: ParentNode = document, floor = 13) {
     if (!available) return
     const body = block.querySelector<HTMLElement>('.formula-body') ?? block
     /* The block may scroll through its own body: the width to compare is the
-       widest of the two. */
-    const tooWide = () => Math.max(block.scrollWidth, body.scrollWidth) > available + 1
+       body's own, which is the block minus its padding. */
+    const room = body.clientWidth || available
+    const tooWide = () => Math.max(block.scrollWidth, body.scrollWidth) > Math.min(available, room) + 1
     math.style.fontSize = ''
     let size = parseFloat(getComputedStyle(math).fontSize) || 16
     let steps = 0
