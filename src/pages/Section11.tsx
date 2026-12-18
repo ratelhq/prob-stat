@@ -42,7 +42,7 @@ export function Section11() {
           <Link to="/chapitre/1">Chapitre 1</Link>
         </nav>
       </ScreenHeader>
-      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-16">
+      <div className="pt-5 lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-16">
         <article className="min-w-0">
           <PageHead
             title="1.1 Rappels sur le dénombrement"

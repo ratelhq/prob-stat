@@ -2305,10 +2305,9 @@
 }
 
 .a-page {
-  /* The sticky header sits above the content in the flow, so the page needs no
-     top padding of its own; the previous/next row below carries the clearance
-     for the dock. */
-  padding-top: 0;
+  /* The sticky header sits above the content in the flow; this is the air
+     between its hairline and the first line of the page. */
+  padding-top: 20px;
   padding-bottom: 0;
 }
 

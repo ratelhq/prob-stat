@@ -56,7 +56,7 @@ function Page({ children }: { children: React.ReactNode }) {
           <Link to="/chapitre/1">Chapitre 1</Link>
         </nav>
       </ScreenHeader>
-      <article className="course max-w-prose">{children}</article>
+      <article className="course max-w-prose pt-5">{children}</article>
     </div>
   )
 }

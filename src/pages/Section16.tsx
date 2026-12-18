@@ -16,6 +16,7 @@ export function Section16() {
           <Link to="/chapitre/1">Chapitre 1</Link>
         </nav>
       </ScreenHeader>
+      <div className="pt-5">
       <PageHead
         rule={false}
         className="pb-12"
@@ -23,9 +24,10 @@ export function Section16() {
         sub="Les exercices du chapitre, avec un indice et une réponse rédigée pas à pas : les trois questions de l’urne du cours, puis les neuf exercices de fin de chapitre."
       />
 
-      <section className="py-8">
-        <ExerciseList items={[...exercises, ...chapterExercises]} />
-      </section>
+        <section className="py-8">
+          <ExerciseList items={[...exercises, ...chapterExercises]} />
+        </section>
+      </div>
     </div>
   )
 }

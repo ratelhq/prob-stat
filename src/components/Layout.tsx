@@ -9,6 +9,7 @@ import { NotFound } from '../pages/NotFound'
 import { Section11 } from '../pages/Section11'
 import { Section12, Section13, Section14, Section15 } from '../pages/Sections'
 import { Section16 } from '../pages/Section16'
+import { fitFormulas } from '../lib/fitmath'
 import { markRead } from '../lib/progress'
 import { Dock } from './Dock'
 import { SwipeTrack } from './SwipeTrack'
@@ -31,6 +32,27 @@ export function Layout() {
     /* Opening a section is what counts as reading it. */
     const opened = pathname.match(/^\/chapitre\/[^/]+\/([^/]+)$/)?.[1]
     if (opened) markRead(opened)
+  }, [pathname])
+
+  /* Every display formula is fitted to its column: on arrival, when the fonts
+     land, on resize, and after a click (an exercise panel opening). */
+  useEffect(() => {
+    let raf = 0
+    const fit = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => fitFormulas())
+    }
+    fit()
+    const timers = [window.setTimeout(fit, 120), window.setTimeout(fit, 450)]
+    window.addEventListener('resize', fit)
+    document.addEventListener('click', fit)
+    document.fonts?.ready.then(fit).catch(() => {})
+    return () => {
+      cancelAnimationFrame(raf)
+      timers.forEach((t) => window.clearTimeout(t))
+      window.removeEventListener('resize', fit)
+      document.removeEventListener('click', fit)
+    }
   }, [pathname])
 
   const slug = pathname.match(/^\/chapitre\/([^/]+)/)?.[1] ?? '1'
