@@ -984,10 +984,6 @@
   border-top: 1px solid rgb(var(--line));
 }
 
-.ex:first-child {
-  border-top: 0;
-}
-
 .ex-head {
   display: grid;
   grid-template-columns: 88px 1fr auto 28px;
@@ -1028,7 +1024,7 @@
 }
 
 .ex-title {
-  font-family: theme(fontFamily.serif);
+  font-family: 'Instrument Serif', theme(fontFamily.serif);
   font-size: clamp(1.5rem, 4vw, 2rem);
   line-height: 1.15;
   letter-spacing: -0.01em;
@@ -1281,7 +1277,7 @@
 }
 
 .ex-step {
-  margin: 0 0 14px;
+  margin: 0;
   color: rgb(var(--ink-soft));
   font-size: 0.95rem;
   line-height: 1.6;
@@ -1297,9 +1293,6 @@
   margin: 0;
 }
 
-.ex-step:last-of-type {
-  margin-bottom: 0;
-}
 
 .ex-step .katex {
   color: rgb(var(--ink));
@@ -1330,6 +1323,10 @@
   display: none;
 }
 
+.ex-final .ex-label {
+  margin-bottom: 0;
+}
+
 .ex-final .formula {
   padding: 20px 18px;
   margin-top: 10px;
@@ -1341,12 +1338,7 @@
 }
 
 .ex-final-sentence {
-  margin: 12px 0 0;
-  font-family: theme(fontFamily.sans);
-  font-size: 0.92rem;
-  line-height: 1.6;
-  color: rgb(var(--ink-soft));
-  max-width: none;
+  margin-top: 12px;
 }
 
 @media (max-width: 620px) {

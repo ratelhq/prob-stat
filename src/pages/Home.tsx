@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { chapters, totalSections, writtenSections, exerciseSets, exams } from '../data/course'
+import { Mark } from '../components/Marks'
 
 const fade = {
   initial: { opacity: 0, y: 8 },
@@ -13,7 +14,14 @@ export function Home() {
     <div className="mx-auto w-full max-w-page px-5 md:px-8">
       <section className="grid gap-12 border-b border-line pb-14 pt-14 md:pb-20 md:pt-24 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
         <div>
-          <motion.p {...fade} transition={{ duration: 0.4 }} className="eyebrow m-0">
+          <motion.div {...fade} transition={{ duration: 0.4 }} className="flex items-center gap-3">
+            <span className="top-mark">
+              <Mark size={22} />
+            </span>
+            <span className="top-name">Probabilités &amp; Statistique</span>
+          </motion.div>
+
+          <motion.p {...fade} transition={{ duration: 0.4, delay: 0.02 }} className="eyebrow m-0 mt-6">
             Cours et exercices · du début à l’examen
           </motion.p>
 

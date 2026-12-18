@@ -137,7 +137,9 @@ export function Exercise({ data }: { data: ExerciseData }) {
                     <div className="ex-final">
                       <span className="ex-label">Réponse</span>
                       <Formula>{data.result.value}</Formula>
-                      <p className="ex-final-sentence">{data.result.sentence}</p>
+                      <p className="ex-step ex-final-sentence" style={{ '--i': steps.length } as React.CSSProperties}>
+                        {data.result.sentence}
+                      </p>
                     </div>
                   ) : null}
                 </div>

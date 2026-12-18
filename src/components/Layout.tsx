@@ -9,7 +9,6 @@ import { Section11 } from '../pages/Section11'
 import { Section12, Section13, Section14, Section15 } from '../pages/Sections'
 import { Section16 } from '../pages/Section16'
 import { Dock } from './Dock'
-import { Mark } from './Marks'
 import { SwipeTrack } from './SwipeTrack'
 import { ThemeSwitch } from './ThemeSwitch'
 
@@ -64,13 +63,6 @@ export function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="top-bar">
-        <Link to="/" className="top-logo" aria-label="Probabilités et statistique, accueil">
-          <span className="top-mark">
-            <Mark size={22} />
-          </span>
-          <span className="top-name">Probabilités &amp; Statistique</span>
-        </Link>
-
         <nav className="top-nav" aria-label="Sections du cours">
           {navItems.map((item) => {
             const on = item.match(pathname)
