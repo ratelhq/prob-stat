@@ -3,6 +3,7 @@ import { ScreenHeader } from '../components/ScreenHeader'
 import { chapters } from '../data/course'
 import { chapterExercises } from '../data/chapterExercises'
 import { exercises as section11 } from './Section11Exercises'
+import { chapter3Exercises } from '../data/chapter3Exercises'
 import type { ExerciseData } from '../components/Exercise'
 import { Formula } from '../lib/math'
 import { Children, isValidElement, type ReactNode } from 'react'
@@ -12,7 +13,7 @@ import { Children, isValidElement, type ReactNode } from 'react'
    on the statement, a hint and the worked answer step by step. The data is
    ours: twelve exercises, three in 1.1 and nine in 1.6. */
 
-const all: ExerciseData[] = [...section11, ...chapterExercises]
+const all: ExerciseData[] = [...section11, ...chapterExercises, ...chapter3Exercises]
 const LEVELS = ['Facile', 'Moyen', 'Difficile']
 const PLURAL = ['faciles', 'moyens', 'difficiles']
 const SINGLE = ['facile', 'moyen', 'difficile']

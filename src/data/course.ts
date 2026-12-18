@@ -176,7 +176,8 @@ sections: [
       {
         num: '3.3',
         title: 'Exercices du chapitre 3',
-        status: 'pending',
+        status: 'written',
+        slug: '3-3',
         covers: 'Sept exercices, la série « Échantillonnage et estimation ».',
       },
     ],
