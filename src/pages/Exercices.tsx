@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ScreenHeader } from '../components/ScreenHeader'
+import { SectionNav } from '../components/SectionNav'
 import { chapters } from '../data/course'
 import { chapterExercises } from '../data/chapterExercises'
 import { exercises as section11 } from './Section11Exercises'
@@ -132,7 +133,6 @@ export function Exercices() {
   const sectionsWith = new Set(all.map((x) => x.section)).size
 
   const list = ofSection(cur)
-  const chapterOf = (id: string) => chapters[Number(id.split('.')[0]) - 1]
   const ix = order.indexOf(cur)
 
   const go = (id: string) => {
@@ -190,53 +190,16 @@ export function Exercices() {
         </div>
       </div>
 
-      <nav className="ex-strip" aria-label="Sections" ref={strip}>
-        {groups.map((g) => (
-          <div className={chapterOf(cur).n === g.c ? 'ex-grp on' : 'ex-grp'} key={g.c}>
-            <span className="ex-gl">
-              Ch. {g.c} · {g.name}
-            </span>
-            <div className="ex-track">
-              {g.ids.map((id) => {
-                const has = ofSection(id).length > 0
-                const on = id === cur
-                return (
-                  <button
-                    type="button"
-                    key={id}
-                    ref={(el) => {
-                      chips.current[id] = el
-                    }}
-                    className={`ex-chip${has ? ' has' : ''}${on ? ' on' : ''}`}
-                    aria-label={`Section ${id}`}
-                    aria-current={on ? 'true' : undefined}
-                    onClick={() => go(id)}
-                  >
-                    {id}
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-        ))}
-      </nav>
-
-      <header className="ex-sec">
-        <div className="ex-big">{cur}</div>
-        <div>
-          <small>
-            Chapitre {chapterOf(cur).n} · {chapterOf(cur).title}
-          </small>
-          <h2>{titles[cur] ?? `Section ${cur}`}</h2>
-        </div>
-      </header>
+      <SectionNav
+        chapters={groups}
+        current={cur}
+        count={(id) => ofSection(id).length}
+        title={(id) => titles[id] ?? `Section ${id}`}
+        onPick={go}
+      />
 
       <div className="ex-subrow">
-        <p className="ex-sub">
-          {list.length
-            ? `${list.length} exercice${list.length > 1 ? 's' : ''} · ${counts(list)}`
-            : 'Aucun exercice pour l’instant'}
-        </p>
+        <p className="ex-sub">{list.length ? counts(list) : ''}</p>
         <div className="ex-nvs">
           <button
             type="button"
