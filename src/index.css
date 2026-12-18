@@ -19,10 +19,8 @@
   --line: 222 222 222;
   /* His --edge: the line on every box, pill and button. Ink is for text. */
   --edge: 14 14 14;
-  /* The brand: olive from his exercises file. Tints, a rule, a link, an
-     outline. Never a large fill. */
-  --accent: 93 116 48;
-  --accent-edge: 69 90 27;
+  /* The brand is the tint and nothing else: his olive, used as a surface
+     behind a selected item, exactly as his exercise tag does. */
   --brand-tint: 233 239 227;
   /* The dock's ladder, mapped by role from the prototype and kept as steps:
      plate = the page itself (his white on white, held only by the shadow),
@@ -58,8 +56,6 @@
   --ink-faint: 110 110 116;
   --line: 38 40 44;
   --edge: 68 70 77;
-  --accent: 168 188 118;
-  --accent-edge: 97 109 68;
   --brand-tint: 45 59 39;
   /* Same three steps on Nuit: plate = page + 13 (he lifts the plate in the
      dark), tint = plate + 15, muted = plate + 83. */
@@ -125,7 +121,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--ink) / 0.55);
+    outline: 2px solid rgb(var(--ink));
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -409,7 +405,7 @@
   }
 
   .top-nav a[aria-current='page'] {
-    color: rgb(var(--accent));
+    color: rgb(var(--ink));
   }
 
   .top-nav a[aria-current='page']::after {
@@ -920,11 +916,11 @@
 
 .sheet-item[data-sel='true'] {
   background: rgb(var(--brand-tint));
-  color: rgb(var(--accent));
+  color: var(--d-ink);
 }
 
 .sheet-item[data-sel='true'] .sheet-ck {
-  stroke: rgb(var(--accent));
+  stroke: var(--d-ink);
 }
 
 .sheet-item[data-sel='true'] .sheet-ck path {
@@ -1007,7 +1003,7 @@
 }
 
 .ex-head:focus-visible {
-  outline: 2px solid rgb(var(--accent));
+  outline: 2px solid rgb(var(--ink));
   outline-offset: 4px;
 }
 
@@ -1213,7 +1209,7 @@
 }
 
 .ex-btn:focus-visible {
-  outline: 2px solid rgb(var(--accent));
+  outline: 2px solid rgb(var(--ink));
   outline-offset: 3px;
 }
 
