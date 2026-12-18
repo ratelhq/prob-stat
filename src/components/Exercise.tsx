@@ -9,8 +9,10 @@ export type ExerciseData = {
   /** What the exercise asks you to compute, as a display formula. */
   find?: string
   hint?: React.ReactNode
-  /** The written answer: prose, blocks of mathematics, then the result last. */
+  /** The written answer: prose and blocks of mathematics, in order. */
   answer: React.ReactNode
+  /** The result the answer closes on: boxed, with its own label. */
+  result?: { value: string; sentence: string }
 }
 
 /** A remark beside the reasoning: the trap, a control, a reminder. */
@@ -49,10 +51,7 @@ export function Exercise({ data }: { data: ExerciseData }) {
   const [hint, setHint] = useState(false)
   const id = useId()
 
-  /* The last block of the answer is the result: it gets the sweep. */
-  const parts = Children.toArray(data.answer)
-  const steps = parts.slice(0, -1)
-  const result = parts[parts.length - 1]
+  const steps = Children.toArray(data.answer)
 
   const closed = { inert: '' } as Record<string, string>
 
@@ -134,10 +133,13 @@ export function Exercise({ data }: { data: ExerciseData }) {
                       {step}
                     </div>
                   ))}
-                  <div className="ex-final">
-                    <span className="ex-label">Réponse</span>
-                    {result}
-                  </div>
+                  {data.result ? (
+                    <div className="ex-final">
+                      <span className="ex-label">Réponse</span>
+                      <Formula>{data.result.value}</Formula>
+                      <p className="ex-final-sentence">{data.result.sentence}</p>
+                    </div>
+                  ) : null}
                 </div>
               </div>
             </div>

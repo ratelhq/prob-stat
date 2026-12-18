@@ -1,5 +1,5 @@
 import { ExerciseList, Note, type ExerciseData } from '../components/Exercise'
-import { Formula, Result } from '../lib/math'
+import { Formula } from '../lib/math'
 
 const statement = (
   <p className="m-0">
@@ -43,9 +43,9 @@ export const exercises: ExerciseData[] = [
         <Formula>
           {String.raw`\begin{aligned} C_9^3 &= \frac{9!}{3!\,6!} \\[6pt] &= \frac{9 \times 8 \times 7}{3 \times 2 \times 1} \\[6pt] &= \frac{504}{6} \\[6pt] &= 84. \end{aligned}`}
         </Formula>
-        <Result value={String.raw`84`} sentence="Il y a donc 84 tirages différents possibles." />
       </>
     ),
+    result: { value: String.raw`84`, sentence: "Il y a donc 84 tirages différents possibles." },
   },
   {
     n: 2,
@@ -76,7 +76,6 @@ export const exercises: ExerciseData[] = [
         <Formula>
           {String.raw`\begin{aligned} C_4^2 \times C_5^1 &= \frac{4 \times 3}{2 \times 1} \times 5 \\[6pt] &= 6 \times 5 \\[6pt] &= 30. \end{aligned}`}
         </Formula>
-        <Result value={String.raw`30`} sentence="Trente tirages contiennent donc exactement deux boules rouges." />
         <Note>
           <p className="m-0">
             <strong>Attention.</strong> La troisième boule ne se choisit pas parmi les sept boules qui restent après
@@ -86,6 +85,7 @@ export const exercises: ExerciseData[] = [
         </Note>
       </>
     ),
+    result: { value: String.raw`30`, sentence: "Trente tirages contiennent donc exactement deux boules rouges." },
   },
   {
     n: 3,
@@ -116,10 +116,6 @@ export const exercises: ExerciseData[] = [
         <Formula>
           {String.raw`\begin{aligned} C_3^2 \times C_6^1 + C_3^3 &= 3 \times 6 + 1 \\[6pt] &= 18 + 1 \\[6pt] &= 19. \end{aligned}`}
         </Formula>
-        <Result
-          value={String.raw`19`}
-          sentence="Dix-neuf tirages contiennent au moins deux boules bleues."
-        />
         <Note>
           <p className="m-0">
             <strong>Contrôle.</strong> Les tirages qui contiennent au plus une bleue se comptent de la même façon : on
@@ -134,6 +130,7 @@ export const exercises: ExerciseData[] = [
         </Note>
       </>
     ),
+    result: { value: String.raw`19`, sentence: "Dix-neuf tirages contiennent au moins deux boules bleues." },
   },
 ]
 

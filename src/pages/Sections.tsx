@@ -8,7 +8,7 @@ import { Formula, M, Result } from '../lib/math'
 function Head({ num, chapter, title, lead }: { num: string; chapter: string; title: string; lead: React.ReactNode }) {
   return (
     <header className="max-w-prose border-b border-line pb-8 pt-12 md:pt-16">
-      <p className="eyebrow m-0">
+      <p className="eyebrow m-0 font-sans text-[0.7rem] uppercase tracking-[0.16em] text-faint">
         <Link to="/chapitre/1" className="no-underline hover:underline">
           {chapter}
         </Link>{' '}
@@ -412,6 +412,57 @@ export function Section14() {
       <p>
         Sachant que les deux dés sont identiques, il n’y a plus que six résultats possibles et un seul donne 8 : la
         chance est passée de <M>{String.raw`5/36`}</M> à <M>{String.raw`1/6`}</M>.
+      </p>
+
+      <H2>Probabilités composées, probabilités totales</H2>
+
+      <p>
+        La définition de la probabilité conditionnelle se retourne en une formule qui donne la probabilité d’une
+        intersection : c’est la formule des probabilités composées.
+      </p>
+
+      <Formula>
+        {String.raw`P(A \cap B) = P(A \mid B)\,P(B) = P(B \mid A)\,P(A).`}
+      </Formula>
+
+      <p>
+        Elle sert dès qu’une expérience se fait en deux temps : on multiplie la probabilité du premier temps par celle
+        du second, sachant le premier.
+      </p>
+
+      <p>
+        La seconde formule est celle qui justifie tout le vocabulaire de la section 1.3. Si{' '}
+        <M>{String.raw`(A_1, \dots, A_n)`}</M> est un système complet d’événements, alors les morceaux{' '}
+        <M>{String.raw`B \cap A_i`}</M> découpent <M>{String.raw`B`}</M> sans se recouvrir, et l’on peut donc additionner
+        leurs probabilités.
+      </p>
+
+      <Formula>
+        {String.raw`P(B) = \sum_{i=1}^{n} P(B \cap A_i) = \sum_{i=1}^{n} P(B \mid A_i)\,P(A_i).`}
+      </Formula>
+
+      <p>
+        C’est la formule des probabilités totales : pour connaître la chance d’un événement, on la calcule dans chaque
+        cas d’un découpage, puis on pondère par la chance de chaque cas.
+      </p>
+
+      <H2>Formule de Bayes</H2>
+
+      <p>
+        La formule de Bayes renverse une probabilité conditionnelle : elle donne <M>{String.raw`P(A_i \mid B)`}</M>{' '}
+        connaissant les <M>{String.raw`P(B \mid A_i)`}</M>. On écrit la définition de la conditionnelle dans les deux
+        sens, et l’intersection est la même.
+      </p>
+
+      <Formula>
+        {String.raw`P(A_i \mid B) = \frac{P(B \mid A_i)\,P(A_i)}{P(B)} = \frac{P(B \mid A_i)\,P(A_i)}{\sum_{j=1}^{n} P(B \mid A_j)\,P(A_j)}.`}
+      </Formula>
+
+      <p>
+        Le numérateur est la part du cas <M>{String.raw`A_i`}</M> dans <M>{String.raw`B`}</M>, le dénominateur est tout{' '}
+        <M>{String.raw`B`}</M>. C’est le calcul du médecin qui, sachant la fiabilité d’un test, cherche la probabilité
+        que le malade soit réellement atteint : la question posée n’est pas celle dont on connaît la réponse, et Bayes
+        est le seul moyen de passer de l’une à l’autre.
       </p>
     </Page>
   )
