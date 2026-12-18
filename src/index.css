@@ -1863,3 +1863,194 @@
 .dock-disc.drag-anim {
   transition: transform 0.12s linear;
 }
+
+/* ------------------------------------------- his floating switch, second file */
+/* The pill floats over the page; the content starts 76px down so it never
+   covers a line. The knob is the ink disc, the icon rides in it, and in the
+   dark three dots appear beside it. */
+.theme-switch {
+  position: fixed;
+  z-index: 12;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  right: calc(max(0px, (100vw - 430px) / 2) + 24px);
+  width: 60px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid rgb(var(--tint));
+  border-radius: 17px;
+  background: rgb(var(--plate));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+  color: rgb(var(--paper));
+  cursor: pointer;
+}
+
+.theme-switch .kn {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgb(var(--ink));
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.6s cubic-bezier(0.3, 1.45, 0.5, 1),
+    scale 0.25s;
+}
+
+.theme-switch:active .kn {
+  scale: 0.88;
+}
+
+.theme-switch .kn svg {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+  transition: transform 0.8s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+.theme-switch .sd {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgb(var(--ink-faint));
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    opacity 0.3s,
+    transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.theme-switch .sd:nth-of-type(1) {
+  left: 9px;
+  top: 10px;
+}
+
+.theme-switch .sd:nth-of-type(2) {
+  left: 15px;
+  top: 19px;
+}
+
+.theme-switch .sd:nth-of-type(3) {
+  left: 7px;
+  top: 22px;
+}
+
+[data-theme='dark'] .theme-switch .kn {
+  transform: translateX(26px);
+}
+
+[data-theme='dark'] .theme-switch .sd {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
+}
+
+[data-theme='dark'] .theme-switch .sd:nth-of-type(2) {
+  transition-delay: 0.33s;
+}
+
+[data-theme='dark'] .theme-switch .sd:nth-of-type(3) {
+  transition-delay: 0.41s;
+}
+
+/* ------------------------------------------- previous and next, his cards */
+.pn {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 44px;
+  border-top: 1px solid rgb(var(--tint));
+}
+
+.pc {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 18px 0 4px;
+  background: none;
+  border: 0;
+  color: rgb(var(--ink));
+  font-family: theme(fontFamily.serif);
+  text-align: left;
+  cursor: pointer;
+}
+
+.pc small {
+  font-family: theme(fontFamily.sans);
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgb(var(--ink-soft));
+}
+
+.pc .row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pc b {
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.2;
+  transition: opacity 0.2s;
+}
+
+.pc svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.pc:active b {
+  opacity: 0.5;
+}
+
+.pc:focus-visible {
+  outline: 2px solid rgb(var(--ink));
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.nx {
+  grid-column: 2;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.nx:active svg {
+  transform: translateX(7px);
+}
+
+.pv:active svg {
+  transform: translateX(-7px);
+}
+
+/* ------------------------------------------- the histogram tightens */
+.sheet-hist {
+  gap: 3px;
+  margin: 0 12px;
+}
+
+.sheet-bar {
+  border-radius: 5px 5px 3px 3px;
+}
+
+.sheet-no {
+  min-height: 12px;
+  line-height: 12px;
+  white-space: nowrap;
+}
+
+.sheet-col[data-chapter-start='true'] {
+  margin-left: 8px;
+}

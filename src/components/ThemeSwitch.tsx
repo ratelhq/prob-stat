@@ -72,23 +72,28 @@ export function ThemeSwitch() {
       aria-label="Changer de thème"
       aria-pressed={theme === 'dark'}
     >
-      <svg viewBox="0 0 24 24">
-        <defs>
-          <mask id="theme-bite">
-            <rect width="24" height="24" fill="#fff" />
-            <circle className="cut" cx="24" cy="4" r="6.5" fill="#000" />
-          </mask>
-        </defs>
-        <circle cx="12" cy="12" r="5.5" fill="currentColor" mask="url(#theme-bite)" />
-        <g className="rays" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-          <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
-        </g>
-        <g className="stars" fill="currentColor">
-          <circle cx="18.5" cy="5.5" r="1" />
-          <circle cx="21" cy="10.5" r=".8" />
-          <circle cx="15.5" cy="3.5" r=".7" />
-        </g>
-      </svg>
+      <span className="kn">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <defs>
+            <mask id="theme-bite">
+              <rect width="24" height="24" fill="#fff" />
+              <circle className="cut" cx="24" cy="4" r="6.5" fill="#000" />
+            </mask>
+          </defs>
+          <circle cx="12" cy="12" r="5.5" fill="currentColor" mask="url(#theme-bite)" />
+          <g className="rays" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+          </g>
+          <g className="stars" fill="currentColor">
+            <circle cx="18.5" cy="5.5" r="1" />
+            <circle cx="21" cy="10.5" r=".8" />
+            <circle cx="15.5" cy="3.5" r=".7" />
+          </g>
+        </svg>
+      </span>
+      <i className="sd" aria-hidden="true" />
+      <i className="sd" aria-hidden="true" />
+      <i className="sd" aria-hidden="true" />
     </button>
   )
 }

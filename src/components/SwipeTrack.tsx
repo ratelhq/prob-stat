@@ -2,6 +2,7 @@ import { animate, motion, useMotionValue } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { SECTIONS, dock, dockColumn, sectionIndex } from '../lib/sections'
+import { PageNav } from './PageNav'
 
 /** The four sections laid side by side on one track. A horizontal swipe
     anywhere carries the track, the blob following the finger between the two
@@ -184,6 +185,7 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
             }}
           >
             {screen}
+            <PageNav index={i} />
           </div>
         ))}
       </motion.div>
