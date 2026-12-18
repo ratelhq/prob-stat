@@ -41,7 +41,7 @@ export function Layout() {
   const screens = [<Home />, course, <Exercices />, <Examens />]
 
   return (
-    <div className="relative flex flex-col pt-[72px] pb-[120px]">
+    <div className="relative flex flex-col pt-[24px] pb-[120px]">
       {/* His .theme: absolute at the top of the page, in the flow, so it
           scrolls away instead of sitting over the text. */}
       <div className="theme-corner">

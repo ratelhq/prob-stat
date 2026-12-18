@@ -60,21 +60,24 @@ export function Dock({
     [],
   )
 
-  const setBlob = useCallback((x: number, anim: boolean) => {
+  /* Three motions, and the class is only touched when the motion changes, never
+     inside the move handler: 'instant' for the first placement, 'drag' for the
+     finger (a short linear transition, so the blob feels attached without
+     lagging), 'settle' for the release, with the same easing a tap uses. */
+  const mode = useRef<'instant' | 'drag' | 'settle'>('instant')
+  const setBlob = useCallback((x: number, next: 'instant' | 'drag' | 'settle') => {
     const b = blob.current
     const d = disc.current
     if (!b || !d) return
-    if (!anim) {
-      b.classList.add('no-anim')
-      d.classList.add('no-anim')
+    if (mode.current !== next) {
+      b.classList.toggle('no-anim', next === 'instant')
+      d.classList.toggle('no-anim', next === 'instant')
+      b.classList.toggle('drag-anim', next === 'drag')
+      d.classList.toggle('drag-anim', next === 'drag')
+      mode.current = next
     }
     b.style.transform = `translateX(${x}px)`
     d.style.transform = `translateX(${x + 7}px)`
-    if (!anim) {
-      void b.offsetWidth
-      b.classList.remove('no-anim')
-      d.classList.remove('no-anim')
-    }
   }, [])
 
   const columnCentre = useCallback(
@@ -93,12 +96,12 @@ export function Dock({
 
   // Every change of tab, or of the sheet, carries the blob to its column.
   useEffect(() => {
-    setBlob(columnCentre(target.current), true)
+    setBlob(columnCentre(target.current), 'settle')
   }, [cur, open, setBlob, columnCentre])
 
   // First paint, rotation and the fonts landing: placed, not animated.
   useEffect(() => {
-    const place = () => setBlob(columnCentre(target.current), false)
+    const place = () => setBlob(columnCentre(target.current), 'instant')
     place()
     window.addEventListener('resize', place)
     document.fonts?.ready.then(place).catch(() => {})
@@ -177,7 +180,7 @@ export function Dock({
     onClose()
     const path = SECTIONS[index].path
     if (path === pathname) {
-      setBlob(columnCentre(dockColumn(index)), true)
+      setBlob(columnCentre(dockColumn(index)), 'settle')
       return
     }
     try {

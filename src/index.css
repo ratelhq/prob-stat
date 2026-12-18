@@ -457,7 +457,9 @@
    so it scrolls away with the page and never sits over the text. */
 .theme-corner {
   position: absolute;
-  top: 76px;
+  /* The content starts 24px from the top; the switch sits on that first line,
+     4px lower, and scrolls away with it. */
+  top: 28px;
   left: 0;
   right: 0;
   pointer-events: none;
@@ -1852,4 +1854,12 @@
   .sheet-cap[data-in='true'] .sheet-go {
     animation: none;
   }
+}
+
+/* The blob and the disc travel with the finger on a short linear transition,
+   then settle with the tap's easing. The class only changes when the motion
+   changes, so the move handler writes nothing but a transform. */
+.dock-blob.drag-anim,
+.dock-disc.drag-anim {
+  transition: transform 0.12s linear;
 }

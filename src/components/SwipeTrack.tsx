@@ -110,7 +110,7 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
       const f = p - a
       const ca = dock.columnCentre(dockColumn(a))
       const cb = dock.columnCentre(dockColumn(b))
-      dock.setBlobAt(ca + (cb - ca) * f, false)
+      dock.setBlobAt(ca + (cb - ca) * f, 'drag')
       const ha = screensRef.current[a]?.offsetHeight ?? 0
       const hb = screensRef.current[b]?.offsetHeight ?? 0
       if (ha || hb) setHeight(Math.max(ha, hb))
@@ -134,7 +134,7 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
           })
         } else {
           animate(x, -cur * w, { duration: 0.35, ease: [0.22, 1, 0.36, 1] })
-          dock.setBlobAt(dock.columnCentre(dockColumn(cur)), true)
+          dock.setBlobAt(dock.columnCentre(dockColumn(cur)), 'settle')
           setHeight(screensRef.current[cur]?.offsetHeight ?? null)
         }
       }
