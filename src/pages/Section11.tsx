@@ -22,14 +22,14 @@ const toc = [
 
 function H2({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="mt-14 scroll-mt-24 font-serif text-[1.35rem] leading-tight md:mt-16 md:text-[1.7rem]">
+    <h2 id={id} className="mt-14 scroll-mt-24 font-serif text-[24px] font-medium leading-[1.25] md:mt-16">
       {children}
     </h2>
   )
 }
 
 function H3({ children }: { children: React.ReactNode }) {
-  return <h3 className="mt-10 font-serif text-[1.15rem] leading-snug md:text-[1.25rem]">{children}</h3>
+  return <h3 className="mt-10 font-serif text-[20px] font-medium leading-[1.3]">{children}</h3>
 }
 
 export function Section11() {
