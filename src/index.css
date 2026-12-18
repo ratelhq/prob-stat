@@ -257,6 +257,23 @@
   font-size: 1.34em;
 }
 
+/* On the phone a line of mathematics has to fit the column: at 1.34em the
+   longest blocks of chapter 1 ran past the right edge of their box, so the
+   display steps down and the box keeps its shape. */
+@media (max-width: 430px) {
+  .formula-body > .katex-display > .katex {
+    font-size: 1.06em;
+  }
+
+  .formula--def .formula-body > .katex-display > .katex {
+    font-size: 1em;
+  }
+
+  .result-body > .katex-display > .katex {
+    font-size: 1.4em;
+  }
+}
+
 @media (max-width: 767px) {
   .formula {
     margin: 1.85rem 0;
