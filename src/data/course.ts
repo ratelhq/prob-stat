@@ -235,13 +235,15 @@ sections: [
       {
         num: '4.6',
         title: 'Exercices du chapitre 4',
-        status: 'pending',
+        status: 'written',
+        slug: '4-6',
         covers: 'Huit exercices, la série « Tests d’hypothèse ».',
       },
       {
         num: '4.7',
         title: 'Exercices de révision',
-        status: 'pending',
+        status: 'written',
+        slug: '4-7',
         covers: 'Huit exercices de synthèse sur tout le programme.',
       },
     ],
