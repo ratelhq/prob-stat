@@ -3,6 +3,10 @@ import { Formula } from '../lib/math'
 
 export type ExerciseData = {
   n: number
+  /** The chapter the exercise belongs to, for the counts and the grouping. */
+  chapter: number
+  /** The section that owns it, e.g. « 1.1 ». */
+  section: string
   level: 'Facile' | 'Moyen' | 'Difficile'
   title: string
   statement: React.ReactNode

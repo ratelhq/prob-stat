@@ -1,28 +1,68 @@
-import { ExerciseList } from '../components/Exercise'
-import { PageHead } from '../components/PageHead'
-import { exercises } from './Section11Exercises'
+import { ExerciseList, type ExerciseData } from '../components/Exercise'
+import { chapters } from '../data/course'
 import { chapterExercises } from '../data/chapterExercises'
+import { exercises } from './Section11Exercises'
 
-/**
- * The exercises of chapter 1, in his row design. The series of the other
- * chapters will arrive the same way, one chapter at a time.
- */
+const all: ExerciseData[] = [...exercises, ...chapterExercises]
+
+/** Exercices: the chapters first, then each chapter's exercises under the
+    section that owns them. */
 export function Exercices() {
   return (
-    <div className="mx-auto w-full max-w-page px-6 md:px-8">
-      <PageHead
-        rule={false}
-        className="pb-12"
-        title="Les exercices du chapitre 1"
-        sub="Douze exercices, du plus simple au plus difficile. Ouvrez-en un, cherchez-le, puis regardez la réponse : elle est écrite comme sur une copie, avec le raisonnement avant le calcul et le résultat seul sur sa dernière ligne."
-      />
+    <main className="accueil a-page">
+      <nav className="a-crumb" aria-label="Fil d’Ariane">
+        <b>Exercices</b>
+      </nav>
 
-      <section className="pb-6">
-        <ExerciseList items={[...exercises, ...chapterExercises]} />
-        <p className="mt-8 max-w-prose text-[0.82rem] leading-relaxed text-faint">
-          Les séries des chapitres suivants seront publiées une par une, avec leurs corrigés.
-        </p>
-      </section>
-    </div>
+      <h1 className="a-title-page">Les exercices</h1>
+      <p className="a-sub">
+        Douze exercices corrigés, tous au chapitre 1. Chaque réponse est écrite comme sur une copie : le raisonnement,
+        puis le calcul, puis le résultat seul.
+      </p>
+
+      {chapters.map((chapter) => {
+        const mine = all.filter((e) => e.chapter === chapter.n)
+        const sections = chapter.sections.filter((s) => mine.some((e) => e.section === s.num))
+        return (
+          <section key={chapter.slug} className="ex-chapter">
+            <div className="a-row a-chaprow">
+              <span className="a-num" aria-hidden="true">
+                {chapter.n}
+              </span>
+              <div>
+                <h2 className="a-title">{chapter.title}</h2>
+                <div className="a-foot">
+                  <span>
+                    {mine.length} exercice{mine.length > 1 ? 's' : ''}
+                  </span>
+                  <span>{mine.length ? 'corrigés' : 'bientôt'}</span>
+                </div>
+              </div>
+            </div>
+
+            {mine.length === 0 ? (
+              <p className="a-empty">
+                Les exercices de ce chapitre arrivent avec ses sections, corrigés de la même façon.
+              </p>
+            ) : (
+              sections.map((section) => {
+                const items = mine.filter((e) => e.section === section.num)
+                return (
+                  <div key={section.num} className="ex-group">
+                    <div className="ex-grouphead">
+                      <span>
+                        {section.num} {section.title}
+                      </span>
+                      <span>{items.length}</span>
+                    </div>
+                    <ExerciseList items={items} />
+                  </div>
+                )
+              })
+            )}
+          </section>
+        )
+      })}
+    </main>
   )
 }

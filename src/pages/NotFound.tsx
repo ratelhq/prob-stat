@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 
 export function NotFound() {
   return (
-    <div className="mx-auto w-full max-w-page px-6 md:px-8">
+    <div className="mx-auto w-full max-w-page px-6 pt-[76px] pb-[160px] md:px-8">
       <div className="max-w-prose py-24">
         <p className="eyebrow m-0">Page introuvable</p>
         <h1 className="mt-3 font-serif text-[1.8rem] leading-tight md:text-[2.2rem]">Cette page n’existe pas.</h1>

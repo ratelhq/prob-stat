@@ -11,6 +11,11 @@ const P = ({ children }: { children: React.ReactNode }) => <p>{children}</p>
 export const chapterExercises: ExerciseData[] = [
   {
     n: 4,
+
+    chapter: 1,
+
+
+    section: '1.6',
     level: 'Facile',
     title: 'Six personnes sur un banc',
     statement: (
@@ -48,6 +53,11 @@ export const chapterExercises: ExerciseData[] = [
   },
   {
     n: 5,
+
+    chapter: 1,
+
+
+    section: '1.6',
     level: 'Moyen',
     title: 'Trois prélèvements dans le bassin',
     statement: (
@@ -90,6 +100,11 @@ export const chapterExercises: ExerciseData[] = [
   },
   {
     n: 6,
+
+    chapter: 1,
+
+
+    section: '1.6',
     level: 'Difficile',
     title: 'Quatre jetons dans un sac',
     statement: (
@@ -134,6 +149,11 @@ export const chapterExercises: ExerciseData[] = [
   },
   {
     n: 7,
+
+    chapter: 1,
+
+
+    section: '1.6',
     level: 'Moyen',
     title: 'Trois pièces, deux événements',
     statement: (
@@ -177,6 +197,11 @@ export const chapterExercises: ExerciseData[] = [
   },
   {
     n: 8,
+
+    chapter: 1,
+
+
+    section: '1.6',
     level: 'Difficile',
     title: 'Deux parties consécutives sur trois',
     statement: (
@@ -227,6 +252,11 @@ export const chapterExercises: ExerciseData[] = [
   },
   {
     n: 9,
+
+    chapter: 1,
+
+
+    section: '1.6',
     level: 'Facile',
     title: 'Trois As sans remise',
     statement: (
@@ -260,6 +290,11 @@ export const chapterExercises: ExerciseData[] = [
   },
   {
     n: 10,
+
+    chapter: 1,
+
+
+    section: '1.6',
     level: 'Moyen',
     title: 'Fumeurs et maladie respiratoire',
     statement: (
@@ -295,6 +330,11 @@ export const chapterExercises: ExerciseData[] = [
   },
   {
     n: 11,
+
+    chapter: 1,
+
+
+    section: '1.6',
     level: 'Moyen',
     title: 'Sexe et groupe sanguin',
     statement: (
@@ -333,6 +373,11 @@ export const chapterExercises: ExerciseData[] = [
   },
   {
     n: 12,
+
+    chapter: 1,
+
+
+    section: '1.6',
     level: 'Difficile',
     title: 'Un test de dépistage',
     statement: (

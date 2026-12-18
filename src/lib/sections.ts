@@ -1,7 +1,7 @@
 /** The four places the dock can take you, in the order of its columns. */
 export const SECTIONS = [
   { path: '/', label: 'Accueil' },
-  { path: '/chapitre/1', label: 'Le cours' },
+  { path: '/cours', label: 'Le cours' },
   { path: '/exercices', label: 'Exercices' },
   { path: '/examens', label: 'Examens' },
 ] as const
@@ -9,7 +9,7 @@ export const SECTIONS = [
 export function sectionIndex(pathname: string): number {
   if (pathname.startsWith('/exercices')) return 2
   if (pathname.startsWith('/examens')) return 3
-  if (pathname.startsWith('/chapitre')) return 1
+  if (pathname.startsWith('/chapitre') || pathname.startsWith('/cours')) return 1
   return 0
 }
 

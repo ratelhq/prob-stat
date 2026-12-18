@@ -16,6 +16,11 @@ const statement = (
 export const exercises: ExerciseData[] = [
   {
     n: 1,
+
+    chapter: 1,
+
+
+    section: '1.1',
     level: 'Facile',
     title: 'Combien de tirages différents peut‑on obtenir ?',
     find: String.raw`\text{nombre de tirages} = \;?`,
@@ -49,6 +54,11 @@ export const exercises: ExerciseData[] = [
   },
   {
     n: 2,
+
+    chapter: 1,
+
+
+    section: '1.1',
     level: 'Moyen',
     title: 'Combien de tirages avec exactement deux rouges ?',
     find: String.raw`\text{nombre de tirages à deux rouges} = \;?`,
@@ -89,6 +99,11 @@ export const exercises: ExerciseData[] = [
   },
   {
     n: 3,
+
+    chapter: 1,
+
+
+    section: '1.1',
     level: 'Difficile',
     title: 'Combien de tirages avec au moins deux bleues ?',
     find: String.raw`\text{nombre de tirages à deux bleues ou plus} = \;?`,

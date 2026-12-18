@@ -1,38 +1,37 @@
-import { PageHead } from '../components/PageHead'
 import { exams } from '../data/course'
 
+/** Examens: the five sujets as numbered rows, in his language. */
 export function Examens() {
   return (
-    <div className="mx-auto w-full max-w-page px-6 md:px-8">
-      <PageHead
-        className="pb-10"
-        title="Les sujets d’examen"
-        sub="Cinq sujets complets, avec le barème détaillé de chaque question et le corrigé. Ils suivent tous la même ossature : une ou deux questions de probabilité ou de statistique descriptive en ouverture, puis un exercice long de statistique bivariée ou d’estimation, puis des tests."
-      />
+    <main className="accueil a-page">
+      <nav className="a-crumb" aria-label="Fil d’Ariane">
+        <b>Examens</b>
+      </nav>
 
-      <section className="py-10">
-        <ol className="m-0 list-none border-t border-line p-0">
-          {exams.map((e, i) => (
-            <li key={e.title} className="m-0 p-0">
-              <div className="grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 border-b border-line py-5">
-                <span className="font-serif text-[0.95rem] text-faint">{String(i + 1).padStart(2, '0')}</span>
-                <div>
-                  <div className="flex flex-wrap items-baseline gap-x-3">
-                    <span className="font-serif text-[1.1rem] leading-snug text-faint">{e.title}</span>
-                    <span className="eyebrow">en préparation</span>
-                  </div>
-                  <p className="m-0 mt-1.5 max-w-prose text-[0.88rem] leading-relaxed text-faint">{e.detail}</p>
+      <h1 className="a-title-page">Les sujets d’examen</h1>
+      <p className="a-sub">
+        Cinq sujets complets, avec le barème détaillé de chaque question et le corrigé. Une ou deux questions en
+        ouverture, puis un exercice long, puis des tests.
+      </p>
+
+      <ol className="a-list">
+        {exams.map((exam, i) => (
+          <li key={exam.title}>
+            <div className="a-row a-examrow todo">
+              <span className="a-num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <h2 className="a-title">{exam.title}</h2>
+                <div className="a-foot">
+                  <span>{exam.detail}</span>
+                  <span className="a-status">en préparation</span>
                 </div>
               </div>
-            </li>
-          ))}
-        </ol>
-
-        <p className="mt-6 max-w-prose text-[0.82rem] leading-relaxed text-faint">
-          Les cinq sujets sont dans le support de cours. Ils seront mis en ligne ici un par un, énoncé puis corrigé,
-          quand le cours qui les couvre sera rédigé.
-        </p>
-      </section>
-    </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </main>
   )
 }

@@ -1,61 +1,58 @@
 import { Link, useParams } from 'react-router-dom'
-import { PageHead } from '../components/PageHead'
 import { Sources } from '../components/Sources'
 import { chapterBySlug } from '../data/course'
 import { NotFound } from './NotFound'
 
+/** A chapter page in his language: where you are, the title, then its sections
+    with the number in the margin and one line saying what each one covers. */
 export function ChapterPage({ slug: fixed }: { slug?: string } = {}) {
   const params = useParams()
   const chapter = chapterBySlug(fixed ?? params.chapter)
   if (!chapter) return <NotFound />
 
   return (
-    <div className="mx-auto w-full max-w-page px-6 md:px-8">
-      <PageHead className="pb-10" title={chapter.title} sub={chapter.goal} />
+    <div className="accueil a-page">
+      <nav className="a-crumb" aria-label="Fil d’Ariane">
+        <Link to="/cours">Le cours</Link>
+        <span aria-hidden="true">›</span>
+        <b>Chapitre {chapter.n}</b>
+      </nav>
 
-      <section className="py-10">
-        <div className="flex items-baseline justify-between">
-          <h2 className="m-0 font-serif text-[1.2rem]">Dans ce chapitre</h2>
-          <span className="eyebrow">{chapter.sections.length} sections</span>
-        </div>
+      <h1 className="a-title-page">{chapter.title}</h1>
+      <p className="a-sub">{chapter.goal}</p>
 
-        <ol className="mt-5 list-none border-t border-line p-0">
-          {chapter.sections.map((s) => {
-            const written = s.status === 'written' && s.slug
-            const body = (
-              <div className="grid grid-cols-[3rem_1fr] items-baseline gap-x-4 border-b border-line py-5">
-                <span className={`font-serif text-[0.95rem] ${written ? 'text-ink' : 'text-faint'}`}>{s.num}</span>
-                <div>
-                  <div className="flex flex-wrap items-baseline gap-x-3">
-                    <span className={`font-serif text-[1.12rem] leading-snug ${written ? '' : 'text-faint'}`}>
-                      {s.title}
-                    </span>
-                    {written ? null : <span className="eyebrow">pas encore rédigée</span>}
-                  </div>
-                  <p className={`m-0 mt-1.5 max-w-prose text-[0.88rem] leading-relaxed ${written ? 'text-soft' : 'text-faint'}`}>
-                    {s.covers}
-                  </p>
-                </div>
+      <ol className="a-list">
+        {chapter.sections.map((section) => {
+          const written = section.status === 'written' && !!section.slug
+          const body = (
+            <>
+              <span className="a-secnum" aria-hidden="true">
+                {section.num}
+              </span>
+              <div>
+                <h2 className="a-sectitle">
+                  {section.title}
+                  {written ? null : <span className="a-tag">à rédiger</span>}
+                </h2>
+                <p className="a-covers">{section.covers}</p>
               </div>
-            )
+            </>
+          )
+          return (
+            <li key={section.num}>
+              {written ? (
+                <Link to={`/chapitre/${chapter.slug}/${section.slug}`} className="a-row a-secrow">
+                  {body}
+                </Link>
+              ) : (
+                <div className="a-row a-secrow todo">{body}</div>
+              )}
+            </li>
+          )
+        })}
+      </ol>
 
-            return (
-              <li key={s.num} className="m-0 p-0">
-                {written ? (
-                  <Link to={`/chapitre/${chapter.slug}/${s.slug}`} className="block no-underline transition-colors hover:bg-line/10">
-                    {body}
-                  </Link>
-                ) : (
-                  <div aria-disabled="true">{body}</div>
-                )}
-              </li>
-            )
-          })}
-        </ol>
-
-        <Sources items={chapter.sources} />
-      </section>
-
+      <Sources items={chapter.sources} />
     </div>
   )
 }

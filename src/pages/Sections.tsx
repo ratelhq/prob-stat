@@ -46,7 +46,7 @@ function Loi({ rows, head }: { head: [string, string]; rows: Array<[string, stri
 
 function Page({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-page px-6 md:px-8">
+    <div className="mx-auto w-full max-w-page px-6 pt-[76px] md:px-8">
       <article className="course max-w-prose">{children}</article>
     </div>
   )

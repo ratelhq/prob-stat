@@ -185,15 +185,19 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
         {screens.map((screen, i) => (
           <div
             key={i}
-            className="swipe-screen"
+            className={i === 0 ? 'swipe-screen' : 'swipe-screen pn-screen'}
             ref={(el) => {
               screensRef.current[i] = el
             }}
           >
             {screen}
-            <div className="mx-auto w-full max-w-page px-6 md:px-8">
-              <PageNav index={i} />
-            </div>
+            {/* His Accueil has no previous/next row: the dock and the rows are
+                the navigation there. Every other screen keeps it. */}
+            {i === 0 ? null : (
+              <div className="pn-wrap mx-auto w-full max-w-page px-6 md:px-8">
+                <PageNav index={i} />
+              </div>
+            )}
           </div>
         ))}
       </motion.div>

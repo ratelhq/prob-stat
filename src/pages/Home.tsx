@@ -1,123 +1,57 @@
-import { motion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { chapters, totalSections, writtenSections, exerciseSets, exams } from '../data/course'
-import { Mark } from '../components/Marks'
-import { PageHead } from '../components/PageHead'
+import { chapters } from '../data/course'
+import { exercises } from './Section11Exercises'
+import { chapterExercises } from '../data/chapterExercises'
+import { useReadSections } from '../lib/progress'
 
-const fade = {
-  initial: { opacity: 0, y: 8 },
-  animate: { opacity: 1, y: 0 },
-}
+/** Every exercise of the site, with the chapter it belongs to. */
+const allExercises = [...exercises, ...chapterExercises]
 
+/** His Accueil, markup and numbers: the four chapters as one index, the number
+    in the margin, and a hairline that is also the progress bar. */
 export function Home() {
+  const read = useReadSections()
+
   return (
-    <div className="mx-auto w-full max-w-page px-6 md:px-8">
-      <section className="grid gap-12 border-b border-line pb-14 md:pb-20 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
-        <div>
-          <motion.div {...fade} transition={{ duration: 0.4 }} className="flex items-start gap-3">
-            <span className="top-mark">
-              <Mark size={22} />
-            </span>
-            <span className="top-name">Probabilités et Statistique inférentielle</span>
-          </motion.div>
+    <main className="accueil">
+      <h1 className="a-course">Probabilités &amp; Statistique</h1>
 
-          <motion.div {...fade} transition={{ duration: 0.45, delay: 0.04 }} className="mt-6">
-            <PageHead
-              rule={false}
-              title="Comprendre les probabilités et la statistique, une notion après l’autre."
-              sub="Chaque notion part de zéro : l’idée en mots simples, avant toute formule. La formule vient ensuite, avec chaque symbole expliqué. Puis un exemple rédigé, et des exercices du plus simple au plus difficile, avec la réponse écrite pas à pas. À la fin du parcours, les sujets d’examen et leurs corrigés."
-            />
-          </motion.div>
-        </div>
-
-        <motion.div
-          {...fade}
-          transition={{ duration: 0.45, delay: 0.12 }}
-          className="self-end border-t border-line pt-4 lg:mb-1"
-        >
-          <div className="flex items-baseline justify-between gap-4">
-            <span className="font-serif text-[1.6rem] leading-none">
-              {writtenSections}
-              <span className="text-[0.95rem] text-faint"> / {totalSections}</span>
-            </span>
-            <span className="eyebrow text-right">sections rédigées</span>
-          </div>
-          <div className="mt-3 h-px w-full bg-line">
-            <div
-              className="h-px bg-line"
-              style={{ width: `${Math.max(2, (writtenSections / totalSections) * 100)}%` }}
-            />
-          </div>
-        </motion.div>
-      </section>
-
-      <section className="py-14 md:py-20">
-        <div className="flex items-baseline justify-between">
-          <h2 className="m-0 font-serif text-[1.35rem] md:text-[1.5rem]">Les quatre chapitres</h2>
-          <span className="eyebrow hidden md:block">Dans l’ordre du cours</span>
-        </div>
-
-        <div className="mt-6 border-t border-line">
-          {chapters.map((c, i) => {
-            const done = c.sections.filter((s) => s.status === 'written').length
-            return (
-              <motion.div
-                key={c.slug}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.35, delay: 0.05 * i }}
+      <ol className="a-list">
+        {chapters.map((chapter, i) => {
+          const total = chapter.sections.length
+          const done = chapter.sections.filter((s) => s.slug && read.has(s.slug)).length
+          const pct = total ? Math.round((done / total) * 100) : 0
+          const count = allExercises.filter((e) => e.chapter === chapter.n).length
+          const state = done === 0 ? 'todo' : done === total ? 'done' : 'doing'
+          const status = done === 0 ? 'Pas commencé' : `${pct} % lu`
+          return (
+            <li key={chapter.slug}>
+              <Link
+                to={`/chapitre/${chapter.slug}`}
+                className={`a-row ${state}`}
+                style={{ '--p': pct, '--d': `${(0.06 * i).toFixed(2)}s` } as React.CSSProperties}
+                aria-label={`Chapitre ${chapter.n}, ${chapter.title}, ${done === 0 ? 'pas commencé' : status}`}
               >
-                <Link
-                  to={`/chapitre/${c.slug}`}
-                  className="group grid grid-cols-[2rem_1fr] items-baseline gap-x-4 gap-y-1 border-b border-line py-6 no-underline md:grid-cols-[3rem_1fr_9rem] md:py-7"
-                >
-                  <span className="font-serif text-[0.95rem] text-soft">{c.n}</span>
-                  <span className="font-serif text-[1.22rem] leading-snug transition-colors group-hover:underline md:text-[1.45rem]">
-                    {c.title}
-                  </span>
-                  <span className="col-start-2 mt-1 text-[0.78rem] text-faint md:col-start-3 md:mt-0 md:text-right">
-                    {done > 0
-                      ? `${done} / ${c.sections.length} ${done > 1 ? 'rédigées' : 'rédigée'}`
-                      : `${c.sections.length} sections`}
-                  </span>
-                </Link>
-              </motion.div>
-            )
-          })}
-        </div>
-      </section>
-
-      <section className="grid gap-10 border-t border-line py-14 md:grid-cols-2 md:gap-16 md:py-20">
-        <div>
-          <h2 className="m-0 font-serif text-[1.35rem] md:text-[1.5rem]">Exercices</h2>
-          <p className="course mt-3 text-[1rem] text-soft">
-            {exerciseSets.length} séries : les exercices de fin de chapitre du cours, les séries de TD, et les exercices
-            de révision. Chaque réponse est rédigée étape par étape.
-          </p>
-          <Link
-            to="/exercices"
-            className="mt-5 inline-flex items-center gap-2 border-b border-line pb-1 text-[0.85rem] no-underline transition-colors hover:border-ink hover:text-ink"
-          >
-            Voir les séries
-            <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
-          </Link>
-        </div>
-
-        <div>
-          <h2 className="m-0 font-serif text-[1.35rem] md:text-[1.5rem]">Examens</h2>
-          <p className="course mt-3 text-[1rem] text-soft">
-            {exams.length} sujets d’examen, avec le barème et le corrigé détaillé : sessions normales et de rattrapage.
-          </p>
-          <Link
-            to="/examens"
-            className="mt-5 inline-flex items-center gap-2 border-b border-line pb-1 text-[0.85rem] no-underline transition-colors hover:border-ink hover:text-ink"
-          >
-            Voir les sujets
-            <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
-          </Link>
-        </div>
-      </section>
-    </div>
+                <span className="a-num" aria-hidden="true">
+                  {chapter.n}
+                </span>
+                <div>
+                  <h2 className="a-title">{chapter.title}</h2>
+                  <div className="a-foot">
+                    <span>
+                      {total} sections · {count} exercice{count > 1 ? 's' : ''}
+                    </span>
+                    <span className="a-status">{status}</span>
+                  </div>
+                </div>
+                <span className="a-bar" aria-hidden="true">
+                  <i />
+                </span>
+              </Link>
+            </li>
+          )
+        })}
+      </ol>
+    </main>
   )
 }
