@@ -6,6 +6,8 @@ import { Exercices } from '../pages/Exercices'
 import { Home } from '../pages/Home'
 import { NotFound } from '../pages/NotFound'
 import { Section11 } from '../pages/Section11'
+import { Section12, Section13, Section14, Section15 } from '../pages/Sections'
+import { Section16 } from '../pages/Section16'
 import { Dock } from './Dock'
 import { Mark } from './Marks'
 import { SwipeTrack } from './SwipeTrack'
@@ -47,7 +49,16 @@ export function Layout() {
   }, [])
 
   const slug = pathname.match(/^\/chapitre\/([^/]+)/)?.[1] ?? '1'
-  const course = pathname === '/chapitre/1/1-1' ? <Section11 /> : <ChapterPage slug={slug} />
+  const section = pathname.match(/^\/chapitre\/1\/(1-[1-6])$/)?.[1]
+  const written: Record<string, React.ReactNode> = {
+    '1-1': <Section11 />,
+    '1-2': <Section12 />,
+    '1-3': <Section13 />,
+    '1-4': <Section14 />,
+    '1-5': <Section15 />,
+    '1-6': <Section16 />,
+  }
+  const course = section ? written[section] : <ChapterPage slug={slug} />
   const screens = [<Home />, course, <Exercices />, <Examens />]
 
   return (
