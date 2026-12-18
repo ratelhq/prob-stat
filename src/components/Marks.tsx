@@ -35,29 +35,29 @@ export function Mark({ id, size = 24 }: { id: MarkId; size?: number }) {
   }
 
   if (id === 'B') {
-    // A vessel holding three balls: two full, one empty.
+    // A vessel with a lip, holding three balls: two full, one empty.
     return (
       <svg {...common}>
         <path
-          d="M5.2 6.2h13.6v7.1a6.8 6.8 0 0 1-13.6 0z"
+          d="M6.3 7.6h11.4v5.4a5.7 5.7 0 0 1-11.4 0z"
           stroke="currentColor"
           strokeWidth="1.5"
           strokeLinejoin="round"
         />
-        <circle cx="12" cy="10.4" r="2.05" fill={ACCENT} />
-        <circle cx="9" cy="15.2" r="2.05" fill={ACCENT} />
-        <circle cx="15" cy="15.2" r="2.05" stroke={ACCENT} strokeWidth="1.3" />
+        <path d="M4.6 7.6h14.8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="12" cy="10.1" r="1.75" fill={ACCENT} />
+        <circle cx="9.7" cy="13.4" r="1.75" fill={ACCENT} />
+        <circle cx="14.3" cy="13.4" r="1.75" stroke={ACCENT} strokeWidth="1.2" />
       </svg>
     )
   }
 
   if (id === 'C') {
-    // A bracket open in the middle: the interval.
+    // A measure that carries its margin: two caps, the line broken in the middle.
     return (
       <svg {...common}>
-        <path d="M3.2 12h6M14.8 12h6" stroke={ACCENT} strokeWidth="1.6" strokeLinecap="round" />
-        <path d="M3.2 8.3v7.4M20.8 8.3v7.4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        <path d="M9.2 9.5v5M14.8 9.5v5" stroke={ACCENT} strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M3 12h6.6M14.4 12h6.6" stroke={ACCENT} strokeWidth="1.7" strokeLinecap="round" />
+        <path d="M3 9.5v5M21 9.5v5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
       </svg>
     )
   }
