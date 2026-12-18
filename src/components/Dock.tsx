@@ -317,7 +317,7 @@ export function Dock({
                   >
                     <span className="sheet-n">{entry.num}</span>
                     <span className="sheet-t">{entry.title}</span>
-                    <span className="sheet-dot" aria-hidden="true" />
+                    {(pending ?? pathname) === entry.to ? <span className="sheet-dot" aria-hidden="true" /> : null}
                   </button>
                 ))}
               </div>
