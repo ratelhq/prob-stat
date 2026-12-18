@@ -956,7 +956,9 @@
 
 .swipe-viewport {
   position: relative;
-  overflow-x: clip;
+  /* Clipped on both axes: the four panels sit side by side, and the tallest of
+     them must not add its extra height to the document under a short page. */
+  overflow: clip;
 }
 
 .swipe-track {
