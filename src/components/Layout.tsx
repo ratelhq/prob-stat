@@ -29,6 +29,14 @@ const known = (pathname: string) =>
   pathname.startsWith('/exercices') ||
   pathname.startsWith('/examens')
 
+/* The three places the dock's tabs lead, for a mouse. Same links, same order
+   as the top bar had before the dock; the square mark still goes home. */
+const navItems = [
+  { to: '/chapitre/1', label: 'Le cours', match: (p: string) => p.startsWith('/chapitre') },
+  { to: '/exercices', label: 'Exercices', match: (p: string) => p.startsWith('/exercices') },
+  { to: '/examens', label: 'Examens', match: (p: string) => p.startsWith('/examens') },
+]
+
 export function Layout() {
   const { pathname } = useLocation()
   const [sheet, setSheet] = useState(false)
@@ -46,6 +54,18 @@ export function Layout() {
     setSheet(false)
   }, [pathname])
 
+  /* From 768 px the dock does not exist: if the sheet was open when the window
+     grew, it closes rather than hanging over a page with no control under it. */
+  useEffect(() => {
+    const wide = window.matchMedia('(min-width: 768px)')
+    const sync = () => {
+      if (wide.matches) setSheet(false)
+    }
+    sync()
+    wide.addEventListener('change', sync)
+    return () => wide.removeEventListener('change', sync)
+  }, [])
+
   const slug = pathname.match(/^\/chapitre\/([^/]+)/)?.[1] ?? '1'
   const course = pathname === '/chapitre/1/1-1' ? <Section11 /> : <ChapterPage slug={slug} />
   const screens = [<Home />, course, <Exercices />, <Examens />]
@@ -59,6 +79,18 @@ export function Layout() {
           </span>
           <span className="top-name">Probabilités &amp; Statistique</span>
         </Link>
+
+        <nav className="top-nav" aria-label="Sections du cours">
+          {navItems.map((item) => {
+            const on = item.match(pathname)
+            return (
+              <Link key={item.to} to={item.to} aria-current={on ? 'page' : undefined}>
+                {item.label}
+              </Link>
+            )
+          })}
+        </nav>
+
         <ThemeSwitch />
       </header>
 

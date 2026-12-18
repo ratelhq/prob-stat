@@ -34,6 +34,8 @@ export function Dock({
   const navigate = useNavigate()
   const [hidden, setHidden] = useState(false)
   const [pending, setPending] = useState<string | null>(null)
+  const [more, setMore] = useState(false)
+  const list = useRef<HTMLDivElement>(null)
   const blob = useRef<HTMLSpanElement>(null)
   const disc = useRef<HTMLSpanElement>(null)
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
@@ -111,6 +113,24 @@ export function Dock({
   useEffect(() => {
     setHidden(false)
   }, [pathname])
+
+  /* Whether the sommaire has rows below the fold, so the fade only shows when
+     there is something under it. */
+  useEffect(() => {
+    if (!open) return
+    const el = list.current
+    if (!el) return
+    const check = () => setMore(el.scrollHeight - el.scrollTop - el.clientHeight > 4)
+    check()
+    const settle = window.setTimeout(check, 80)
+    el.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    return () => {
+      window.clearTimeout(settle)
+      el.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+    }
+  }, [open])
 
   const go = (index: number) => {
     onClose()
@@ -226,7 +246,7 @@ export function Dock({
           }}
           onClick={() => go(2)}
           aria-label="Exercices"
-          aria-current={active(3) ? 'page' : undefined}
+          aria-current={active(2) ? 'page' : undefined}
         >
           <svg viewBox="0 0 24 24">
             <path className="dock-fill dock-pencil" d="M5 19l.8-3.6L16 5.2a2 2 0 012.8 2.8L8.6 18.2z" />
@@ -245,7 +265,7 @@ export function Dock({
           }}
           onClick={() => go(3)}
           aria-label="Examens"
-          aria-current={active(4) ? 'page' : undefined}
+          aria-current={active(3) ? 'page' : undefined}
         >
           <svg viewBox="0 0 24 24">
             <rect className="dock-fill" x="5.5" y="5" width="13" height="15" rx="2.5" />
@@ -277,7 +297,7 @@ export function Dock({
               transition={{ duration: 0.4, ease: [0.34, 1.35, 0.5, 1] }}
             >
               <h2>Sommaire</h2>
-              <div className="sheet-list">
+              <div className="sheet-list" ref={list}>
                 {entries.map((entry) => (
                   <button
                     key={`${entry.to}-${entry.num}`}
@@ -295,6 +315,7 @@ export function Dock({
                   </button>
                 ))}
               </div>
+              <span className="sheet-more" data-on={more} aria-hidden="true" />
             </motion.div>
           </>
         ) : null}

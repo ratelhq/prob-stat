@@ -17,12 +17,31 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
   const [height, setHeight] = useState<number | null>(null)
   const indexRef = useRef(index)
   indexRef.current = index
+  const firstPaint = useRef(true)
+  const shown = useRef(index)
 
   const width = () => viewport.current?.offsetWidth ?? window.innerWidth
 
+  /* A link in the top bar moves the track the same way a swipe does: it slides,
+     it does not jump. The first paint is placed, not animated. */
   useEffect(() => {
-    x.set(-index * width())
+    const w = width()
+    if (firstPaint.current) {
+      firstPaint.current = false
+      x.set(-index * w)
+    } else if (shown.current !== index) {
+      animate(x, -index * w, { duration: 0.45, ease: [0.22, 1, 0.36, 1] })
+    } else {
+      x.set(-index * w)
+    }
+    shown.current = index
   }, [index, x])
+
+  useEffect(() => {
+    const place = () => x.set(-indexRef.current * width())
+    window.addEventListener('resize', place)
+    return () => window.removeEventListener('resize', place)
+  }, [x])
 
   // The box takes the height of the section on screen, so a short section
   // never leaves the empty body of a long one below it.
@@ -124,7 +143,12 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
       if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY, e.target)
     }
     const onTouchMove = (e: TouchEvent) => move(e.touches[0].clientX, e.touches[0].clientY, e)
-    const onMouseDown = (e: MouseEvent) => start(e.clientX, e.clientY, e.target)
+    /* The mouse only swipes on the phone layout, where the dock is the only
+       navigation. From 768 px a drag is a text selection, not a gesture. */
+    const onMouseDown = (e: MouseEvent) => {
+      if (window.matchMedia('(min-width: 768px)').matches) return
+      start(e.clientX, e.clientY, e.target)
+    }
     const onMouseMove = (e: MouseEvent) => move(e.clientX, e.clientY, e)
 
     document.addEventListener('touchstart', onTouchStart, { passive: true })
