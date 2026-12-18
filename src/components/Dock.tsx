@@ -317,9 +317,7 @@ export function Dock({
                   >
                     <span className="sheet-n">{entry.num}</span>
                     <span className="sheet-t">{entry.title}</span>
-                    <svg className="sheet-ck" viewBox="0 0 20 20">
-                      <path pathLength={1} d="M4.5 10.5l3.5 3.5 7.5-8" />
-                    </svg>
+                    <span className="sheet-dot" aria-hidden="true" />
                   </button>
                 ))}
               </div>

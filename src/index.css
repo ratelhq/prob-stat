@@ -897,6 +897,15 @@
   flex: 1;
 }
 
+.sheet-dot {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--d-ink);
+  margin-left: 4px;
+}
+
 .sheet-ck {
   width: 20px;
   height: 20px;
