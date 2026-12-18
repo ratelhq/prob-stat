@@ -52,7 +52,7 @@ export function Exercise({ data }: { data: ExerciseData }) {
 
       <div className="course ex-statement mt-3">{data.statement}</div>
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 md:justify-end">
         {data.hint ? (
           <button
             type="button"
