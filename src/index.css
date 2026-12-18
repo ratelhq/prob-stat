@@ -36,7 +36,8 @@
   --d-orbfg: #fff;
   --d-wash: 255, 255, 255;
   /* A section that is not written yet: 3.28:1 on the plate, so it is
-     secondary but still readable. */
+     secondary but still readable. A written one is darker still. */
+  --d-item: #4d4d4d;
   --d-dim: #8e8e8e;
   color-scheme: light;
 }
@@ -64,6 +65,7 @@
   --d-orb2: #d4d4d7;
   --d-orbfg: #111;
   --d-wash: 14, 14, 16;
+  --d-item: #b2b2b2;
   --d-dim: #868686;
   color-scheme: dark;
 }
@@ -1142,7 +1144,7 @@
   border: 0;
   border-radius: 18px;
   padding: 13px 14px;
-  color: var(--d-muted);
+  color: var(--d-item);
   font-family: theme(fontFamily.serif);
   font-size: 18px;
   cursor: pointer;
