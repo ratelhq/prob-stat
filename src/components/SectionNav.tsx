@@ -9,6 +9,18 @@ import { useEffect, useRef } from 'react'
 
 export type NavChapter = { c: number; name: string; ids: string[] }
 
+/* Where a chapter name may split when its cell is narrow. Soft hyphens only take
+   effect when the word does not fit, and they put the hyphen on a syllable, so
+   a long name wraps like French prose instead of breaking anywhere. */
+const BREAKS: Record<string, string> = {
+  'Notions de probabilités et variables aléatoires': 'Notions de probabi\u00ADlités et variables aléatoires',
+  'Statistique descriptive': 'Statistique descrip\u00ADtive',
+  'Échantillonnage et estimation': 'Échantillon\u00ADnage et estimation',
+  'Tests d’hypothèses': 'Tests d’hy\u00ADpothèses',
+}
+
+const label = (name: string) => BREAKS[name] ?? name
+
 export function SectionNav({
   chapters,
   current,
@@ -88,7 +100,7 @@ export function SectionNav({
               aria-current={ch.c === c ? 'true' : undefined}
             >
               <b>{String(ch.c).padStart(2, '0')}</b>
-              <span>{ch.name}</span>
+              <span>{label(ch.name)}</span>
             </button>
           ))}
         </div>

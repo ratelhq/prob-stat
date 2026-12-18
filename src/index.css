@@ -3956,7 +3956,10 @@
 .sn-chs {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  /* minmax(0, 1fr) and not 1fr: a long word in one name must not widen its
+     column, or the four cells come out different widths and the ink bar stops
+     landing on their edges. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   border-top: 1px solid rgb(var(--line));
 }
 
@@ -3973,7 +3976,7 @@
 .sn-ch {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   padding: 16px 8px 4px 0;
   color: rgb(var(--ink-faint));
   text-align: left;
@@ -3983,6 +3986,15 @@
 .sn-ch + .sn-ch {
   padding-left: 12px;
   border-left: 1px solid rgb(var(--line));
+}
+
+.sn-ch {
+  min-width: 0;
+}
+
+.sn-ch span,
+.sn-ch b {
+  text-align: left;
 }
 
 .sn-ch b {
@@ -4002,6 +4014,8 @@
   font: 500 11px/1.35 theme(fontFamily.sans);
   color: rgb(var(--ink-faint));
   transition: color 0.35s;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .sn-ch.on {
