@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ThemeSwitch } from '../components/ThemeSwitch'
+import { ScreenHeader } from '../components/ScreenHeader'
 import { chapters } from '../data/course'
 import { chapterExercises } from '../data/chapterExercises'
 import { useReadSections } from '../lib/progress'
@@ -40,10 +40,9 @@ export function Home() {
 
   return (
     <main className="home">
-      <header className="course">
+      <ScreenHeader>
         <h1>Probabilités &amp; Statistique</h1>
-        <ThemeSwitch />
-      </header>
+      </ScreenHeader>
 
       <ol className="list" ref={list}>
         {chapters.map((chapter, i) => {

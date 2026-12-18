@@ -1,6 +1,7 @@
 import { ExerciseList, type ExerciseData } from '../components/Exercise'
 import { chapters } from '../data/course'
 import { chapterExercises } from '../data/chapterExercises'
+import { ScreenHeader } from '../components/ScreenHeader'
 import { exercises } from './Section11Exercises'
 
 const all: ExerciseData[] = [...exercises, ...chapterExercises]
@@ -10,9 +11,7 @@ const all: ExerciseData[] = [...exercises, ...chapterExercises]
 export function Exercices() {
   return (
     <main className="accueil a-page">
-      <nav className="a-crumb" aria-label="Fil d’Ariane">
-        <b>Exercices</b>
-      </nav>
+      <ScreenHeader>Exercices</ScreenHeader>
 
       <h1 className="a-title-page">Les exercices</h1>
       <p className="a-sub">

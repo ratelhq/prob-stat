@@ -1299,13 +1299,14 @@
   margin: 0;
 }
 
-/* One box for every display formula, in the answers as on the page. */
+/* A display formula is not a box: it sits on its own line with the page's own
+   air above and below, like the paragraphs around it. */
 .formula {
-  margin: 12px 0 18px;
-  padding: 14px 18px;
-  border: 1px solid rgb(var(--edge));
-  border-radius: 12px;
-  background: rgb(var(--paper-raise));
+  margin: 1.75rem 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
   text-align: center;
   overflow-x: auto;
   overflow-y: hidden;
@@ -2304,8 +2305,10 @@
 }
 
 .a-page {
-  padding-top: calc(76px + env(safe-area-inset-top, 0px));
-  /* The previous/next row below carries the clearance for the dock. */
+  /* The sticky header sits above the content in the flow, so the page needs no
+     top padding of its own; the previous/next row below carries the clearance
+     for the dock. */
+  padding-top: 0;
   padding-bottom: 0;
 }
 
@@ -2453,44 +2456,10 @@
   padding: 0 24px calc(120px + env(safe-area-inset-bottom, 0px));
 }
 
-.home .course {
-  position: sticky;
-  top: 0;
-  z-index: 11;
-  margin: 0 -24px;
-  padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 14px;
-  height: calc(62px + env(safe-area-inset-top, 0px));
-  display: flex;
-  align-items: center;
-  background: var(--d-bg);
-  font-family: theme(fontFamily.serif);
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 1;
-  letter-spacing: -0.01em;
-}
-
-.home .course h1 {
-  font: inherit;
-  margin: 0;
-}
-
-/* The switch lives in the header here, not floating over the page. */
-.home .course .sw {
-  /* Relative, not static: the knob and the dots are positioned against the
-     button, so it must stay a containing block while sitting in the row. */
-  position: relative;
-  top: auto;
-  right: auto;
-  margin-left: auto;
-  flex: none;
-}
-
 .home .list {
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 1px solid var(--d-line);
 }
 
 .home .row {
@@ -2625,4 +2594,42 @@
 
 .home .todo .bar i {
   display: none;
+}
+
+/* ---------------------------------------------- his sticky header, everywhere */
+.sh {
+  position: sticky;
+  top: 0;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: calc(62px + env(safe-area-inset-top, 0px));
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 14px;
+  margin: 0 -24px;
+  background: var(--d-bg);
+  border-bottom: 1px solid var(--d-line);
+  font-family: theme(fontFamily.serif);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.sh h1 {
+  font: inherit;
+  margin: 0;
+}
+
+.sh .a-crumb {
+  margin: 0;
+}
+
+/* The switch lives in the header, not floating over the page. */
+.sh .sw {
+  position: relative;
+  top: auto;
+  right: auto;
+  margin-left: auto;
+  flex: none;
 }

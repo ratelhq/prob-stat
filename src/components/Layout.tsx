@@ -48,9 +48,9 @@ export function Layout() {
 
   return (
     <div className="relative flex flex-col">
-      {/* On the Accueil the switch sits in his sticky header; everywhere else
-          it floats at the top right, as his file has it. */}
-      {pathname === '/' ? null : <ThemeSwitch />}
+      {/* Every screen carries its own sticky header with the switch in it;
+          only the not-found page has none, so it keeps the floating one. */}
+      {known(pathname) ? null : <ThemeSwitch />}
 
       {known(pathname) ? (
         <SwipeTrack screens={screens} />

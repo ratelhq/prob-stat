@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import { ScreenHeader } from '../components/ScreenHeader'
 import { Sources } from '../components/Sources'
 import { chapterBySlug } from '../data/course'
 import { NotFound } from './NotFound'
@@ -12,11 +13,13 @@ export function ChapterPage({ slug: fixed }: { slug?: string } = {}) {
 
   return (
     <div className="accueil a-page">
-      <nav className="a-crumb" aria-label="Fil d’Ariane">
-        <Link to="/cours">Le cours</Link>
-        <span aria-hidden="true">›</span>
-        <b>Chapitre {chapter.n}</b>
-      </nav>
+      <ScreenHeader>
+        <nav className="a-crumb" aria-label="Fil d’Ariane">
+          <Link to="/cours">Le cours</Link>
+          <span aria-hidden="true">›</span>
+          <b>Chapitre {chapter.n}</b>
+        </nav>
+      </ScreenHeader>
 
       <h1 className="a-title-page">{chapter.title}</h1>
       <p className="a-sub">{chapter.goal}</p>

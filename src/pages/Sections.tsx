@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { ScreenHeader } from '../components/ScreenHeader'
 import { PageHead } from '../components/PageHead'
 import { Formula, M, Result } from '../lib/math'
 
@@ -46,7 +48,14 @@ function Loi({ rows, head }: { head: [string, string]; rows: Array<[string, stri
 
 function Page({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mx-auto w-full max-w-page px-6 pt-[76px] md:px-8">
+    <div className="mx-auto w-full max-w-page px-6 md:px-8">
+      <ScreenHeader>
+        <nav className="a-crumb" aria-label="Fil d’Ariane">
+          <Link to="/cours">Le cours</Link>
+          <span aria-hidden="true">›</span>
+          <Link to="/chapitre/1">Chapitre 1</Link>
+        </nav>
+      </ScreenHeader>
       <article className="course max-w-prose">{children}</article>
     </div>
   )

@@ -1,12 +1,11 @@
 import { exams } from '../data/course'
+import { ScreenHeader } from '../components/ScreenHeader'
 
 /** Examens: the five sujets as numbered rows, in his language. */
 export function Examens() {
   return (
     <main className="accueil a-page">
-      <nav className="a-crumb" aria-label="Fil d’Ariane">
-        <b>Examens</b>
-      </nav>
+      <ScreenHeader>Examens</ScreenHeader>
 
       <h1 className="a-title-page">Les sujets d’examen</h1>
       <p className="a-sub">

@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { ScreenHeader } from '../components/ScreenHeader'
 import { DecisionKey, Examples, Notion } from '../components/Notion'
 import { PageHead } from '../components/PageHead'
 import { Sources } from '../components/Sources'
@@ -32,7 +34,14 @@ function H3({ children }: { children: React.ReactNode }) {
 
 export function Section11() {
   return (
-    <div className="mx-auto w-full max-w-page px-6 pt-[76px] md:px-8">
+    <div className="mx-auto w-full max-w-page px-6 md:px-8">
+      <ScreenHeader>
+        <nav className="a-crumb" aria-label="Fil d’Ariane">
+          <Link to="/cours">Le cours</Link>
+          <span aria-hidden="true">›</span>
+          <Link to="/chapitre/1">Chapitre 1</Link>
+        </nav>
+      </ScreenHeader>
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-16">
         <article className="min-w-0">
           <PageHead

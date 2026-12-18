@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { ScreenHeader } from '../components/ScreenHeader'
 import { ExerciseList } from '../components/Exercise'
 import { PageHead } from '../components/PageHead'
 import { exercises } from './Section11Exercises'
@@ -6,7 +8,14 @@ import { chapterExercises } from '../data/chapterExercises'
 /** 1.6 Exercices du chapitre 1, in the exercise row design. */
 export function Section16() {
   return (
-    <div className="mx-auto w-full max-w-page px-6 pt-[76px] md:px-8">
+    <div className="mx-auto w-full max-w-page px-6 md:px-8">
+      <ScreenHeader>
+        <nav className="a-crumb" aria-label="Fil d’Ariane">
+          <Link to="/cours">Le cours</Link>
+          <span aria-hidden="true">›</span>
+          <Link to="/chapitre/1">Chapitre 1</Link>
+        </nav>
+      </ScreenHeader>
       <PageHead
         rule={false}
         className="pb-12"

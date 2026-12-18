@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { chapters } from '../data/course'
 import { useReadSections } from '../lib/progress'
+import { ScreenHeader } from '../components/ScreenHeader'
 
 /** Le cours: the four chapters, in his rows, without the exercise counts. */
 export function Course() {
@@ -8,7 +9,7 @@ export function Course() {
 
   return (
     <main className="accueil">
-      <h1 className="a-course">Le cours</h1>
+      <ScreenHeader>Le cours</ScreenHeader>
 
       <ol className="a-list">
         {chapters.map((chapter, i) => {
