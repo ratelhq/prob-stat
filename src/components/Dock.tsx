@@ -69,35 +69,46 @@ export function Dock({
      finger (a short linear transition, so the blob feels attached without
      lagging), 'settle' for the release, with the same easing a tap uses. */
   const mode = useRef<'instant' | 'drag' | 'settle'>('instant')
+  /* The goo blob is the liquid: it travels with the finger. The tinted disc is
+     the marker: it belongs to the active tab and only moves when the active
+     tab changes, on a short ease of its own. */
   const setBlob = useCallback((x: number, next: 'instant' | 'drag' | 'settle' | 'commit', dur?: number) => {
     const b = blob.current
-    const d = disc.current
-    if (!b || !d) return
+    if (!b) return
     if (next === 'commit') {
-      /* One commit, one duration: the blob lands on the same frame as the
-         track, so the two never separate. */
-      for (const el of [b, d]) {
-        el.classList.remove('no-anim', 'drag-anim')
-        el.style.transitionDuration = `${dur ?? 280}ms`
-        el.style.transitionTimingFunction = 'cubic-bezier(0.22, 1, 0.36, 1)'
-      }
+      b.classList.remove('no-anim', 'drag-anim')
+      b.style.transitionDuration = `${dur ?? 280}ms`
+      b.style.transitionTimingFunction = 'cubic-bezier(0.22, 1, 0.36, 1)'
       mode.current = 'settle'
     } else if (b.style.transitionDuration) {
       b.style.transitionDuration = ''
       b.style.transitionTimingFunction = ''
-      d.style.transitionDuration = ''
-      d.style.transitionTimingFunction = ''
       mode.current = 'instant'
     }
     if (mode.current !== next && next !== 'commit') {
       b.classList.toggle('no-anim', next === 'instant')
-      d.classList.toggle('no-anim', next === 'instant')
       b.classList.toggle('drag-anim', next === 'drag')
-      d.classList.toggle('drag-anim', next === 'drag')
       mode.current = next
     }
     b.style.transform = `translateX(${x}px)`
+  }, [])
+
+  const setDisc = useCallback((x: number, dur = 0) => {
+    const d = disc.current
+    if (!d) return
+    if (dur) {
+      d.classList.remove('no-anim')
+      d.style.transitionDuration = `${dur}ms`
+      d.style.transitionTimingFunction = 'cubic-bezier(0.3, 1.45, 0.5, 1)'
+    } else {
+      d.classList.add('no-anim')
+      d.style.transitionDuration = ''
+    }
     d.style.transform = `translateX(${x + 7}px)`
+    if (!dur) {
+      void d.offsetWidth
+      d.classList.remove('no-anim')
+    }
   }, [])
 
   const columnCentre = useCallback(
@@ -116,19 +127,24 @@ export function Dock({
     dock.setCommit = setCommitMs
   }, [setBlob, columnCentre, open])
 
-  // Every change of tab, or of the sheet, carries the blob to its column.
+  // Every change of tab, or of the sheet, carries the blob and the disc to
+  // their columns; the disc takes a short ease so the move is visible.
   useEffect(() => {
     setBlob(columnCentre(target.current), 'settle')
-  }, [cur, open, setBlob, columnCentre])
+    setDisc(columnCentre(target.current), 200)
+  }, [cur, open, liveActive, setBlob, setDisc, columnCentre])
 
   // First paint, rotation and the fonts landing: placed, not animated.
   useEffect(() => {
-    const place = () => setBlob(columnCentre(target.current), 'instant')
+    const place = () => {
+      setBlob(columnCentre(target.current), 'instant')
+      setDisc(columnCentre(target.current))
+    }
     place()
     window.addEventListener('resize', place)
     document.fonts?.ready.then(place).catch(() => {})
     return () => window.removeEventListener('resize', place)
-  }, [setBlob, columnCentre])
+  }, [setBlob, setDisc, columnCentre])
 
   // The dock steps out of the way while you read down, and comes back up.
   useEffect(() => {
@@ -204,6 +220,7 @@ export function Dock({
     const path = SECTIONS[index].path
     if (path === pathname) {
       setBlob(columnCentre(dockColumn(index)), 'settle')
+      setDisc(columnCentre(dockColumn(index)), 200)
       return
     }
     try {
