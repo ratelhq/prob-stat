@@ -6,20 +6,30 @@ import { SECTIONS, dock, dockColumn, sectionIndex } from '../lib/sections'
 
 const BLOB = 60
 
-type Entry = { num: string; title: string; to: string; written: boolean }
-
-/** The sommaire lists the course itself, in its own order and numbering. */
-const entries: Entry[] = chapters.flatMap((chapter) =>
+/** The twenty sections of the course, flat, in the order the histogram shows
+    them: the sheet counts them and the caption names the chapter. */
+const sections = chapters.flatMap((chapter) =>
   chapter.sections.map((section) => {
     const written = section.status === 'written' && !!section.slug
     return {
       num: section.num,
       title: section.title,
+      chapterN: chapter.n,
+      chapterTitle: chapter.title,
       written,
       to: written ? `/chapitre/${chapter.slug}/${section.slug}` : `/chapitre/${chapter.slug}`,
+      firstOfChapter: section.num === chapter.sections[0]?.num,
     }
   }),
 )
+
+/** His curve: one bar per section, heights on a bell. */
+function barHeight(i: number, n: number) {
+  const x = -2.1 + (i + 0.5) * (4.2 / n)
+  return Math.round(24 + 96 * Math.exp(-x * x * 0.425))
+}
+
+const LIFT = [-10, -4, -1.5]
 
 export function Dock({
   open,
@@ -33,9 +43,10 @@ export function Dock({
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const [hidden, setHidden] = useState(false)
-  const [pending, setPending] = useState<string | null>(null)
-  const [more, setMore] = useState(false)
-  const list = useRef<HTMLDivElement>(null)
+  const [sel, setSel] = useState(0)
+  const [capIn, setCapIn] = useState(0)
+  const hist = useRef<HTMLDivElement>(null)
+  const scrubbing = useRef(false)
   const blob = useRef<HTMLSpanElement>(null)
   const disc = useRef<HTMLSpanElement>(null)
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
@@ -114,23 +125,53 @@ export function Dock({
     setHidden(false)
   }, [pathname])
 
-  /* Whether the sommaire has rows below the fold, so the fade only shows when
-     there is something under it. */
+  /* Opening the sheet lands on the section on screen, and the caption replays
+     its rise each time the selection changes. */
   useEffect(() => {
     if (!open) return
-    const el = list.current
-    if (!el) return
-    const check = () => setMore(el.scrollHeight - el.scrollTop - el.clientHeight > 4)
-    check()
-    const settle = window.setTimeout(check, 80)
-    el.addEventListener('scroll', check, { passive: true })
-    window.addEventListener('resize', check)
-    return () => {
-      window.clearTimeout(settle)
-      el.removeEventListener('scroll', check)
-      window.removeEventListener('resize', check)
-    }
-  }, [open])
+    const here = sections.findIndex((x) => pathname === x.to)
+    setSel(here >= 0 ? here : 0)
+    setCapIn((n) => n + 1)
+  }, [open, pathname])
+
+  const pick = (i: number) => {
+    setSel((cur) => {
+      if (i === cur) return cur
+      try {
+        navigator.vibrate?.(6)
+      } catch {
+        /* no haptics on this device */
+      }
+      setCapIn((n) => n + 1)
+      return i
+    })
+  }
+
+  const nearest = (clientX: number) => {
+    const el = hist.current
+    if (!el) return 0
+    const cols = [...el.children]
+    let best = 0
+    let dist = Infinity
+    cols.forEach((col, i) => {
+      const r = col.getBoundingClientRect()
+      const d = Math.abs(clientX - (r.left + r.width / 2))
+      if (d < dist) {
+        dist = d
+        best = i
+      }
+    })
+    return best
+  }
+
+  /* His commit: the sheet closes, then the course screen opens. */
+  const commit = () => {
+    const target = sections[sel]
+    window.setTimeout(() => {
+      onClose()
+      navigate(target.to)
+    }, 120)
+  }
 
   const go = (index: number) => {
     onClose()
@@ -145,16 +186,6 @@ export function Dock({
       /* no haptics on this device: nothing to do */
     }
     navigate(path)
-  }
-
-  const pick = (entry: Entry) => {
-    if (!entry.written) return
-    setPending(entry.to)
-    window.setTimeout(() => {
-      setPending(null)
-      onClose()
-      navigate(entry.to)
-    }, 300)
   }
 
   const active = (index: number) => !open && cur === index
@@ -304,23 +335,83 @@ export function Dock({
               exit={{ opacity: 0, y: 20, scale: 0.96 }}
               transition={{ duration: 0.4, ease: [0.34, 1.35, 0.5, 1] }}
             >
-              <h2>Sommaire</h2>
-              <div className="sheet-list" ref={list}>
-                {entries.map((entry) => (
-                  <button
-                    key={`${entry.to}-${entry.num}`}
-                    type="button"
-                    className="sheet-item"
-                    data-sel={(pending ?? pathname) === entry.to}
-                    data-written={entry.written}
-                    onClick={() => pick(entry)}
-                  >
-                    <span className="sheet-n">{entry.num}</span>
-                    <span className="sheet-t">{entry.title}</span>
-                  </button>
-                ))}
+              <div className="sheet-head">
+                <h2>Sommaire</h2>
+                <span className="sheet-count">
+                  {sel + 1} / {sections.length}
+                </span>
               </div>
-              <span className="sheet-more" data-on={more} aria-hidden="true" />
+
+              <div
+                className="sheet-hist"
+                ref={hist}
+                role="slider"
+                tabIndex={0}
+                aria-label="Sections du cours"
+                aria-valuemin={1}
+                aria-valuemax={sections.length}
+                aria-valuenow={sel + 1}
+                aria-valuetext={`${sections[sel].num} ${sections[sel].title}`}
+                onPointerDown={(e) => {
+                  scrubbing.current = true
+                  try {
+                    e.currentTarget.setPointerCapture(e.pointerId)
+                  } catch {
+                    /* no pointer capture on this device */
+                  }
+                  pick(nearest(e.clientX))
+                }}
+                onPointerMove={(e) => {
+                  if (scrubbing.current) pick(nearest(e.clientX))
+                }}
+                onPointerUp={() => {
+                  scrubbing.current = false
+                }}
+                onPointerCancel={() => {
+                  scrubbing.current = false
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') pick(Math.max(0, sel - 1))
+                  else if (e.key === 'ArrowRight' || e.key === 'ArrowUp')
+                    pick(Math.min(sections.length - 1, sel + 1))
+                  else if (e.key === 'Enter' || e.key === ' ') commit()
+                  else return
+                  e.preventDefault()
+                }}
+              >
+                {sections.map((section, i) => {
+                  const lift = LIFT[Math.abs(i - sel)] ?? 0
+                  return (
+                    <span
+                      key={section.num}
+                      className="sheet-col"
+                      data-past={i < sel}
+                      data-sel={i === sel}
+                      data-chapter-start={section.firstOfChapter && i > 0}
+                      style={{ '--lift': `${lift}px` } as React.CSSProperties}
+                    >
+                      <i className="sheet-bar" style={{ '--h': `${barHeight(i, sections.length)}px` } as React.CSSProperties} />
+                      <em className="sheet-no">{section.firstOfChapter ? section.num : ''}</em>
+                    </span>
+                  )
+                })}
+              </div>
+
+              <div className="sheet-cap" key={capIn} data-in="true">
+                <div className="sheet-cap-text">
+                  <small>
+                    Chapitre {sections[sel].chapterN} · {sections[sel].chapterTitle}
+                  </small>
+                  <b>{sections[sel].title}</b>
+                </div>
+                <button type="button" className="sheet-go" onClick={commit} aria-label="Ouvrir la section">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </button>
+              </div>
+
+              <p className="sheet-tip">Glissez pour choisir, puis touchez la flèche pour ouvrir</p>
             </motion.div>
           </>
         ) : null}
