@@ -154,7 +154,7 @@ export function ExamSheet({ paper, onClose }: { paper: ExamPaper; onClose: () =>
     const fit = () => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
-        if (box.current) fitFormulas(box.current, 8.5)
+        if (box.current) fitFormulas(box.current, 8)
       })
     }
     fit()
