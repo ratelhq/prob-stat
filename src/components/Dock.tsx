@@ -387,7 +387,7 @@ export function Dock({
               <div className="sheet-head">
                 <h2>Sommaire</h2>
                 <span className="sheet-count">
-                  {sel + 1} / {sections.length}
+                  Ch. {sections[sel].chapterN} · {sel + 1} / {sections.length}
                 </span>
               </div>
 
@@ -448,7 +448,6 @@ export function Dock({
 
               <div className="sheet-cap" key={capIn} data-in="true">
                 <div className="sheet-cap-text">
-                  <small>Ch. {sections[sel].chapterN}</small>
                   <b>{sections[sel].title}</b>
                 </div>
                 <button type="button" className="sheet-go" onClick={commit} aria-label="Ouvrir la section">
