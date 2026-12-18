@@ -663,6 +663,7 @@
 }
 
 .dock {
+  --dock-plate: var(--paper-raise);
   position: fixed;
   left: 50%;
   bottom: calc(14px + env(safe-area-inset-bottom, 0px));
@@ -691,18 +692,21 @@
 .dock-plate {
   position: absolute;
   inset: 0;
-  background: rgb(var(--paper-raise));
+  background: rgb(var(--dock-plate));
   border-radius: 26px;
 }
 
+/* Plate, blob and disc are one paper surface: same token, so the goo filter
+   fuses them into a single shape and only the shadow draws the edge. */
 .dock-blob {
   position: absolute;
   top: -17px;
   left: 0;
   width: 60px;
   height: 60px;
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: rgb(var(--paper-raise));
+  background: rgb(var(--dock-plate));
   transition: transform 0.6s cubic-bezier(0.3, 1.45, 0.5, 1);
 }
 
@@ -712,8 +716,9 @@
   left: 0;
   width: 46px;
   height: 46px;
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: rgb(var(--line) / 0.75);
+  background: rgb(var(--ink) / 0.06);
   transition:
     transform 0.6s cubic-bezier(0.3, 1.45, 0.5, 1),
     opacity 0.3s;
@@ -802,7 +807,7 @@
 }
 
 .dock-tab[data-active='true'] .dock-fill {
-  fill: rgb(var(--paper-raise));
+  fill: rgb(var(--dock-plate));
 }
 
 .dock-draw {
@@ -851,6 +856,9 @@
 .orb {
   width: 46px;
   height: 46px;
+  aspect-ratio: 1;
+  flex: none;
+  box-sizing: border-box;
   border-radius: 50%;
   background: linear-gradient(160deg, rgb(var(--ink)), rgb(var(--ink) / 0.86));
   box-shadow: inset 0 1px 0 rgb(var(--paper) / 0.14);
@@ -875,6 +883,16 @@
 
 .dock-center:active .orb {
   transform: scale(0.9);
+}
+
+/* The orb rises with the blob when the sommaire opens, exactly as it does for
+   an active tab: the two circles then sit on the same centre. */
+.dock-center[data-open='true'] .orb {
+  transform: translateY(-21px);
+}
+
+.dock-center[data-open='true']:active .orb {
+  transform: translateY(-21px) scale(0.9);
 }
 
 .dock-center[data-active='true'] .orb {
