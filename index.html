@@ -7,7 +7,7 @@
       // Reads the path back when 404.html handed the browser a deep link.
       (function () {
         var l = window.location;
-        if (l.search && l.search[1] === '?') {
+        if (l.search && l.search[1] === '/') {
           var decoded = l.search.slice(1).split('&').map(function (s) {
             return s.replace(/~and~/g, '&');
           }).join('?');

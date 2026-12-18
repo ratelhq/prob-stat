@@ -10,40 +10,48 @@ const fade = {
 export function Home() {
   return (
     <div className="mx-auto w-full max-w-page px-5 md:px-8">
-      <section className="border-b border-line pb-14 pt-14 md:pb-20 md:pt-24">
-        <motion.p {...fade} transition={{ duration: 0.4 }} className="eyebrow m-0">
-          Cours et exercices · du début à l’examen
-        </motion.p>
+      <section className="grid gap-12 border-b border-line pb-14 pt-14 md:pb-20 md:pt-24 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
+        <div>
+          <motion.p {...fade} transition={{ duration: 0.4 }} className="eyebrow m-0">
+            Cours et exercices · du début à l’examen
+          </motion.p>
 
-        <motion.h1
+          <motion.h1
+            {...fade}
+            transition={{ duration: 0.45, delay: 0.04 }}
+            className="mt-5 max-w-[26ch] font-serif text-[2.15rem] leading-[1.12] tracking-tight md:text-[3.15rem]"
+          >
+            Comprendre les probabilités et la statistique, une notion après l’autre.
+          </motion.h1>
+
+          <motion.div {...fade} transition={{ duration: 0.45, delay: 0.08 }} className="mt-6 max-w-prose">
+            <p className="course text-soft">
+              Chaque notion part de zéro : l’idée en mots simples, avant toute formule. La formule vient ensuite, avec
+              chaque symbole expliqué. Puis un exemple rédigé, et des exercices du plus simple au plus difficile, avec
+              la réponse écrite pas à pas. À la fin du parcours, les sujets d’examen et leurs corrigés.
+            </p>
+          </motion.div>
+        </div>
+
+        <motion.div
           {...fade}
-          transition={{ duration: 0.45, delay: 0.04 }}
-          className="mt-5 max-w-[26ch] font-serif text-[2.15rem] leading-[1.12] tracking-tight md:text-[3.15rem]"
+          transition={{ duration: 0.45, delay: 0.12 }}
+          className="self-end border-t border-line pt-4 lg:mb-1"
         >
-          Comprendre les probabilités et la statistique, une notion après l’autre.
-        </motion.h1>
-
-        <motion.div {...fade} transition={{ duration: 0.45, delay: 0.08 }} className="mt-6 max-w-prose">
-          <p className="course text-soft">
-            Chaque notion part de zéro : l’idée en mots simples, avant toute formule. La formule vient ensuite, avec
-            chaque symbole expliqué. Puis un exemple rédigé, et des exercices du plus simple au plus difficile, avec la
-            réponse écrite pas à pas. À la fin du parcours, les sujets d’examen et leurs corrigés.
-          </p>
-        </motion.div>
-
-        <motion.div {...fade} transition={{ duration: 0.45, delay: 0.12 }} className="mt-10 max-w-prose">
-          <div className="flex items-baseline justify-between text-[0.78rem] text-faint">
-            <span>
-              {writtenSections} section rédigée sur {totalSections}
+          <div className="flex items-baseline justify-between gap-4">
+            <span className="font-serif text-[1.6rem] leading-none">
+              {writtenSections}
+              <span className="text-[0.95rem] text-faint"> / {totalSections}</span>
             </span>
-            <span>Le site s’écrit section par section</span>
+            <span className="eyebrow text-right">sections rédigées</span>
           </div>
-          <div className="mt-2 h-px w-full bg-line">
+          <div className="mt-3 h-px w-full bg-line">
             <div
-              className="h-px bg-accent transition-all"
+              className="h-px bg-accent"
               style={{ width: `${Math.max(2, (writtenSections / totalSections) * 100)}%` }}
             />
           </div>
+          <p className="mt-3 text-[0.78rem] leading-relaxed text-faint">Le site s’écrit section par section.</p>
         </motion.div>
       </section>
 
