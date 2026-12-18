@@ -200,13 +200,15 @@ sections: [
       {
         num: '4.1',
         title: 'Introduction',
-        status: 'pending',
+        status: 'written',
+        slug: '4-1',
         covers: 'Principe d’un test, hypothèses, risque de première espèce, règle de décision.',
       },
       {
         num: '4.2',
         title: 'Tests de conformité',
-        status: 'pending',
+        status: 'written',
+        slug: '4-2',
         covers: 'Conformité d’une proportion, d’une moyenne, d’une variance à une référence.',
       },
       {
