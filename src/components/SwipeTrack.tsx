@@ -130,11 +130,14 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
           next = dx < 0 ? Math.min(SECTIONS.length - 1, cur + 1) : Math.max(0, cur - 1)
         }
         if (next !== cur) {
-          /* The blob settles onto the incoming tab at the moment of release,
-             with the same easing a tap uses, so it travels with the panel
-             instead of waiting for the route to change. */
-          dock.setBlobAt(dock.columnCentre(dockColumn(next)), 'settle')
-          animate(x, -next * w, { duration: 0.45, ease: [0.22, 1, 0.36, 1] }).then(() => {
+          /* A swipe has already carried part of the distance, so the settle is
+             scaled to what is left: 220ms when the finger did nearly all of it,
+             320ms when it did almost nothing, and the blob takes the same
+             duration and curve so the two come to rest on the same frame. */
+          const left = Math.min(1, Math.max(0, 1 - Math.abs(dx) / w))
+          const dur = Math.round(220 + 100 * left)
+          dock.setBlobAt(dock.columnCentre(dockColumn(next)), 'commit', dur)
+          animate(x, -next * w, { duration: dur / 1000, ease: [0.22, 1, 0.36, 1] }).then(() => {
             navigate(SECTIONS[next].path)
           })
         } else {

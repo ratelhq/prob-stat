@@ -20,7 +20,7 @@ export function dockColumn(index: number): number {
 
 /** The dock owns the blob; the swipe moves it while the finger travels. */
 export const dock = {
-  setBlobAt: (_x: number, _mode: 'instant' | 'drag' | 'settle') => {},
+  setBlobAt: (_x: number, _mode: 'instant' | 'drag' | 'settle' | 'commit', _dur?: number) => {},
   columnCentre: (_column: number) => 0,
   isSheetOpen: () => false,
 }

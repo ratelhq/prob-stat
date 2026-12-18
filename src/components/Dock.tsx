@@ -65,11 +65,27 @@ export function Dock({
      finger (a short linear transition, so the blob feels attached without
      lagging), 'settle' for the release, with the same easing a tap uses. */
   const mode = useRef<'instant' | 'drag' | 'settle'>('instant')
-  const setBlob = useCallback((x: number, next: 'instant' | 'drag' | 'settle') => {
+  const setBlob = useCallback((x: number, next: 'instant' | 'drag' | 'settle' | 'commit', dur?: number) => {
     const b = blob.current
     const d = disc.current
     if (!b || !d) return
-    if (mode.current !== next) {
+    if (next === 'commit') {
+      /* One commit, one duration: the blob lands on the same frame as the
+         track, so the two never separate. */
+      for (const el of [b, d]) {
+        el.classList.remove('no-anim', 'drag-anim')
+        el.style.transitionDuration = `${dur ?? 280}ms`
+        el.style.transitionTimingFunction = 'cubic-bezier(0.22, 1, 0.36, 1)'
+      }
+      mode.current = 'settle'
+    } else if (b.style.transitionDuration) {
+      b.style.transitionDuration = ''
+      b.style.transitionTimingFunction = ''
+      d.style.transitionDuration = ''
+      d.style.transitionTimingFunction = ''
+      mode.current = 'instant'
+    }
+    if (mode.current !== next && next !== 'commit') {
       b.classList.toggle('no-anim', next === 'instant')
       d.classList.toggle('no-anim', next === 'instant')
       b.classList.toggle('drag-anim', next === 'drag')
