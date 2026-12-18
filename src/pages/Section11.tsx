@@ -32,7 +32,7 @@ function H3({ children }: { children: React.ReactNode }) {
 
 export function Section11() {
   return (
-    <div className="mx-auto w-full max-w-page px-5 md:px-8">
+    <div className="mx-auto w-full max-w-page px-6 md:px-8">
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-16">
         <article className="min-w-0">
           <PageHead

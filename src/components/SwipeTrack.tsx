@@ -196,7 +196,9 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
             }}
           >
             {screen}
-            <PageNav index={i} />
+            <div className="mx-auto w-full max-w-page px-6 md:px-8">
+              <PageNav index={i} />
+            </div>
           </div>
         ))}
       </motion.div>

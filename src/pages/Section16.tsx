@@ -6,7 +6,7 @@ import { chapterExercises } from '../data/chapterExercises'
 /** 1.6 Exercices du chapitre 1, in the exercise row design. */
 export function Section16() {
   return (
-    <div className="mx-auto w-full max-w-page px-5 md:px-8">
+    <div className="mx-auto w-full max-w-page px-6 md:px-8">
       <PageHead
         rule={false}
         className="pb-12"

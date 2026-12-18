@@ -1,8 +1,7 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { PageHead } from '../components/PageHead'
 import { Sources } from '../components/Sources'
-import { chapters, chapterBySlug } from '../data/course'
+import { chapterBySlug } from '../data/course'
 import { NotFound } from './NotFound'
 
 export function ChapterPage({ slug: fixed }: { slug?: string } = {}) {
@@ -10,12 +9,8 @@ export function ChapterPage({ slug: fixed }: { slug?: string } = {}) {
   const chapter = chapterBySlug(fixed ?? params.chapter)
   if (!chapter) return <NotFound />
 
-  const index = chapters.findIndex((c) => c.slug === chapter.slug)
-  const prev = chapters[index - 1]
-  const next = chapters[index + 1]
-
   return (
-    <div className="mx-auto w-full max-w-page px-5 md:px-8">
+    <div className="mx-auto w-full max-w-page px-6 md:px-8">
       <PageHead className="pb-10" title={chapter.title} sub={chapter.goal} />
 
       <section className="py-10">
@@ -61,26 +56,6 @@ export function ChapterPage({ slug: fixed }: { slug?: string } = {}) {
         <Sources items={chapter.sources} />
       </section>
 
-      <nav className="flex items-baseline justify-between border-t border-line py-6 text-[0.85rem]">
-        {prev ? (
-          <Link to={`/chapitre/${prev.slug}`} className="no-underline transition-colors hover:underline">
-            <span className="inline-flex items-baseline gap-1.5"><ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />Chapitre {prev.n} · {prev.title}</span>
-          </Link>
-        ) : (
-          <Link to="/" className="no-underline transition-colors hover:underline">
-            <span className="inline-flex items-baseline gap-1.5"><ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />Le cours</span>
-          </Link>
-        )}
-        {next ? (
-          <Link to={`/chapitre/${next.slug}`} className="text-right no-underline transition-colors hover:underline">
-            <span className="inline-flex items-baseline gap-1.5">Chapitre {next.n} · {next.title}<ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" /></span>
-          </Link>
-        ) : (
-          <Link to="/examens" className="text-right no-underline transition-colors hover:underline">
-            <span className="inline-flex items-baseline gap-1.5">Les examens<ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" /></span>
-          </Link>
-        )}
-      </nav>
     </div>
   )
 }

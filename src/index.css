@@ -1979,6 +1979,14 @@
   border-top: 1px solid rgb(var(--tint));
 }
 
+/* The row closes the page, so it owns the only space between the content and
+   its rule: the last block on the page gives up its own bottom padding, and
+   nothing pushes the row down to fill the viewport. */
+.swipe-screen > .mx-auto > :last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
 .pc {
   display: flex;
   flex-direction: column;

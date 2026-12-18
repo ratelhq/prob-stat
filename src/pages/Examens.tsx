@@ -3,7 +3,7 @@ import { exams } from '../data/course'
 
 export function Examens() {
   return (
-    <div className="mx-auto w-full max-w-page px-5 md:px-8">
+    <div className="mx-auto w-full max-w-page px-6 md:px-8">
       <PageHead
         className="pb-10"
         title="Les sujets d’examen"
