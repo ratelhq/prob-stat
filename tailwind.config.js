@@ -14,9 +14,9 @@ export default {
       fontFamily: {
         /* Two families, self-hosted, no fallback before the woff2. */
         sans: ['Inter'],
-        /* One token for the serif: swap the family here and the whole app
-           follows, the sommaire included. */
-        serif: ['Newsreader'],
+        /* One token for the titles: his Manrope, and the whole app follows,
+           the sommaire and the previous/next pills included. */
+        serif: ['Manrope'],
       },
       maxWidth: {
         prose: '38rem',

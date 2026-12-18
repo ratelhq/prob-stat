@@ -20,6 +20,12 @@
   /* His --idle and --rim, from the third navigation file. */
   --idle: #8a8a8f;
   --rim: #5c5c62;
+  /* His Accueil's own greys, from the third file. */
+  --d-line: #e9e9e9;
+  --d-press: #f6f6f6;
+  --d-meta: #8c8c8c;
+  --d-faint: #c4c4c4;
+  --d-green: #4d7a5c;
   /* The one green of the site: his, for the level marks and the progress. */
   --green: 77 122 92;
   /* The brand is the tint and nothing else: his olive, used as a surface
@@ -61,6 +67,11 @@
   --edge: 68 70 77;
   --idle: #8d8d94;
   --rim: #9a9aa1;
+  --d-line: #2a2a2e;
+  --d-press: #18181b;
+  --d-meta: #8a8a90;
+  --d-faint: #4a4a50;
+  --d-green: #7fb592;
   --brand-tint: 45 59 39;
   /* Same three steps on Nuit: plate = page + 13 (he lifts the plate in the
      dark), tint = plate + 15, muted = plate + 83. */
@@ -1987,8 +1998,9 @@
   border: 0;
   border-radius: 23px;
   font-family: theme(fontFamily.serif);
-  font-weight: 500;
-  font-size: 14px;
+  font-weight: 600;
+  font-size: 13.5px;
+  letter-spacing: -0.005em;
   line-height: 1;
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
@@ -2432,4 +2444,185 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--a-muted);
+}
+
+/* ------------------------------------------------ his Accueil, third file */
+/* Scoped under .home: his names are short (row, num, title, foot, bar) and
+   the reading page already owns .course for its prose. */
+.home {
+  padding: 0 24px calc(120px + env(safe-area-inset-bottom, 0px));
+}
+
+.home .course {
+  position: sticky;
+  top: 0;
+  z-index: 11;
+  margin: 0 -24px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) 24px 14px;
+  height: calc(62px + env(safe-area-inset-top, 0px));
+  display: flex;
+  align-items: center;
+  background: var(--d-bg);
+  font-family: theme(fontFamily.serif);
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.home .course h1 {
+  font: inherit;
+  margin: 0;
+}
+
+/* The switch lives in the header here, not floating over the page. */
+.home .course .sw {
+  /* Relative, not static: the knob and the dots are positioned against the
+     button, so it must stay a containing block while sitting in the row. */
+  position: relative;
+  top: auto;
+  right: auto;
+  margin-left: auto;
+  flex: none;
+}
+
+.home .list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--d-line);
+}
+
+.home .row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr 16px;
+  column-gap: 6px;
+  align-items: start;
+  padding: 22px 0 24px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.home .row:active {
+  background: var(--d-press);
+}
+
+.home .row:focus-visible {
+  outline: 2px solid var(--d-ink);
+  outline-offset: -2px;
+}
+
+.home .num {
+  font-family: theme(fontFamily.serif);
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--d-ink);
+  font-variant-numeric: lining-nums;
+}
+
+.home .todo .num {
+  color: var(--d-faint);
+}
+
+.home .title {
+  margin: 0;
+  font-family: theme(fontFamily.serif);
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.home .foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 12px;
+  font-family: theme(fontFamily.sans);
+  font-weight: 400;
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--d-meta);
+}
+
+.home .status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.home .doing .status,
+.home .done .status {
+  color: var(--d-green);
+}
+
+.home .status svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home .chev {
+  width: 16px;
+  height: 16px;
+  margin-top: 6px;
+  fill: none;
+  stroke: var(--d-faint);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1),
+    stroke 0.2s;
+}
+
+.home .row:active .chev {
+  transform: translateX(3px);
+  stroke: var(--d-ink);
+}
+
+/* The hairline is also the progress bar. */
+.home .bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--d-line);
+}
+
+.home .bar i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: calc(var(--p) * 1%);
+  background: var(--d-ink);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1s var(--d, 0s) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.home .row.in .bar i {
+  transform: none;
+}
+
+.home .done .bar i {
+  background: var(--d-green);
+}
+
+.home .todo .bar i {
+  display: none;
 }

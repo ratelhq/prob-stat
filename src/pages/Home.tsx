@@ -1,50 +1,90 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { ThemeSwitch } from '../components/ThemeSwitch'
 import { chapters } from '../data/course'
-import { exercises } from './Section11Exercises'
 import { chapterExercises } from '../data/chapterExercises'
 import { useReadSections } from '../lib/progress'
+import { exercises } from './Section11Exercises'
 
 /** Every exercise of the site, with the chapter it belongs to. */
 const allExercises = [...exercises, ...chapterExercises]
 
-/** His Accueil, markup and numbers: the four chapters as one index, the number
-    in the margin, and a hairline that is also the progress bar. */
+/** His Accueil, third file: a sticky course header with the switch in it, then
+    the chapters as one index. The number sits in the margin, the hairline under
+    each row is also its progress bar, and the bar fills in once the row is in
+    view. Three states, his: not started, in progress, done. */
 export function Home() {
   const read = useReadSections()
+  const list = useRef<HTMLOListElement>(null)
+  /* Which rows have been on screen: the bar fills in when its row arrives, and
+     only once. Kept in state so a re-render cannot wipe the class off. */
+  const [filled, setFilled] = useState<string[]>([])
+
+  useEffect(() => {
+    const el = list.current
+    if (!el) return
+    const rows = [...el.querySelectorAll('.row')] as HTMLElement[]
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          const key = (entry.target as HTMLElement).dataset.k
+          if (key) setFilled((prev) => (prev.includes(key) ? prev : [...prev, key]))
+          io.unobserve(entry.target)
+        }),
+      { threshold: 0.6 },
+    )
+    rows.forEach((row) => io.observe(row))
+    return () => io.disconnect()
+  }, [])
 
   return (
-    <main className="accueil">
-      <h1 className="a-course">Probabilités &amp; Statistique</h1>
+    <main className="home">
+      <header className="course">
+        <h1>Probabilités &amp; Statistique</h1>
+        <ThemeSwitch />
+      </header>
 
-      <ol className="a-list">
+      <ol className="list" ref={list}>
         {chapters.map((chapter, i) => {
           const total = chapter.sections.length
           const done = chapter.sections.filter((s) => s.slug && read.has(s.slug)).length
           const pct = total ? Math.round((done / total) * 100) : 0
           const count = allExercises.filter((e) => e.chapter === chapter.n).length
           const state = done === 0 ? 'todo' : done === total ? 'done' : 'doing'
-          const status = done === 0 ? 'Pas commencé' : `${pct} % lu`
+          const status = done === 0 ? 'Pas commencé' : done === total ? 'Terminé' : `${pct} % lu`
           return (
             <li key={chapter.slug}>
               <Link
                 to={`/chapitre/${chapter.slug}`}
-                className={`a-row ${state}`}
+                className={`row ${state}${filled.includes(chapter.slug) ? ' in' : ''}`}
+                data-k={chapter.slug}
                 style={{ '--p': pct, '--d': `${(0.06 * i).toFixed(2)}s` } as React.CSSProperties}
-                aria-label={`Chapitre ${chapter.n}, ${chapter.title}, ${done === 0 ? 'pas commencé' : status}`}
+                aria-label={`Chapitre ${chapter.n}, ${chapter.title}, ${status}`}
               >
-                <span className="a-num" aria-hidden="true">
+                <span className="num" aria-hidden="true">
                   {chapter.n}
                 </span>
                 <div>
-                  <h2 className="a-title">{chapter.title}</h2>
-                  <div className="a-foot">
+                  <h2 className="title">{chapter.title}</h2>
+                  <div className="foot">
                     <span>
                       {total} sections · {count} exercice{count > 1 ? 's' : ''}
                     </span>
-                    <span className="a-status">{status}</span>
+                    <span className="status">
+                      {state === 'done' ? (
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                          <path d="M5 12.5l4.5 4.5L19 7.5" />
+                        </svg>
+                      ) : null}
+                      {status}
+                    </span>
                   </div>
                 </div>
-                <span className="a-bar" aria-hidden="true">
+                <svg className="chev" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+                <span className="bar" aria-hidden="true">
                   <i />
                 </span>
               </Link>
