@@ -24,7 +24,7 @@ export function Note({ children }: { children: React.ReactNode }) {
  */
 function titleSize(title: string) {
   const n = title.length
-  return Math.max(13.5, Math.min(17, Math.round((735 / n) * 10) / 10))
+  return Math.max(13.5, Math.min(17, Math.round((760 / n) * 10) / 10))
 }
 
 export function Exercise({ data }: { data: ExerciseData }) {
@@ -44,7 +44,7 @@ export function Exercise({ data }: { data: ExerciseData }) {
       </div>
 
       <h3
-        className="ex-title mt-4 font-serif text-ink"
+        className="ex-title -mx-2 mt-4 font-serif text-ink"
         style={{ '--ex-fs': `${titleSize(data.title)}px` } as React.CSSProperties}
       >
         {data.title}

@@ -274,8 +274,9 @@
 
 .ex-title {
   font-size: var(--ex-fs, 1.05rem);
+  font-weight: 500;
   line-height: 1.22;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.012em;
   hyphens: none;
   -webkit-hyphens: none;
   white-space: nowrap;
@@ -283,7 +284,8 @@
 }
 
 .ex-statement {
-  font-size: 1rem;
+  font-size: 0.94rem;
+  color: rgb(var(--ink-soft));
 }
 
 @media (min-width: 768px) {

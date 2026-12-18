@@ -49,7 +49,7 @@ export const exercises: ExerciseData[] = [
   {
     n: 2,
     level: 'Moyen',
-    title: 'Combien de tirages contiennent exactement deux boules rouges ?',
+    title: 'Combien de tirages avec exactement deux rouges ?',
     statement,
     hint: (
       <p className="m-0">
@@ -88,7 +88,7 @@ export const exercises: ExerciseData[] = [
   {
     n: 3,
     level: 'Difficile',
-    title: 'Combien de tirages contiennent au moins deux boules bleues ?',
+    title: 'Combien de tirages avec au moins deux bleues ?',
     statement,
     hint: (
       <p className="m-0">
