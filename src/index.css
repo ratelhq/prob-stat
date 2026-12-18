@@ -1386,3 +1386,23 @@
     transition-delay: 0s !important;
   }
 }
+
+/* The exercises screen's own header, his: the title in Instrument Serif at
+   clamp(2.6rem, 8vw, 4.5rem), the line under it in sans at .95rem, and 48px
+   before the first row's hairline. */
+.ex-page-title {
+  margin: 0;
+  font-family: 'Instrument Serif', theme(fontFamily.serif);
+  font-size: clamp(2.6rem, 8vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.ex-page-intro {
+  margin: 12px 0 0;
+  font-family: theme(fontFamily.sans);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgb(var(--ink-soft));
+}
