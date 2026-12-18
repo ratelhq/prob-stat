@@ -109,7 +109,10 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
       const a = Math.floor(p)
       const b = Math.min(SECTIONS.length - 1, a + 1)
       const f = p - a
-      dock.setActive(Math.round(p))
+      /* The active tab changes when the blob is nearer the incoming tab than
+         the one it left: a hair past halfway, so a hold at the midpoint still
+         shows the tab the blob is actually closest to. */
+      dock.setActive(Math.min(SECTIONS.length - 1, Math.max(0, Math.floor(p + 0.42))))
       const ca = dock.columnCentre(dockColumn(a))
       const cb = dock.columnCentre(dockColumn(b))
       dock.setBlobAt(ca + (cb - ca) * f, 'drag')
