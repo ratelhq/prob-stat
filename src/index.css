@@ -2699,3 +2699,608 @@
   margin-left: auto;
   flex: none;
 }
+
+/* --------------------------------------------------------------- examens */
+
+/* Ported from his exams v2: the summary strip, the year groups, the paper
+   card with its mini sheet and stamp, and the exam page with its switch and
+   the sheet that flips. Geometry, timings and easings are his; the colours are
+   the app's tokens. */
+
+.xsm {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 26px 0 6px;
+  padding: 18px 20px;
+  border-radius: 24px;
+  background: rgb(var(--tint));
+  animation: xrise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.xsm b {
+  display: block;
+  font-family: theme(fontFamily.serif);
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+}
+
+.xsm b small {
+  font-size: 20px;
+  color: rgb(var(--ink-soft));
+  letter-spacing: 0;
+}
+
+.xsm span {
+  display: block;
+  margin-top: 6px;
+  font: 500 12.5px theme(fontFamily.sans);
+  color: rgb(var(--meta));
+}
+
+.segs {
+  display: flex;
+  gap: 5px;
+}
+
+.segs i {
+  display: block;
+  width: 16px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgb(var(--brand-tint));
+  transform-origin: bottom;
+  animation: grow2 0.6s calc(0.3s + var(--k) * 80ms) cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+
+.segs i.on {
+  background: rgb(var(--green));
+}
+
+@keyframes grow2 {
+  from {
+    transform: scaleY(0.15);
+    opacity: 0;
+  }
+}
+
+@keyframes xrise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.yg {
+  margin-top: 26px;
+}
+
+.yh {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.yh span {
+  font-family: theme(fontFamily.serif);
+  font-size: 38px;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+}
+
+.yh i {
+  flex: 1;
+  height: 1px;
+  background: rgb(var(--line));
+}
+
+.yh em {
+  font: 500 12px theme(fontFamily.sans);
+  font-style: normal;
+  color: rgb(var(--meta));
+}
+
+.xc {
+  display: grid;
+  grid-template-columns: 58px 1fr 16px;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 16px 18px 16px 16px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 22px;
+  background: rgb(var(--plate));
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1),
+    background 0.2s;
+  animation: xrise 0.6s calc(0.1s + var(--i, 0) * 70ms) cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.xc:active {
+  transform: scale(0.975);
+  background: rgb(var(--tint));
+}
+
+.xc:focus-visible {
+  outline: 2px solid rgb(var(--ink));
+  outline-offset: 2px;
+}
+
+.xc:active .chev {
+  transform: translateX(3px);
+  stroke: rgb(var(--ink));
+}
+
+.xc .chev {
+  margin: 0;
+}
+
+.xt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: theme(fontFamily.serif);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.xt svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: rgb(var(--meta));
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.xp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 5px 10px 5px 8px;
+  border-radius: 12px;
+  background: color-mix(in srgb, rgb(var(--green)) 14%, transparent);
+  color: rgb(var(--green));
+  font: 600 12px theme(fontFamily.sans);
+}
+
+.xp.no {
+  background: rgb(var(--tint));
+  color: rgb(var(--meta));
+}
+
+.xp svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* the mini sheet of paper, folded corner and all */
+.ms {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 46px;
+  height: 60px;
+  padding: 12px 8px 0;
+  border: 1.5px solid rgb(var(--edge));
+  border-radius: 8px 14px 8px 8px;
+  background: rgb(var(--plate));
+}
+
+.ms::before {
+  content: '';
+  position: absolute;
+  top: -1.5px;
+  right: -1.5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 0 12px 0 6px;
+  background: rgb(var(--tint));
+  border-left: 1.5px solid rgb(var(--edge));
+  border-bottom: 1.5px solid rgb(var(--edge));
+}
+
+.ms i {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: rgb(var(--brand-tint));
+}
+
+.ms i:nth-child(1) {
+  width: 62%;
+  background: rgb(var(--ink-faint));
+}
+
+.ms i:nth-child(3) {
+  width: 78%;
+}
+
+.ms i:nth-child(4) {
+  width: 48%;
+}
+
+.ms b {
+  position: absolute;
+  right: -10px;
+  bottom: -9px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgb(var(--green));
+  color: #fff;
+  box-shadow: 0 0 0 3px rgb(var(--plate));
+  transform: rotate(-12deg);
+  animation: stamp 0.6s calc(0.45s + var(--i, 0) * 70ms) cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+}
+
+.ms b svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ms.dz {
+  border-style: dashed;
+}
+
+.ms.dz::before {
+  border-style: dashed;
+}
+
+.ms.dz b {
+  background: rgb(var(--tint));
+  color: rgb(var(--meta));
+  box-shadow:
+    0 0 0 3px rgb(var(--plate)),
+    inset 0 0 0 1px rgb(var(--edge));
+}
+
+@keyframes stamp {
+  from {
+    transform: scale(2.2) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+/* the exam page */
+.xover {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: rgb(var(--paper));
+  animation: xrise 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.xbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: 62px;
+  padding: 0 24px;
+  border-bottom: 1px solid rgb(var(--line));
+}
+
+.xback {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: rgb(var(--ink));
+  font: 700 15px theme(fontFamily.serif);
+  cursor: pointer;
+}
+
+.xback svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.xscroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 24px 120px;
+}
+
+.xd {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 4px 0 0;
+}
+
+.xh {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.xi {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 17px;
+  background: rgb(var(--tint));
+  color: rgb(var(--ink));
+}
+
+.xi svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.xh small {
+  font: 500 12.5px theme(fontFamily.sans);
+  color: rgb(var(--meta));
+}
+
+.xh h2 {
+  margin: 5px 0 0;
+  font-family: theme(fontFamily.serif);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.xd .xp {
+  margin-top: 0;
+}
+
+.tg2 {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 24px 0 20px;
+  padding: 5px;
+  border-radius: 30px;
+  background: rgb(var(--tint));
+}
+
+.tg2 .th {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  width: calc(50% - 5px);
+  border-radius: 25px;
+  background: rgb(var(--ink));
+  transition:
+    transform 0.65s cubic-bezier(0.3, 1.3, 0.5, 1),
+    background 0.45s;
+}
+
+.tg2.v .th {
+  transform: translateX(100%);
+  background: rgb(var(--green));
+}
+
+.tg2 button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  border: 0;
+  background: none;
+  color: rgb(var(--meta));
+  font: 600 14px theme(fontFamily.serif);
+  cursor: pointer;
+  transition: color 0.3s 0.08s;
+}
+
+.tg2 button[aria-selected='true'] {
+  color: rgb(var(--paper));
+}
+
+.tg2 button:focus-visible {
+  outline: 2px solid rgb(var(--ink));
+  outline-offset: 2px;
+  border-radius: 25px;
+}
+
+.tg2 svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+.flip {
+  position: relative;
+  /* A sheet of paper: 1 wide for 1.2 tall, held by the padding so no other
+     rule can take the height away from it. */
+  padding-top: 120%;
+  perspective: 1400px;
+  cursor: pointer;
+}
+
+.fi {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.3, 1.15, 0.4, 1);
+}
+
+.fi.back {
+  transform: rotateY(180deg);
+}
+
+.fc {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(var(--line));
+  border-radius: 18px;
+  background: rgb(var(--plate));
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  overflow: hidden;
+  animation: xrise 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.fc {
+  animation: none;
+}
+
+.fc.rv {
+  transform: rotateY(180deg);
+  border-color: color-mix(in srgb, rgb(var(--green)) 45%, rgb(var(--line)));
+}
+
+.sk {
+  flex: none;
+  height: 7px;
+  border-radius: 4px;
+  background: rgb(var(--brand-tint));
+  width: var(--w, 100%);
+}
+
+.sk.h {
+  height: 12px;
+  background: rgb(var(--ink-faint));
+  margin-bottom: 6px;
+}
+
+.sk.f {
+  height: 28px;
+  border-radius: 7px;
+  margin: 4px auto;
+  background: rgb(var(--tint));
+}
+
+.sk.sp {
+  height: 6px;
+  background: none;
+}
+
+.stamp {
+  position: absolute;
+  top: 18px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px 6px 8px;
+  border: 2px solid rgb(var(--green));
+  border-radius: 10px;
+  color: rgb(var(--green));
+  font: 700 11px theme(fontFamily.sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: rotate(-8deg);
+  animation: stampin 0.55s 0.15s cubic-bezier(0.3, 1.7, 0.5, 1) backwards;
+}
+
+.stamp svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@keyframes stampin {
+  from {
+    transform: scale(2) rotate(6deg);
+    opacity: 0;
+  }
+}
+
+.opn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 52px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 26px;
+  background: rgb(var(--ink));
+  color: rgb(var(--paper));
+  font: 600 14.5px theme(fontFamily.serif);
+  cursor: pointer;
+  transition:
+    transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1),
+    opacity 0.3s;
+}
+
+.opn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.opn:active {
+  transform: scale(0.97);
+}
+
+.opn[aria-disabled='true'] {
+  opacity: 0.25;
+  pointer-events: none;
+}
