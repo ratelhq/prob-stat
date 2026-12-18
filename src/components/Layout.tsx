@@ -52,6 +52,7 @@ export function Layout() {
 
   useEffect(() => {
     setSheet(false)
+    window.scrollTo(0, 0)
   }, [pathname])
 
   /* From 768 px the dock does not exist: if the sheet was open when the window

@@ -135,8 +135,16 @@ export function Dock({
   const go = (index: number) => {
     onClose()
     const path = SECTIONS[index].path
-    if (path === pathname) setBlob(columnCentre(dockColumn(index)), true)
-    else navigate(path)
+    if (path === pathname) {
+      setBlob(columnCentre(dockColumn(index)), true)
+      return
+    }
+    try {
+      navigator.vibrate?.(8)
+    } catch {
+      /* no haptics on this device: nothing to do */
+    }
+    navigate(path)
   }
 
   const pick = (entry: Entry) => {
