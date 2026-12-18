@@ -83,13 +83,13 @@ export const chapters: Chapter[] = [
         num: '1.4',
         title: 'Notion de probabilité sur un ensemble fini',
         status: 'written', slug: '1-4',
-        covers: 'Définition et propriétés, équiprobabilité, indépendance, probabilités composées et totales, formule de Bayes.',
+        covers: 'Définition et propriétés, équiprobabilité, indépendance, probabilité conditionnelle.',
       },
       {
         num: '1.5',
         title: 'Notion de variables aléatoires',
         status: 'written', slug: '1-5',
-        covers: 'Variables discrètes et continues, loi, fonction de répartition, espérance, variance, lois usuelles.',
+        covers: 'Variables discrètes et continues, loi, fonction de répartition, espérance, variance et écart-type.',
       },
       {
         num: '1.6',
