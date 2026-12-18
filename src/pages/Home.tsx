@@ -49,7 +49,6 @@ export function Home() {
               style={{ width: `${Math.max(2, (writtenSections / totalSections) * 100)}%` }}
             />
           </div>
-          <p className="mt-3 text-[0.78rem] leading-relaxed text-faint">Le site s’écrit section par section.</p>
         </motion.div>
       </section>
 

@@ -14,7 +14,9 @@ export default {
       fontFamily: {
         /* Two families, self-hosted, no fallback before the woff2. */
         sans: ['Inter'],
-        serif: ['Instrument Serif'],
+        /* One token for the serif: swap the family here and the whole app
+           follows, the sommaire included. */
+        serif: ['Newsreader'],
       },
       maxWidth: {
         prose: '38rem',

@@ -1,6 +1,7 @@
 @import '@fontsource/inter/400.css';
 @import '@fontsource/inter/500.css';
-@import '@fontsource/instrument-serif/400.css';
+@import '@fontsource/newsreader/400.css';
+@import '@fontsource/newsreader/500.css';
 @import 'katex/dist/katex.min.css';
 
 @tailwind base;
@@ -139,10 +140,11 @@
 /* Prose for the course text. Sans, like the body of his exercises file (which
    puts the serif only on the title, the numeral and the exercise title);
    generous line height, no boxes. */
+/* His reading text: the serif at 18px on 1.7. */
 .course {
-  @apply font-sans text-ink;
-  font-size: 1.0625rem;
-  line-height: 1.72;
+  @apply font-serif text-ink;
+  font-size: 18px;
+  line-height: 1.7;
   text-align: left;
 }
 
@@ -1089,9 +1091,10 @@
 
 .ex-title {
   font-family: theme(fontFamily.serif);
-  font-size: clamp(1.5rem, 4vw, 2rem);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: normal;
 }
 
 .ex-tag {
@@ -1457,30 +1460,29 @@
 .eyebrow {
   margin: 0;
   font-family: theme(fontFamily.sans);
-  font-size: 0.7rem;
-  font-weight: 400;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.13em;
-  color: rgb(var(--ink-faint));
+  color: rgb(var(--ink-soft));
 }
 
+/* His h1: 32px, weight 500, line-height 1.15, no tracking of ours. */
 .page-title {
   margin: 0;
-  /* Room for the corner switch on the first line: our titles are longer than
-     his, and nothing may pass under it. */
-  padding-right: 48px;
   font-family: theme(fontFamily.serif);
-  font-size: clamp(1.8rem, 7.4vw, 3.6rem);
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: normal;
 }
 
+/* His body: 18px at line-height 1.7. */
 .page-sub {
   margin: 12px 0 0;
-  font-family: theme(fontFamily.sans);
-  font-size: 0.95rem;
-  line-height: 1.5;
+  font-family: theme(fontFamily.serif);
+  font-size: 18px;
+  line-height: 1.7;
   color: rgb(var(--ink-soft));
 }
 
@@ -1683,6 +1685,7 @@
   font-family: theme(fontFamily.serif);
   font-weight: 500;
   font-size: 22px;
+  line-height: 1.2;
   color: var(--d-ink);
 }
 
