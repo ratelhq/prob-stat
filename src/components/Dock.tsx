@@ -127,24 +127,32 @@ export function Dock({
     dock.setCommit = setCommitMs
   }, [setBlob, columnCentre, open])
 
-  // Every change of tab, or of the sheet, carries the blob and the disc to
-  // their columns; the disc takes a short ease so the move is visible.
+  // The page changed: the blob re-seats on the tab that is now current.
   useEffect(() => {
-    setBlob(columnCentre(target.current), 'settle')
-    setDisc(columnCentre(target.current), 200)
-  }, [cur, open, liveActive, setBlob, setDisc, columnCentre])
+    setBlob(columnCentre(open ? 2 : dockColumn(cur)), 'settle')
+  }, [cur, open, setBlob, columnCentre])
+
+  // The disc is the marker, not the liquid: it stays centred on the active tab
+  // (the one whose icon is lit, including mid-drag) and only moves when that
+  // tab changes, on a short ease of its own.
+  const seated = useRef(false)
+  useEffect(() => {
+    const col = open ? 2 : dockColumn(liveActive ?? cur)
+    setDisc(columnCentre(col), seated.current ? 200 : 0)
+    seated.current = true
+  }, [cur, open, liveActive, setDisc, columnCentre])
 
   // First paint, rotation and the fonts landing: placed, not animated.
   useEffect(() => {
     const place = () => {
-      setBlob(columnCentre(target.current), 'instant')
-      setDisc(columnCentre(target.current))
+      setBlob(columnCentre(open ? 2 : dockColumn(cur)), 'instant')
+      setDisc(columnCentre(open ? 2 : dockColumn(cur)))
     }
     place()
     window.addEventListener('resize', place)
     document.fonts?.ready.then(place).catch(() => {})
     return () => window.removeEventListener('resize', place)
-  }, [setBlob, setDisc, columnCentre])
+  }, [setBlob, setDisc, columnCentre, open, cur])
 
   // The dock steps out of the way while you read down, and comes back up.
   useEffect(() => {
