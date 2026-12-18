@@ -129,6 +129,10 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
           next = dx < 0 ? Math.min(SECTIONS.length - 1, cur + 1) : Math.max(0, cur - 1)
         }
         if (next !== cur) {
+          /* The blob settles onto the incoming tab at the moment of release,
+             with the same easing a tap uses, so it travels with the panel
+             instead of waiting for the route to change. */
+          dock.setBlobAt(dock.columnCentre(dockColumn(next)), 'settle')
           animate(x, -next * w, { duration: 0.45, ease: [0.22, 1, 0.36, 1] }).then(() => {
             navigate(SECTIONS[next].path)
           })
