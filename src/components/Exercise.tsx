@@ -30,46 +30,47 @@ export function Exercise({ data }: { data: ExerciseData }) {
       <h3 className="mt-1 font-serif text-[1.2rem] leading-snug">{data.title}</h3>
       <div className="course mt-3 text-[1rem]">{data.statement}</div>
 
-      {data.hint ? (
-        <div className="mt-4">
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+        {data.hint ? (
           <button
             type="button"
             onClick={() => setHint((v) => !v)}
-            className="text-[0.78rem] uppercase tracking-[0.14em] text-faint transition-colors hover:text-ink"
+            className="text-[0.82rem] text-soft underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
             aria-expanded={hint}
           >
             {hint ? 'Masquer l’indice' : 'Un indice'}
           </button>
-          <AnimatePresence initial={false}>
-            {hint ? (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.22, ease: 'easeOut' }}
-                className="overflow-hidden"
-              >
-                <div className="course mt-3 border-l border-line pl-4 text-[0.98rem] text-soft">{data.hint}</div>
-              </motion.div>
-            ) : null}
-          </AnimatePresence>
-        </div>
-      ) : null}
+        ) : null}
 
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        aria-controls={id}
-        className="mt-5 inline-flex items-center gap-2 rounded-full border border-line px-4 py-1.5 text-[0.82rem] text-ink transition-colors hover:border-accent hover:text-accent"
-      >
-        <span>{open ? 'Masquer la réponse' : 'Voir la réponse'}</span>
-        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }} aria-hidden="true">
-          <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
-            <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-          </svg>
-        </motion.span>
-      </button>
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          aria-controls={id}
+          className="inline-flex items-center gap-2 rounded-full border border-line px-4 py-1.5 text-[0.82rem] text-ink transition-colors hover:border-accent hover:text-accent"
+        >
+          <span>{open ? 'Masquer la réponse' : 'Voir la réponse'}</span>
+          <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }} aria-hidden="true">
+            <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+              <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+            </svg>
+          </motion.span>
+        </button>
+      </div>
+
+      <AnimatePresence initial={false}>
+        {data.hint && hint ? (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="overflow-hidden"
+          >
+            <div className="course mt-3 border-l border-line pl-4 text-[0.98rem] text-soft">{data.hint}</div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
       <AnimatePresence initial={false}>
         {open ? (

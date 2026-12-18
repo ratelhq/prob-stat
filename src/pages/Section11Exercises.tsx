@@ -34,7 +34,7 @@ export const exercises: ExerciseData[] = [
           d’un tirage sont forcément distinctes.
         </p>
         <p>
-          <strong>3. Quelle notion ?</strong> On choisit 3 boules parmi 9, sans ordre et sans répétition : c’est une
+          <strong>3. Quelle notion ?</strong> On choisit 3 boules parmi 9, sans ordre et sans répétition&nbsp;: c’est une
           combinaison, <M>{'C_9^3'}</M>.
         </p>
         <p>
