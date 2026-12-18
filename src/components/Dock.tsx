@@ -448,7 +448,7 @@ export function Dock({
 
               <div className="sheet-cap" key={capIn} data-in="true">
                 <div className="sheet-cap-text">
-                  <small>Ch. {sections[sel].chapterN} · {sections[sel].chapterTitle}</small>
+                  <small>Ch. {sections[sel].chapterN}</small>
                   <b>{sections[sel].title}</b>
                 </div>
                 <button type="button" className="sheet-go" onClick={commit} aria-label="Ouvrir la section">

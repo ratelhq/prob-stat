@@ -41,7 +41,7 @@ export function Layout() {
   const screens = [<Home />, course, <Exercices />, <Examens />]
 
   return (
-    <div className="relative flex flex-col pt-[76px] pb-[120px]">
+    <div className="relative flex flex-col pt-[76px] pb-[160px]">
       <ThemeSwitch />
 
       {known(pathname) ? (
