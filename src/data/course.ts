@@ -1,0 +1,214 @@
+export type SectionStatus = 'written' | 'pending'
+
+export type Section = {
+  num: string
+  title: string
+  status: SectionStatus
+  slug?: string
+  /** One line saying what the section covers, taken from the course's own plan. */
+  covers: string
+}
+
+export type Chapter = {
+  n: number
+  slug: string
+  title: string
+  /** What the chapter sets out to do, in one sentence. */
+  goal: string
+  sections: Section[]
+}
+
+export const chapters: Chapter[] = [
+  {
+    n: 1,
+    slug: '1',
+    title: 'Notions de probabilités et variables aléatoires',
+    goal:
+      "Poser un modèle mathématique qui décrit une situation aléatoire avec le langage des événements, puis quantifier la chance qu'un événement se réalise.",
+    sections: [
+      {
+        num: '1.1',
+        title: 'Rappels sur le dénombrement',
+        status: 'written',
+        slug: '1-1',
+        covers: 'Compter les résultats possibles : principe de multiplication, arrangements, permutations, combinaisons.',
+      },
+      {
+        num: '1.2',
+        title: 'Notions de probabilités : vocabulaire',
+        status: 'pending',
+        covers: 'Expérience aléatoire, univers, événement, événement élémentaire.',
+      },
+      {
+        num: '1.3',
+        title: 'Opérations sur les événements',
+        status: 'pending',
+        covers: 'Réunion, intersection, complémentaire, systèmes complets d’événements.',
+      },
+      {
+        num: '1.4',
+        title: 'Notion de probabilité sur un ensemble fini',
+        status: 'pending',
+        covers: 'Définition et propriétés, équiprobabilité, indépendance, probabilités composées et totales, formule de Bayes.',
+      },
+      {
+        num: '1.5',
+        title: 'Notion de variables aléatoires',
+        status: 'pending',
+        covers: 'Variables discrètes et continues, loi, fonction de répartition, espérance, variance, lois usuelles.',
+      },
+      {
+        num: '1.6',
+        title: 'Exercices du chapitre 1',
+        status: 'pending',
+        covers: 'Neuf exercices, du jeu de boules aux variables aléatoires.',
+      },
+    ],
+  },
+  {
+    n: 2,
+    slug: '2',
+    title: 'Statistique descriptive',
+    goal:
+      'Décrire une population à partir d’une ou de deux variables : tableaux, paramètres de position et de dispersion, puis statistique bivariée.',
+    sections: [
+      {
+        num: '2.1',
+        title: 'Introduction',
+        status: 'pending',
+        covers: 'Statistique descriptive et statistique inférentielle.',
+      },
+      {
+        num: '2.2',
+        title: 'Statistique descriptive univariée',
+        status: 'pending',
+        covers: 'Vocabulaire, tableaux, effectifs et fréquences, paramètres de position et de dispersion, calculatrice Casio.',
+      },
+      {
+        num: '2.3',
+        title: 'Statistique descriptive bivariée',
+        status: 'pending',
+        covers: 'Tableau de contingence, boîte à moustaches, covariance, corrélation, droite de régression, coefficient de détermination.',
+      },
+      {
+        num: '2.4',
+        title: 'Exercices du chapitre 2',
+        status: 'pending',
+        covers: 'Cinq exercices de statistique descriptive.',
+      },
+    ],
+  },
+  {
+    n: 3,
+    slug: '3',
+    title: 'Échantillonnage et estimation',
+    goal:
+      'Passer de l’échantillon à la population : distribution d’échantillonnage de la moyenne, de la proportion et de la variance, estimation ponctuelle, intervalles de confiance.',
+    sections: [
+      {
+        num: '3.1',
+        title: 'Échantillonnage',
+        status: 'pending',
+        covers: 'Méthodes de sondage, distribution d’échantillonnage de la moyenne, théorème central limite, Student, proportion, variance.',
+      },
+      {
+        num: '3.2',
+        title: 'Estimation',
+        status: 'pending',
+        covers: 'Estimation ponctuelle, intervalles de confiance, taille de l’échantillon.',
+      },
+      {
+        num: '3.3',
+        title: 'Exercices du chapitre 3',
+        status: 'pending',
+        covers: 'Sept exercices, la série « Échantillonnage et estimation ».',
+      },
+    ],
+  },
+  {
+    n: 4,
+    slug: '4',
+    title: 'Tests d’hypothèses',
+    goal:
+      'Décider, à partir d’un échantillon et avec un risque fixé, si une hypothèse sur la population tient ou non.',
+    sections: [
+      {
+        num: '4.1',
+        title: 'Introduction',
+        status: 'pending',
+        covers: 'Principe d’un test, hypothèses, risque de première espèce, règle de décision.',
+      },
+      {
+        num: '4.2',
+        title: 'Tests de conformité',
+        status: 'pending',
+        covers: 'Conformité d’une proportion, d’une moyenne, d’une variance à une référence.',
+      },
+      {
+        num: '4.3',
+        title: 'Test d’indépendance du khi-deux',
+        status: 'pending',
+        covers: 'Deux variables qualitatives, tableau de contingence, conditions de validité.',
+      },
+      {
+        num: '4.4',
+        title: 'Tests d’homogénéité',
+        status: 'pending',
+        covers: 'Comparaison de deux proportions, de deux variances, de deux moyennes.',
+      },
+      {
+        num: '4.5',
+        title: 'Test de normalité de Shapiro et Wilk',
+        status: 'pending',
+        covers: 'Petits échantillons, coefficients de la table, statistique W.',
+      },
+      {
+        num: '4.6',
+        title: 'Exercices du chapitre 4',
+        status: 'pending',
+        covers: 'Huit exercices, la série « Tests d’hypothèse ».',
+      },
+      {
+        num: '4.7',
+        title: 'Exercices de révision',
+        status: 'pending',
+        covers: 'Huit exercices de synthèse sur tout le programme.',
+      },
+    ],
+  },
+]
+
+export const totalSections = chapters.reduce((n, c) => n + c.sections.length, 0)
+export const writtenSections = chapters.reduce(
+  (n, c) => n + c.sections.filter((s) => s.status === 'written').length,
+  0,
+)
+
+export function chapterBySlug(slug?: string) {
+  return chapters.find((c) => c.slug === slug)
+}
+
+export function sectionPath(chapter: Chapter, section: Section) {
+  return `/chapitre/${chapter.slug}/${section.slug}`
+}
+
+/** Exercise sets that exist in the course material. */
+export const exerciseSets = [
+  { title: 'Section 1.1 — Dénombrement', detail: '3 exercices corrigés pas à pas, en ligne', href: '/chapitre/1/1-1#exercices', state: 'live' as const },
+  { title: 'Chapitre 1 — Exercices', detail: '9 exercices : jeu de boules, pisciculture, jetons, probabilités, variables aléatoires', state: 'pending' as const },
+  { title: 'Série « Échantillonnage et estimation » (TD 1)', detail: '7 exercices, corrigé rédigé disponible', state: 'pending' as const },
+  { title: 'Série « Tests d’hypothèse » (TD 4)', detail: '8 exercices', state: 'pending' as const },
+  { title: 'Série « Variables aléatoires » (TD 2)', detail: '9 exercices', state: 'pending' as const },
+  { title: 'Chapitre 2 — Exercices', detail: '5 exercices de statistique descriptive', state: 'pending' as const },
+  { title: 'Chapitre 4 — Exercices', detail: '8 exercices de tests', state: 'pending' as const },
+  { title: 'Exercices de révision', detail: '8 exercices de synthèse sur tout le programme', state: 'pending' as const },
+]
+
+/** The five exam papers reproduced in the course slides, with their barème. */
+export const exams = [
+  { title: 'Session normale 2018-2019', detail: 'Loi normale : centrage et réduction, lecture de la table dans les deux sens. 20 points.' },
+  { title: 'Session normale 2016-2017', detail: 'Statistique bivariée complète, proportions et homogénéité, Shapiro et Wilk. 20 points.' },
+  { title: 'Session de rattrapage 2016-2017', detail: 'Loi continue, série double, estimation et tests enchaînés. 20 points.' },
+  { title: 'Session normale 2017-2018', detail: 'Loi normale et échantillonnage, régression, proportions, Shapiro et Wilk. 20 points.' },
+  { title: 'Session de rattrapage 2017-2018', detail: 'Série continue et médiane interpolée, khi-deux, intervalles et tests sur deux petits échantillons. 20 points.' },
+]

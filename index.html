@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Reads the path back when 404.html handed the browser a deep link.
+      (function () {
+        var l = window.location;
+        if (l.search && l.search[1] === '?') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })();
+    </script>
+    <title>Probabilités &amp; Statistique — le cours, du début</title>
+    <meta
+      name="description"
+      content="Le cours de probabilités et statistique expliqué depuis le début, avec les exercices corrigés pas à pas et les sujets d'examen."
+    />
+    <script>
+      // Light is the default, whatever the phone or laptop is set to.
+      try {
+        if (localStorage.getItem('ps-theme') === 'dark') {
+          document.documentElement.classList.remove('light')
+          document.documentElement.classList.add('dark')
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

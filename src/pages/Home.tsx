@@ -1,0 +1,120 @@
+import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { chapters, totalSections, writtenSections, exerciseSets, exams } from '../data/course'
+
+const fade = {
+  initial: { opacity: 0, y: 8 },
+  animate: { opacity: 1, y: 0 },
+}
+
+export function Home() {
+  return (
+    <div className="mx-auto w-full max-w-page px-5 md:px-8">
+      <section className="border-b border-line pb-14 pt-14 md:pb-20 md:pt-24">
+        <motion.p {...fade} transition={{ duration: 0.4 }} className="eyebrow m-0">
+          Cours et exercices · du début à l’examen
+        </motion.p>
+
+        <motion.h1
+          {...fade}
+          transition={{ duration: 0.45, delay: 0.04 }}
+          className="mt-5 max-w-[26ch] font-serif text-[2.15rem] leading-[1.12] tracking-tight md:text-[3.15rem]"
+        >
+          Comprendre les probabilités et la statistique, une notion après l’autre.
+        </motion.h1>
+
+        <motion.div {...fade} transition={{ duration: 0.45, delay: 0.08 }} className="mt-6 max-w-prose">
+          <p className="course text-soft">
+            Chaque notion part de zéro : l’idée en mots simples, avant toute formule. La formule vient ensuite, avec
+            chaque symbole expliqué. Puis un exemple rédigé, et des exercices du plus simple au plus difficile, avec la
+            réponse écrite pas à pas. À la fin du parcours, les sujets d’examen et leurs corrigés.
+          </p>
+        </motion.div>
+
+        <motion.div {...fade} transition={{ duration: 0.45, delay: 0.12 }} className="mt-10 max-w-prose">
+          <div className="flex items-baseline justify-between text-[0.78rem] text-faint">
+            <span>
+              {writtenSections} section rédigée sur {totalSections}
+            </span>
+            <span>Le site s’écrit section par section</span>
+          </div>
+          <div className="mt-2 h-px w-full bg-line">
+            <div
+              className="h-px bg-accent transition-all"
+              style={{ width: `${Math.max(2, (writtenSections / totalSections) * 100)}%` }}
+            />
+          </div>
+        </motion.div>
+      </section>
+
+      <section className="py-14 md:py-20">
+        <div className="flex items-baseline justify-between">
+          <h2 className="m-0 font-serif text-[1.35rem] md:text-[1.5rem]">Les quatre chapitres</h2>
+          <span className="eyebrow hidden md:block">Dans l’ordre du cours</span>
+        </div>
+
+        <div className="mt-6 border-t border-line">
+          {chapters.map((c, i) => {
+            const done = c.sections.filter((s) => s.status === 'written').length
+            return (
+              <motion.div
+                key={c.slug}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.35, delay: 0.05 * i }}
+              >
+                <Link
+                  to={`/chapitre/${c.slug}`}
+                  className="group grid grid-cols-[2rem_1fr] items-baseline gap-x-4 gap-y-1 border-b border-line py-6 no-underline md:grid-cols-[3rem_1fr_9rem] md:py-7"
+                >
+                  <span className="font-serif text-[0.95rem] text-accent">{c.n}</span>
+                  <span className="font-serif text-[1.22rem] leading-snug transition-colors group-hover:text-accent md:text-[1.45rem]">
+                    {c.title}
+                  </span>
+                  <span className="col-start-2 mt-1 text-[0.78rem] text-faint md:col-start-3 md:mt-0 md:text-right">
+                    {done > 0 ? `${done} / ${c.sections.length} rédigée` : `${c.sections.length} sections`}
+                  </span>
+                </Link>
+              </motion.div>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="grid gap-10 border-t border-line py-14 md:grid-cols-2 md:gap-16 md:py-20">
+        <div>
+          <h2 className="m-0 font-serif text-[1.35rem] md:text-[1.5rem]">Exercices</h2>
+          <p className="course mt-3 text-[1rem] text-soft">
+            {exerciseSets.length} séries : les exercices de fin de chapitre du cours, les séries de TD, et les exercices
+            de révision. Chaque réponse est rédigée étape par étape.
+          </p>
+          <Link
+            to="/exercices"
+            className="mt-5 inline-flex items-center gap-2 border-b border-line pb-1 text-[0.85rem] no-underline transition-colors hover:border-accent hover:text-accent"
+          >
+            Voir les séries
+            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true">
+              <path d="M1 5h9m0 0L6.5 1.5M10 5L6.5 8.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+            </svg>
+          </Link>
+        </div>
+
+        <div>
+          <h2 className="m-0 font-serif text-[1.35rem] md:text-[1.5rem]">Examens</h2>
+          <p className="course mt-3 text-[1rem] text-soft">
+            {exams.length} sujets d’examen, avec le barème et le corrigé détaillé : sessions normales et de rattrapage.
+          </p>
+          <Link
+            to="/examens"
+            className="mt-5 inline-flex items-center gap-2 border-b border-line pb-1 text-[0.85rem] no-underline transition-colors hover:border-accent hover:text-accent"
+          >
+            Voir les sujets
+            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true">
+              <path d="M1 5h9m0 0L6.5 1.5M10 5L6.5 8.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+            </svg>
+          </Link>
+        </div>
+      </section>
+    </div>
+  )
+}

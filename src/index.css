@@ -1,0 +1,131 @@
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/newsreader/index.css';
+@import 'katex/dist/katex.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+.light {
+  --paper: 247 245 238;
+  --ink: 26 25 20;
+  --ink-soft: 84 80 68;
+  --ink-faint: 132 127 112;
+  --line: 219 214 199;
+  --accent: 143 100 34;
+}
+
+.dark {
+  --paper: 20 19 16;
+  --ink: 235 231 220;
+  --ink-soft: 176 170 154;
+  --ink-faint: 126 121 107;
+  --line: 54 51 43;
+  --accent: 198 156 88;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'kern' 1, 'liga' 1;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.18);
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent) / 0.55);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Prose for the course text. Serif, generous line height, no boxes. */
+.course {
+  @apply font-serif text-ink;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+@media (min-width: 768px) {
+  .course {
+    font-size: 1.125rem;
+    line-height: 1.78;
+  }
+}
+
+.course p {
+  @apply my-5;
+}
+
+.course strong {
+  font-weight: 600;
+}
+
+.course em {
+  font-style: italic;
+}
+
+.course .lead {
+  @apply text-soft;
+}
+
+/* KaTeX sits inside the prose, on the page, with no container around it. */
+.katex {
+  font-size: 1.04em;
+}
+
+.katex-display {
+  margin: 0;
+  padding: 0;
+}
+
+.formula {
+  @apply my-8 flex items-baseline gap-4;
+}
+
+.formula > .formula-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 0;
+}
+
+.formula > .formula-tag {
+  @apply shrink-0 font-sans text-[0.68rem] uppercase tracking-[0.14em] text-faint;
+  padding-top: 0.35em;
+}
+
+.hairline {
+  border-color: rgb(var(--line));
+}
+
+/* Small caps label used for section numbers and eyebrows. */
+.eyebrow {
+  @apply font-sans text-[0.7rem] uppercase tracking-[0.16em] text-faint;
+}
+
+/* Inline code-free mono for variable names inside prose. */
+.var {
+  @apply font-sans text-[0.94em];
+  font-variant-numeric: tabular-nums;
+}
