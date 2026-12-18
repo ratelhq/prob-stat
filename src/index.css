@@ -127,11 +127,13 @@
   }
 }
 
-/* Prose for the course text. Serif, generous line height, no boxes. */
+/* Prose for the course text. Sans, like the body of his exercises file (which
+   puts the serif only on the title, the numeral and the exercise title);
+   generous line height, no boxes. */
 .course {
-  @apply font-serif text-ink;
+  @apply font-sans text-ink;
   font-size: 1.0625rem;
-  line-height: 1.75;
+  line-height: 1.72;
   text-align: left;
 }
 
