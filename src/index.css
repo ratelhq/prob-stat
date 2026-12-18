@@ -3393,6 +3393,9 @@
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
+  /* Room under the last thing on the page for the fixed dock, so a button at the
+     end can be scrolled clear of it (68px of dock plus its 14px of air). */
+  padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   --ex-shadow: 0 16px 36px rgb(0 0 0 / 0.1), 0 2px 6px rgb(0 0 0 / 0.05);
   /* The strip is full bleed, so the page clips sideways without becoming a
      scroll container: the sticky strip keeps sticking to the window. */
