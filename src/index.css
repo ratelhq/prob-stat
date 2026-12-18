@@ -1082,10 +1082,10 @@
   translate: -50% 0;
   bottom: calc(110px + env(safe-area-inset-bottom, 0px));
   width: min(400px, calc(100% - 28px));
-  /* Bottom offset 110 + top bar 60 + a 12 px gap: the sheet's header always
+  /* Bottom offset 110 + top bar 68 + a 12 px gap: the sheet's header always
      sits below the bar, never behind it. */
-  max-height: calc(100vh - 182px - env(safe-area-inset-bottom, 0px));
-  max-height: calc(100dvh - 182px - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100vh - 190px - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - 190px - env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   overflow: hidden;
