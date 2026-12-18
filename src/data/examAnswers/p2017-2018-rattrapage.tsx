@@ -84,7 +84,7 @@ export const p2017_2018_rattrapage: PaperAnswers = [
         <>
           <P>
             <T>
-              {'La moyenne et la variance se calculent sur les centres des classes, pondérés par leurs effectifs.'}
+              {'La moyenne, la variance et l’écart type se calculent sur les centres des classes du tableau construit à la question 1, pondérés par leurs effectifs : c’est la méthode du cours pour une série regroupée en classes.'}
             </T>
           </P>
           <F>{String.raw`\bar{x} = \frac{10 \times 75 + 26 \times 105 + 8 \times 135 + 4 \times 165}{48} = 108{,}75.`}</F>
