@@ -41,8 +41,14 @@ export function Layout() {
   const screens = [<Home />, course, <Exercices />, <Examens />]
 
   return (
-    <div className="flex flex-col pt-[72px] pb-[120px]">
-      <ThemeSwitch />
+    <div className="relative flex flex-col pt-[72px] pb-[120px]">
+      {/* His .theme: absolute at the top of the page, in the flow, so it
+          scrolls away instead of sitting over the text. */}
+      <div className="theme-corner">
+        <div className="theme-corner-in">
+          <ThemeSwitch />
+        </div>
+      </div>
 
       {known(pathname) ? (
         <SwipeTrack screens={screens} />

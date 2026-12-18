@@ -432,14 +432,34 @@
 
 /* --------------------------------------------------------------- switch */
 
-/* His .sw: one button in the corner, no bar around it. 40 by 40, no border,
-   no background, 14px from the top and the page's own 24px from the right, at
-   every width. */
+/* His .theme, from the exercises file: absolute at the top of the page, in the
+   flow, 4px below the content's first line and right 0 in the page's gutter,
+   so it scrolls away with the page and never sits over the text. */
+.theme-corner {
+  position: absolute;
+  top: 76px;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.theme-corner-in {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+@media (min-width: 768px) {
+  .theme-corner-in {
+    padding: 0 32px;
+  }
+}
+
 .theme-switch {
-  position: fixed;
-  top: 14px;
-  right: 24px;
-  z-index: 50;
+  pointer-events: auto;
   width: 40px;
   height: 40px;
   margin-right: 0;
@@ -1424,6 +1444,9 @@
 
 .page-title {
   margin: 0;
+  /* Room for the corner switch on the first line: our titles are longer than
+     his, and nothing may pass under it. */
+  padding-right: 48px;
   font-family: theme(fontFamily.serif);
   font-size: clamp(1.8rem, 7.4vw, 3.6rem);
   font-weight: 400;
