@@ -117,13 +117,15 @@ sections: [
       {
         num: '2.1',
         title: 'Introduction',
-        status: 'pending',
+        status: 'written',
+        slug: '2-1',
         covers: 'Statistique descriptive et statistique inférentielle.',
       },
       {
         num: '2.2',
         title: 'Statistique descriptive univariée',
-        status: 'pending',
+        status: 'written',
+        slug: '2-2',
         covers: 'Vocabulaire, tableaux, effectifs et fréquences, paramètres de position et de dispersion, calculatrice Casio.',
       },
       {
