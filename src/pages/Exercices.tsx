@@ -12,10 +12,10 @@ import type { ExerciseData } from '../components/Exercise'
 import { Formula } from '../lib/math'
 import { Children, isValidElement, type ReactNode } from 'react'
 
-/* Exercices, ported from his file: the counters, the sticky strip of section
-   chips, the section page with its progress bar, and the cards that fold open
-   on the statement, a hint and the worked answer step by step. The data is
-   ours: twelve exercises, three in 1.1 and nine in 1.6. */
+/* Exercices, ported from his file: the counters, the section navigator, the
+   section page with its progress bar, and the cards that fold open on the
+   statement, a hint and the worked answer step by step. The data is ours:
+   thirty-nine exercises over six sections across the four chapters. */
 
 const all: ExerciseData[] = [
   ...section11,
@@ -132,6 +132,14 @@ export function Exercices() {
 
   const list = ofSection(cur)
   const ix = order.indexOf(cur)
+
+  // The sections that do carry exercises, in the course order, and the first of
+  // them in the chapter on screen: the empty state names the real ones and its
+  // button goes somewhere that has work.
+  const withEx = order.filter((id) => ofSection(id).length > 0)
+  const listed =
+    withEx.length > 1 ? `${withEx.slice(0, -1).join(', ')} et ${withEx[withEx.length - 1]}` : withEx[0]
+  const nearest = withEx.find((id) => id.startsWith(`${cur.split('.')[0]}.`)) ?? withEx[0]
 
   const go = (id: string) => {
     setCur(id)
@@ -359,10 +367,10 @@ export function Exercices() {
           </svg>
           <h3>Pas encore d’exercices ici</h3>
           <p>
-            La section {cur} n’en propose pas pour le moment. Tu en trouveras en 1.1 et en 1.6.
+            La section {cur} n’en propose pas pour le moment. Tu en trouveras en {listed}.
           </p>
-          <button type="button" className="ex-pill ink" onClick={() => go('1.6')}>
-            Ouvrir la section 1.6
+          <button type="button" className="ex-pill ink" onClick={() => go(nearest)}>
+            Ouvrir la section {nearest}
           </button>
         </div>
       )}
