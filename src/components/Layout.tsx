@@ -3,7 +3,20 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { chapters } from '../data/course'
 import { ThemeToggle } from './ThemeToggle'
+import { Mark, MarkPicker, type MarkId } from './Marks'
 import { IconIndex } from './MobileIcons'
+
+function readMark(): MarkId {
+  try {
+    const param = new URLSearchParams(window.location.search).get('mark')
+    if (param && 'ABCD'.includes(param.toUpperCase())) return param.toUpperCase() as MarkId
+    const stored = localStorage.getItem('ps-mark')
+    if (stored && 'ABCD'.includes(stored)) return stored as MarkId
+  } catch {
+    /* nothing stored yet */
+  }
+  return 'A'
+}
 
 const navItems = [
   { to: '/', label: 'Le cours' },
@@ -19,6 +32,7 @@ const destinations = [
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [sheetOpen, setSheetOpen] = useState(false)
+  const [mark, setMark] = useState<MarkId>(readMark)
   const [fabVisible, setFabVisible] = useState(true)
   const location = useLocation()
   const currentSection = location.pathname
@@ -31,6 +45,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     setSheetOpen(false)
   }, [location.pathname])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('ps-mark', mark)
+    } catch {
+      /* private mode: the choice just does not persist */
+    }
+  }, [mark])
 
   /* The phone control is a helper, not furniture: it stays out of the way
      while the reader moves down the page, and only comes back when they
@@ -66,14 +88,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 w-full max-w-page items-center gap-6 px-5 md:px-8">
-          <Link to="/" className="flex items-baseline gap-2.5 no-underline">
-            <span className="font-serif text-[1.02rem] leading-none tracking-tight text-ink md:text-[1.1rem]">
-              Probabilités <span className="text-faint">&amp;</span> Statistique
-            </span>
+        <div className="mx-auto flex h-16 w-full max-w-page items-center gap-6 px-5 md:gap-9 md:px-8">
+          <Link to="/" aria-label="Probabilités et statistique, accueil" className="mark-link text-ink">
+            <Mark id={mark} />
           </Link>
 
-          <nav className="ml-auto hidden items-center gap-7 md:flex">
+          <nav className="hidden items-center gap-7 md:flex">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -97,11 +117,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
 
-          <div className="ml-auto flex items-center gap-2 md:ml-0">
+          <div className="ml-auto flex items-center gap-2">
             <ThemeToggle />
           </div>
         </div>
       </header>
+
+      <MarkPicker value={mark} onChange={setMark} />
 
       <main className="flex-1 pb-20 md:pb-0">{children}</main>
 
