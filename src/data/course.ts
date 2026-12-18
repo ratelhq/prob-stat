@@ -138,7 +138,8 @@ sections: [
       {
         num: '2.4',
         title: 'Exercices du chapitre 2',
-        status: 'pending',
+        status: 'written',
+        slug: '2-4',
         covers: 'Cinq exercices de statistique descriptive.',
       },
     ],

@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom'
 import { ChapterPage } from '../pages/Chapter'
 import { Course } from '../pages/Course'
 import { Examens } from '../pages/Examens'
-import { Section21, Section22, Section23 } from '../pages/Chapter2'
+import { Section21, Section22, Section23, Section24 } from '../pages/Chapter2'
 import { Exercices } from '../pages/Exercices'
 import { Home } from '../pages/Home'
 import { NotFound } from '../pages/NotFound'
@@ -70,6 +70,7 @@ export function Layout() {
     '2-1': <Section21 />,
     '2-2': <Section22 />,
     '2-3': <Section23 />,
+    '2-4': <Section24 />,
   }
   const course = section ? written[section] : pathname.startsWith('/cours') ? <Course /> : <ChapterPage slug={slug} />
   const screens = [<Home />, course, <Exercices />, <Examens />]
