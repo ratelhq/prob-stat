@@ -970,6 +970,10 @@
 .swipe-screen {
   width: 25%;
   flex: none;
+  /* Each panel keeps its own height: a short page must not be stretched to
+     the height of the tallest one, which is what left an empty run under the
+     last block. */
+  align-self: flex-start;
 }
 
 /* The page must end clear of the dock, home indicator included. From 768 px
