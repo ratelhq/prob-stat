@@ -3473,6 +3473,9 @@
 }
 
 .ex-gl {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
   padding-left: 6px;
   font: 600 11px theme(fontFamily.sans);
   letter-spacing: 0.07em;
@@ -3532,8 +3535,11 @@
 }
 
 .ex-sec {
-  display: flex;
-  align-items: flex-end;
+  display: grid;
+  /* A fixed column for the id: the title wraps inside its own column and can
+     never run into the number, however long it is. */
+  grid-template-columns: 4.6rem minmax(0, 1fr);
+  align-items: end;
   gap: 14px;
   padding: 20px 4px 0;
 }
@@ -3541,9 +3547,14 @@
 .ex-big {
   font-family: theme(fontFamily.serif);
   font-weight: 300;
-  font-size: 58px;
+  font-size: clamp(2.2rem, 13.5vw, 3.5rem);
   line-height: 0.85;
   letter-spacing: -0.04em;
+  font-variant-numeric: lining-nums;
+}
+
+.ex-sec > div:last-child {
+  min-width: 0;
 }
 
 .ex-sec small {
@@ -3554,6 +3565,7 @@
 
 .ex-sec h2 {
   margin: 6px 0 0;
+  overflow-wrap: anywhere;
   font-family: theme(fontFamily.serif);
   font-weight: 500;
   font-size: 24px;
