@@ -23,7 +23,7 @@ export function Exercices() {
                 <div>
                   <div className="flex flex-wrap items-baseline gap-x-3">
                     {s.state === 'live' && s.href ? (
-                      <Link to={s.href} className="font-serif text-[1.1rem] leading-snug no-underline hover:text-accent">
+                      <Link to={s.href} className="font-serif text-[1.1rem] leading-snug no-underline hover:underline">
                         {s.title}
                       </Link>
                     ) : (

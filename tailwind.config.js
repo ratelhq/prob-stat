@@ -10,7 +10,6 @@ export default {
         soft: 'rgb(var(--ink-soft) / <alpha-value>)',
         faint: 'rgb(var(--ink-faint) / <alpha-value>)',
         line: 'rgb(var(--line) / <alpha-value>)',
-        accent: 'rgb(var(--accent) / <alpha-value>)',
       },
       fontFamily: {
         sans: ['Inter Variable', 'Inter', 'system-ui', 'sans-serif'],

@@ -16,8 +16,6 @@
   --ink-soft: 116 116 122;
   --ink-faint: 179 179 179;
   --line: 227 227 227;
-  /* The clay, kept for inline links and the active chapter marker only. */
-  --accent: 161 116 31;
   /* The dock's ladder, mapped by role from the prototype and kept as steps:
      plate = the page itself (his white on white, held only by the shadow),
      tint = plate - 16, muted = plate - 76. */
@@ -37,6 +35,9 @@
   --d-orb2: #202226;
   --d-orbfg: #fff;
   --d-wash: 255, 255, 255;
+  /* A section that is not written yet: 3.28:1 on the plate, so it is
+     secondary but still readable. */
+  --d-dim: #8e8e8e;
   color-scheme: light;
 }
 
@@ -47,7 +48,6 @@
   --ink-soft: 142 142 148;
   --ink-faint: 110 110 116;
   --line: 42 42 46;
-  --accent: 199 154 69;
   /* Same three steps on Nuit: plate = page + 13 (he lifts the plate in the
      dark), tint = plate + 15, muted = plate + 83. */
   --plate: 27 27 30;
@@ -64,6 +64,7 @@
   --d-orb2: #d4d4d7;
   --d-orbfg: #111;
   --d-wash: 14, 14, 16;
+  --d-dim: #868686;
   color-scheme: dark;
 }
 
@@ -680,9 +681,9 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -3px;
-    height: 1px;
-    background: rgb(var(--accent));
+    bottom: -4px;
+    height: 2px;
+    background: rgb(var(--ink));
   }
 }
 
@@ -1081,8 +1082,10 @@
   translate: -50% 0;
   bottom: calc(110px + env(safe-area-inset-bottom, 0px));
   width: min(400px, calc(100% - 28px));
-  max-height: calc(100vh - 132px - env(safe-area-inset-bottom, 0px));
-  max-height: calc(100dvh - 132px - env(safe-area-inset-bottom, 0px));
+  /* Bottom offset 110 + top bar 60 + a 12 px gap: the sheet's header always
+     sits below the bar, never behind it. */
+  max-height: calc(100vh - 182px - env(safe-area-inset-bottom, 0px));
+  max-height: calc(100dvh - 182px - env(safe-area-inset-bottom, 0px));
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -1149,7 +1152,7 @@
 }
 
 .sheet-item[data-written='false'] {
-  opacity: 0.55;
+  color: var(--d-dim);
   cursor: default;
 }
 

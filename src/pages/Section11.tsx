@@ -38,7 +38,7 @@ export function Section11() {
         <article className="min-w-0">
           <header className="max-w-prose border-b border-line pb-8 pt-12 md:pt-16">
             <p className="eyebrow m-0">
-              <Link to="/chapitre/1" className="no-underline hover:text-accent">
+              <Link to="/chapitre/1" className="no-underline hover:underline">
                 Chapitre 1
               </Link>{' '}
               · Notions de probabilités et variables aléatoires
@@ -390,7 +390,7 @@ export function Section11() {
               <p className="mt-4">
                 <Link
                   to="/chapitre/1"
-                  className="inline-flex items-center gap-1.5 text-[0.85rem] no-underline transition-colors hover:text-accent"
+                  className="inline-flex items-center gap-1.5 text-[0.85rem] no-underline transition-colors hover:underline"
                 >
                   <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
                   Retour au chapitre 1
@@ -408,7 +408,7 @@ export function Section11() {
                 <li key={t.id} className="m-0">
                   <a
                     href={`#${t.id}`}
-                    className="block text-[0.82rem] leading-snug text-soft no-underline transition-colors hover:text-accent"
+                    className="block text-[0.82rem] leading-snug text-soft no-underline transition-colors hover:underline"
                   >
                     {t.label}
                   </a>

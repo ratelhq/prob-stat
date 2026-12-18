@@ -77,7 +77,7 @@ export function Home() {
                   className="group grid grid-cols-[2rem_1fr] items-baseline gap-x-4 gap-y-1 border-b border-line py-6 no-underline md:grid-cols-[3rem_1fr_9rem] md:py-7"
                 >
                   <span className="font-serif text-[0.95rem] text-soft">{c.n}</span>
-                  <span className="font-serif text-[1.22rem] leading-snug transition-colors group-hover:text-accent md:text-[1.45rem]">
+                  <span className="font-serif text-[1.22rem] leading-snug transition-colors group-hover:underline md:text-[1.45rem]">
                     {c.title}
                   </span>
                   <span className="col-start-2 mt-1 text-[0.78rem] text-faint md:col-start-3 md:mt-0 md:text-right">
@@ -99,7 +99,7 @@ export function Home() {
           </p>
           <Link
             to="/exercices"
-            className="mt-5 inline-flex items-center gap-2 border-b border-line pb-1 text-[0.85rem] no-underline transition-colors hover:border-accent hover:text-accent"
+            className="mt-5 inline-flex items-center gap-2 border-b border-line pb-1 text-[0.85rem] no-underline transition-colors hover:border-ink hover:text-ink"
           >
             Voir les séries
             <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
@@ -113,7 +113,7 @@ export function Home() {
           </p>
           <Link
             to="/examens"
-            className="mt-5 inline-flex items-center gap-2 border-b border-line pb-1 text-[0.85rem] no-underline transition-colors hover:border-accent hover:text-accent"
+            className="mt-5 inline-flex items-center gap-2 border-b border-line pb-1 text-[0.85rem] no-underline transition-colors hover:border-ink hover:text-ink"
           >
             Voir les sujets
             <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />

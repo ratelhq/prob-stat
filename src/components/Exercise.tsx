@@ -57,7 +57,7 @@ export function Exercise({ data }: { data: ExerciseData }) {
           <button
             type="button"
             onClick={() => setHint((v) => !v)}
-            className="inline-flex items-center gap-1.5 text-[0.82rem] text-soft underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+            className="inline-flex items-center gap-1.5 text-[0.82rem] text-soft underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
             aria-expanded={hint}
           >
             <Lightbulb size={13} strokeWidth={1.6} aria-hidden="true" />
@@ -70,7 +70,7 @@ export function Exercise({ data }: { data: ExerciseData }) {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-controls={id}
-          className="inline-flex items-center gap-2 text-[0.82rem] text-ink underline decoration-line underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+          className="inline-flex items-center gap-2 text-[0.82rem] text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
         >
           <span>{open ? 'Masquer la réponse' : 'Voir la réponse'}</span>
           <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }} aria-hidden="true">

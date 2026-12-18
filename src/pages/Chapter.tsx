@@ -71,20 +71,20 @@ export function ChapterPage({ slug: fixed }: { slug?: string } = {}) {
 
       <nav className="flex items-baseline justify-between border-t border-line py-6 text-[0.85rem]">
         {prev ? (
-          <Link to={`/chapitre/${prev.slug}`} className="no-underline transition-colors hover:text-accent">
+          <Link to={`/chapitre/${prev.slug}`} className="no-underline transition-colors hover:underline">
             <span className="inline-flex items-baseline gap-1.5"><ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />Chapitre {prev.n} · {prev.title}</span>
           </Link>
         ) : (
-          <Link to="/" className="no-underline transition-colors hover:text-accent">
+          <Link to="/" className="no-underline transition-colors hover:underline">
             <span className="inline-flex items-baseline gap-1.5"><ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />Le cours</span>
           </Link>
         )}
         {next ? (
-          <Link to={`/chapitre/${next.slug}`} className="text-right no-underline transition-colors hover:text-accent">
+          <Link to={`/chapitre/${next.slug}`} className="text-right no-underline transition-colors hover:underline">
             <span className="inline-flex items-baseline gap-1.5">Chapitre {next.n} · {next.title}<ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" /></span>
           </Link>
         ) : (
-          <Link to="/examens" className="text-right no-underline transition-colors hover:text-accent">
+          <Link to="/examens" className="text-right no-underline transition-colors hover:underline">
             <span className="inline-flex items-baseline gap-1.5">Les examens<ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" /></span>
           </Link>
         )}

@@ -11,7 +11,7 @@ export function NotFound() {
         </p>
         <Link
           to="/"
-          className="mt-6 inline-flex items-center gap-2 border-b border-line pb-1 text-[0.85rem] no-underline transition-colors hover:border-accent hover:text-accent"
+          className="mt-6 inline-flex items-center gap-2 border-b border-line pb-1 text-[0.85rem] no-underline transition-colors hover:border-ink hover:text-ink"
         >
           Revenir au cours
         </Link>
