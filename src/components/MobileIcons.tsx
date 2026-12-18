@@ -60,3 +60,14 @@ export function IconExamens({ size = 22 }: Props) {
     </svg>
   )
 }
+
+/* The margin index: a rule down the margin with the sections marked on it.
+   It says "contents" without being a hamburger. */
+export function IconIndex({ size = 20 }: Props) {
+  return (
+    <svg {...base} width={size} height={size}>
+      <path d="M6.4 4.6v14.8" />
+      <path d="M9.8 7.2h8.4M9.8 12h6.6M9.8 16.8h8.4" />
+    </svg>
+  )
+}

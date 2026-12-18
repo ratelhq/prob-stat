@@ -17,7 +17,7 @@ export const exercises: ExerciseData[] = [
   {
     n: 1,
     level: 'Facile',
-    title: 'Combien de tirages différents peut-on obtenir ?',
+    title: 'Combien de tirages différents peut‑on obtenir ?',
     statement,
     hint: (
       <p className="m-0">

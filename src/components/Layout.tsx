@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { chapters } from '../data/course'
 import { ThemeToggle } from './ThemeToggle'
-import { IconAccueil, IconCours, IconExercices, IconExamens, IconSommaire } from './MobileIcons'
+import { IconIndex } from './MobileIcons'
 
 const navItems = [
   { to: '/', label: 'Le cours' },
@@ -11,49 +11,21 @@ const navItems = [
   { to: '/examens', label: 'Examens' },
 ]
 
-function Tab({
-  to,
-  label,
-  icon,
-  end,
-  active,
-}: {
-  to: string
-  label: string
-  icon: React.ReactNode
-  end?: boolean
-  active?: boolean
-}) {
-  return (
-    <NavLink
-      to={to}
-      end={end}
-      className={({ isActive }) => {
-        const on = active === undefined ? isActive : active
-        return `mx-0.5 flex flex-col items-center gap-1 rounded-[14px] px-1 pb-1.5 pt-1.5 no-underline transition-colors ${
-          on ? 'bg-accent/10 text-accent ring-1 ring-inset ring-accent/25' : 'text-faint'
-        }`
-      }}
-    >
-      {({ isActive }) => {
-        const on = active === undefined ? isActive : active
-        return (
-          <>
-            <span className="block h-[22px] w-[22px]">{icon}</span>
-            <span className={`text-[0.62rem] leading-none tracking-wide ${on ? 'font-medium' : ''}`}>{label}</span>
-          </>
-        )
-      }}
-    </NavLink>
-  )
-}
+const destinations = [
+  { to: '/chapitre/1', label: 'Le cours', match: (p: string) => p.startsWith('/chapitre') },
+  { to: '/exercices', label: 'Exercices', match: (p: string) => p.startsWith('/exercices') },
+  { to: '/examens', label: 'Examens', match: (p: string) => p.startsWith('/examens') },
+]
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [sheetOpen, setSheetOpen] = useState(false)
   const location = useLocation()
-  const inChapter = location.pathname.startsWith('/chapitre')
-  const chapterSlug = location.pathname.split('/')[2] || '1'
-  const courseHref = `/chapitre/${inChapter ? chapterSlug : '1'}`
+  const currentSection = location.pathname
+    .split('/')
+    .slice(1)
+    .join('/')
+    .match(/^chapitre\/\d+\/([\d-]+)$/)?.[1]
+    ?.replace('-', '.')
 
   useEffect(() => {
     setSheetOpen(false)
@@ -117,34 +89,25 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      {/* Phone navigation: a floating bar, inset from the edges, with the
-          sommaire standing proud in the middle. */}
-      <nav className="tabbar fixed inset-x-3 bottom-3 z-40 rounded-[22px] border border-line bg-paper/92 shadow-[0_10px_28px_-14px_rgba(28,25,20,0.35)] backdrop-blur-md md:hidden">
-        <div className="grid grid-cols-5 items-end px-1 pb-1 pt-1.5">
-          <Tab to="/" end label="Accueil" icon={<IconAccueil />} />
-          <Tab to={courseHref} label="Le cours" icon={<IconCours />} active={inChapter} />
-          <div className="flex flex-col items-center">
-            <button
-              type="button"
-              onClick={() => setSheetOpen(true)}
-              aria-expanded={sheetOpen}
-              aria-label="Ouvrir le sommaire"
-              className="-mt-[26px] flex h-11 w-11 items-center justify-center rounded-[15px] bg-accent text-paper ring-4 ring-paper transition-transform active:scale-95"
-            >
-              <IconSommaire size={22} />
-            </button>
-            <span
-              className={`pb-2 pt-1.5 text-[0.62rem] leading-none tracking-wide transition-colors ${
-                sheetOpen ? 'text-accent' : 'text-soft'
-              }`}
-            >
-              Sommaire
+      {/* Phone navigation: one small control in thumb reach, and a sheet that
+          opens from it. Nothing sits along the bottom of the page. */}
+      {!sheetOpen ? (
+        <button
+          type="button"
+          onClick={() => setSheetOpen(true)}
+          aria-expanded={sheetOpen}
+          aria-label="Ouvrir le sommaire"
+          className="fab fixed z-40 md:hidden"
+        >
+          {currentSection ? (
+            <span className="font-serif text-[0.92rem] leading-none tracking-tight text-accent">
+              {currentSection}
             </span>
-          </div>
-          <Tab to="/exercices" label="Exercices" icon={<IconExercices />} />
-          <Tab to="/examens" label="Examens" icon={<IconExamens />} />
-        </div>
-      </nav>
+          ) : (
+            <IconIndex size={20} />
+          )}
+        </button>
+      ) : null}
 
       <AnimatePresence>
         {sheetOpen ? (
@@ -175,8 +138,26 @@ export function Layout({ children }: { children: React.ReactNode }) {
               }}
             >
               <div className="mx-auto mb-1 mt-2.5 h-1 w-10 rounded-full bg-line" aria-hidden="true" />
-              <div className="px-5 pb-10 pt-3">
-                <p className="eyebrow m-0">Sommaire</p>
+              <div className="px-5 pb-12 pt-3">
+                <div className="flex flex-wrap gap-2">
+                  {destinations.map((d) => {
+                    const on = d.match(location.pathname)
+                    return (
+                      <Link
+                        key={d.to}
+                        to={d.to}
+                        className={`rounded-full border px-4 py-2 text-[0.82rem] no-underline transition-colors ${
+                          on ? 'border-accent/50 bg-accent/10 text-accent' : 'border-line text-soft'
+                        }`}
+                      >
+                        {d.label}
+                      </Link>
+                    )
+                  })}
+                </div>
+
+                <div className="mt-7 border-t border-line pt-5">
+                  <p className="eyebrow m-0">Sommaire</p>
                 {chapters.map((c) => (
                   <div key={c.slug} className="mt-6">
                     <Link to={`/chapitre/${c.slug}`} className="flex items-baseline gap-3 no-underline">
@@ -218,6 +199,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     </div>
                   </div>
                 ))}
+                </div>
               </div>
             </motion.div>
           </>

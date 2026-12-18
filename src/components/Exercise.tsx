@@ -25,12 +25,12 @@ export function Exercise({ data }: { data: ExerciseData }) {
   return (
     <article className="border-t border-line py-9 first:border-t-0 first:pt-0">
       <header className="flex items-baseline gap-4 md:gap-5">
-        <span className="font-serif text-[2rem] leading-[0.85] tabular-nums text-accent md:text-[2.5rem]">
+        <span className="font-serif text-[1.3rem] leading-none tabular-nums text-accent md:text-[1.45rem]">
           {String(data.n).padStart(2, '0')}
         </span>
         <div className="min-w-0">
-          <span className="eyebrow">{data.level}</span>
-          <h3 className="mt-1 font-serif text-[1.18rem] leading-snug md:text-[1.3rem]">{data.title}</h3>
+          <span className="ex-level">{data.level}</span>
+          <h3 className="ex-title mt-1.5 font-serif text-[1.18rem] leading-snug md:text-[1.3rem]">{data.title}</h3>
         </div>
       </header>
 

@@ -235,6 +235,20 @@
   border-color: rgb(var(--line));
 }
 
+/* Exercise block: the level label reads comfortably, and the question never
+   hyphenates and never leaves a short orphan line. */
+.ex-level {
+  @apply font-sans text-[0.8rem] uppercase tracking-[0.14em] text-soft;
+}
+
+.ex-title {
+  hyphens: none;
+  -webkit-hyphens: none;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 /* Small caps label used for section numbers and eyebrows. */
 .eyebrow {
   @apply font-sans text-[0.7rem] uppercase tracking-[0.16em] text-faint;
@@ -264,9 +278,29 @@
   @apply font-sans text-[0.72rem] uppercase tracking-[0.12em] text-ink;
 }
 
-/* The floating bar sits clear of the phone's home indicator. */
-.tabbar {
-  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+/* One small control, low and to the right, where the thumb is. Nothing else
+   sits along the bottom of the page. */
+.fab {
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--line));
+  background: rgb(var(--paper) / 0.94);
+  color: rgb(var(--ink-soft));
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 20px -14px rgba(26, 25, 20, 0.45);
+  transition: color 160ms ease, border-color 160ms ease;
+}
+
+.fab:hover,
+.fab:active {
+  color: rgb(var(--accent));
+  border-color: rgb(var(--accent) / 0.45);
 }
 
 /* The page must end clear of the bottom tab bar, home indicator included. */
