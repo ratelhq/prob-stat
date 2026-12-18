@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ScreenHeader } from './ScreenHeader'
 import { PageHead } from './PageHead'
@@ -8,7 +9,6 @@ import { Sources, type SourceItem } from './Sources'
     chapter from 2 on uses this shell, so the pages read as one course. */
 export function Page({
   chapter,
-  chapterTitle,
   num,
   title,
   lead,
@@ -16,13 +16,31 @@ export function Page({
   children,
 }: {
   chapter: number
-  chapterTitle: string
   num: string
   title: string
   lead: React.ReactNode
   sources: SourceItem[]
   children: React.ReactNode
 }) {
+  /* The meta line under the lede is data, the same on every page: the file, the
+     pages, and the reading time measured on the page itself. */
+  const body = useRef<HTMLDivElement>(null)
+  const [minutes, setMinutes] = useState<number | null>(null)
+
+  useEffect(() => {
+    const text = body.current?.innerText ?? ''
+    const words = text.trim().split(/\s+/).filter(Boolean).length
+    setMinutes(Math.max(1, Math.round(words / 180)))
+  }, [])
+
+  const first = sources[0]
+  const meta = (
+    <>
+      {/^Cours/i.test(first.name) ? 'Cours' : first.name.replace(/\.pdf$/i, '')}, {first.pages}
+      {minutes ? ` · environ ${minutes} minutes de lecture` : ''}
+    </>
+  )
+
   return (
     <div className="mx-auto w-full max-w-page px-6 md:px-8">
       <ScreenHeader>
@@ -35,8 +53,8 @@ export function Page({
 
       <div className="pt-5">
         <article className="course max-w-prose">
-          <PageHead title={`${num} ${title}`} sub={lead} meta={chapterTitle} />
-          {children}
+          <PageHead title={`${num} ${title}`} sub={lead} meta={meta} />
+          <div ref={body}>{children}</div>
           <Sources items={sources} />
         </article>
       </div>

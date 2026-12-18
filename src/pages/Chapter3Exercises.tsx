@@ -7,7 +7,6 @@ export function Section33() {
   return (
     <Page
       chapter={3}
-      chapterTitle="Échantillonnage et estimation"
       num="3.3"
       title="Exercices du chapitre 3"
       lead="Les sept exercices du cours sur l’échantillonnage et l’estimation : un indice si tu bloques, puis la réponse rédigée pas à pas."

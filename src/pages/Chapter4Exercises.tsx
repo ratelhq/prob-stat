@@ -8,7 +8,6 @@ export function Section46() {
   return (
     <Page
       chapter={4}
-      chapterTitle="Tests d’hypothèses"
       num="4.6"
       title="Exercices du chapitre 4"
       lead="Les huit exercices du cours sur les tests : conformité d’une moyenne, d’une proportion et d’une variance, indépendance du khi-deux, normalité de Shapiro et Wilk, comparaison de deux proportions et de deux moyennes. Un indice si tu bloques, puis la réponse rédigée pas à pas."
@@ -37,7 +36,6 @@ export function Section47() {
   return (
     <Page
       chapter={4}
-      chapterTitle="Tests d’hypothèses"
       num="4.7"
       title="Exercices de révision"
       lead="Les huit exercices de révision du cours, qui reprennent tout le programme : construction de classes, régression, lois discrètes et continues, comparaisons de proportions et de moyennes, normalité et indépendance."

@@ -10,7 +10,6 @@ export function Section41() {
   return (
     <Page
       chapter={4}
-      chapterTitle="Tests d’hypothèses"
       num="4.1"
       title="Introduction"
       lead="Un test ne prouve pas qu’une hypothèse est vraie : il dit si les données permettent de la rejeter, et avec quel risque de se tromper. Cette page pose les trois étapes que tous les tests du chapitre suivent, et le sens exact de leur conclusion."
@@ -88,7 +87,6 @@ export function Section42() {
   return (
     <Page
       chapter={4}
-      chapterTitle="Tests d’hypothèses"
       num="4.2"
       title="Tests de conformité"
       lead="Comparer un paramètre à une valeur de référence, c’est toujours le même geste : une statistique, une loi sous l’hypothèse nulle, un intervalle de confiance, une décision. Trois paramètres, trois statistiques : la proportion, la moyenne, la variance."
@@ -243,7 +241,6 @@ export function Section43() {
   return (
     <Page
       chapter={4}
-      chapterTitle="Tests d’hypothèses"
       num="4.3"
       title="Test d’indépendance du khi-deux"
       lead="Deux caractères qualitatifs sont-ils liés ? Le test du khi-deux compare ce qu’on observe à ce qu’on attendrait si les deux caractères étaient indépendants, et juge si l’écart est trop grand pour être un hasard d’échantillon."
@@ -358,7 +355,6 @@ export function Section44() {
   return (
     <Page
       chapter={4}
-      chapterTitle="Tests d’hypothèses"
       num="4.4"
       title="Tests d’homogénéité"
       lead="Deux populations, un même caractère, et une question : sont-elles semblables de ce point de vue ? Les tests d’homogénéité comparent deux proportions, deux variances ou deux moyennes, à partir de deux échantillons indépendants."
@@ -501,7 +497,6 @@ export function Section45() {
   return (
     <Page
       chapter={4}
-      chapterTitle="Tests d’hypothèses"
       num="4.5"
       title="Test de normalité de Shapiro et Wilk"
       lead="La plupart des tests paramétriques supposent la normalité des données. Encore faut-il la vérifier. Shapiro et Wilk le font sur de petits échantillons, en comparant les valeurs rangées à ce qu’elles seraient sous une loi normale."

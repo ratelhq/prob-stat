@@ -14,7 +14,6 @@ export function Section21() {
   return (
     <Page
       chapter={2}
-      chapterTitle="Statistique descriptive"
       num="2.1"
       title="Introduction"
       lead="Avant de calculer quoi que ce soit, il faut savoir ce qu’on fait : décrire des données n’est pas la même chose que décider à partir d’elles. Cette page pose les deux familles de méthodes et les trois niveaux de description que le chapitre va utiliser."
@@ -86,7 +85,6 @@ export function Section22() {
   return (
     <Page
       chapter={2}
-      chapterTitle="Statistique descriptive"
       num="2.2"
       title="Statistique descriptive univariée"
       lead="Une seule variable, une population, et deux questions : comment résumer la série, et comment résumer sa dispersion. Le vocabulaire d’abord, puis les paramètres de position et de dispersion, chacun sur les exemples du cours."
@@ -384,7 +382,6 @@ export function Section23() {
   return (
     <Page
       chapter={2}
-      chapterTitle="Statistique descriptive"
       num="2.3"
       title="Statistique descriptive bivariée"
       lead="Deux caractères sur la même population, et une question : sont-ils liés ? Le tableau de contingence répond pour deux variables qualitatives, la droite de régression pour deux variables quantitatives, et le coefficient de corrélation dit si cette droite mérite d’être crue."
@@ -606,7 +603,6 @@ export function Section24() {
   return (
     <Page
       chapter={2}
-      chapterTitle="Statistique descriptive"
       num="2.4"
       title="Exercices du chapitre 2"
       lead="Les exercices du cours sur ce chapitre : une variable qualitative, une variable quantitative discrète, une variable continue découpée en classes, puis deux variables quantitatives. Un indice si tu bloques, puis la réponse rédigée pas à pas."

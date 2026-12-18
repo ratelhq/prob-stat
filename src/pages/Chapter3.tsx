@@ -12,7 +12,6 @@ export function Section31() {
   return (
     <Page
       chapter={3}
-      chapterTitle="Échantillonnage et estimation"
       num="3.1"
       title="Échantillonnage"
       lead="Comment une moyenne calculée sur cinquante personnes peut-elle dire quelque chose de sept mille ? Cette page pose la question, donne les méthodes de tirage, puis les trois lois qui décrivent ce que vaut une moyenne, une proportion et une variance d’échantillon."
@@ -233,7 +232,6 @@ export function Section32() {
   return (
     <Page
       chapter={3}
-      chapterTitle="Échantillonnage et estimation"
       num="3.2"
       title="Estimation"
       lead="Un seul nombre ne dit pas sa propre précision. Cette page donne d’abord les estimateurs ponctuels, puis les intervalles de confiance autour d’eux : pour une moyenne, pour une proportion, pour une variance, et la taille d’échantillon qu’il faut pour atteindre une marge donnée."
