@@ -18,12 +18,7 @@ export function Home() {
             <span className="top-mark">
               <Mark size={22} />
             </span>
-            <span>
-              <span className="top-name block">Probabilités et Statistique inférentielle</span>
-              <span className="mt-1 block font-sans text-[0.72rem] leading-tight text-faint">
-                Master BD2C — FS Aïn Chock
-              </span>
-            </span>
+            <span className="top-name">Probabilités et Statistique inférentielle</span>
           </motion.div>
 
           <motion.p {...fade} transition={{ duration: 0.4, delay: 0.02 }} className="eyebrow m-0 mt-6">
