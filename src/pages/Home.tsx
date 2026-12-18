@@ -14,11 +14,16 @@ export function Home() {
     <div className="mx-auto w-full max-w-page px-6 md:px-8">
       <section className="grid gap-12 border-b border-line pb-14 pt-1 md:pb-20 md:pt-4 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
         <div>
-          <motion.div {...fade} transition={{ duration: 0.4 }} className="flex items-center gap-3">
+          <motion.div {...fade} transition={{ duration: 0.4 }} className="flex items-start gap-3">
             <span className="top-mark">
               <Mark size={22} />
             </span>
-            <span className="top-name">Probabilités &amp; Statistique</span>
+            <span>
+              <span className="top-name block">Probabilités et Statistique inférentielle</span>
+              <span className="mt-1 block font-sans text-[0.72rem] leading-tight text-faint">
+                Master BD2C — FS Aïn Chock
+              </span>
+            </span>
           </motion.div>
 
           <motion.p {...fade} transition={{ duration: 0.4, delay: 0.02 }} className="eyebrow m-0 mt-6">
