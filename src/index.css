@@ -102,6 +102,15 @@
   body {
     @apply bg-paper text-ink font-sans antialiased;
     font-feature-settings: 'kern' 1, 'liga' 1;
+    /* His file: touch-action: pan-y. Pinch-zoom is kept, so a formula can
+       still be enlarged; horizontal panning is ours, the track takes it. */
+    touch-action: pan-y pinch-zoom;
+  }
+
+  /* While the track is under the finger, a drag must not select text. */
+  body.dragging {
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   ::selection {

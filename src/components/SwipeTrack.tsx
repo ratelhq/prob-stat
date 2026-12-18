@@ -94,6 +94,7 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
       const my = y0 - sy
       if (lock === null && (Math.abs(mx) > 8 || Math.abs(my) > 8)) {
         lock = Math.abs(mx) > Math.abs(my) * 1.2 ? 'x' : 'y'
+        document.body.classList.toggle('dragging', lock === 'x')
       }
       if (lock !== 'x') return
       if (event.cancelable) event.preventDefault()
@@ -118,6 +119,7 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
     const end = () => {
       if (!live) return
       live = false
+      document.body.classList.remove('dragging')
       const cur = indexRef.current
       const w = width()
       if (lock === 'x') {
