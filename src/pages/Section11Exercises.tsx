@@ -1,4 +1,4 @@
-import { Exercise, Note, Step, type ExerciseData } from '../components/Exercise'
+import { Exercise, Note, type ExerciseData } from '../components/Exercise'
 import { Formula, M } from '../lib/math'
 
 const statement = (
@@ -7,6 +7,11 @@ const statement = (
     boules.
   </p>
 )
+
+/* The answers follow the teacher's own correction: the objects are named first,
+   the reasoning is written in prose with the numbers inside the sentence, the
+   calculation is a chain of equalities aligned on the equals sign, and it ends
+   on the numeric result. */
 
 export const exercises: ExerciseData[] = [
   {
@@ -22,26 +27,20 @@ export const exercises: ExerciseData[] = [
     ),
     answer: (
       <>
-        <Step n={1} label="L’ordre compte-t-il ?">
-          <p>
-            Non. Les trois boules sont tirées en même temps : le tirage <M>{'\\{R_1, R_2, B_1\\}'}</M> et le tirage{' '}
-            <M>{'\\{B_1, R_1, R_2\\}'}</M> sont le même tirage, écrit dans un autre ordre.
-          </p>
-        </Step>
-        <Step n={2} label="Peut-on répéter une boule ?">
-          <p>
-            Non. Une boule tirée est sortie de l’urne : les trois boules d’un tirage sont forcément distinctes.
-          </p>
-        </Step>
-        <Step n={3} label="Quelle notion ?">
-          <p>
-            On choisit 3 boules parmi 9, sans ordre et sans répétition&nbsp;: c’est une combinaison,{' '}
-            <M>{'C_9^3'}</M>.
-          </p>
-        </Step>
-        <Step n={4} label="Le calcul">
-          <Formula>{'C_9^3 = \\frac{9!}{3!\\,6!} = \\frac{9 \\times 8 \\times 7}{3 \\times 2 \\times 1} = \\frac{504}{6} = 84'}</Formula>
-        </Step>
+        <p>
+          Soit <M>{'\\Omega'}</M> l’ensemble des tirages de trois boules parmi les neuf de l’urne, et{' '}
+          <M>{'\\mathrm{card}(\\Omega)'}</M> son nombre d’éléments. Les trois boules sont tirées simultanément, donc
+          l’ordre du tirage n’intervient pas : <M>{'\\{R_1, R_2, B_1\\}'}</M> et <M>{'\\{B_1, R_1, R_2\\}'}</M> sont le
+          même tirage. Une boule tirée n’est pas remise, donc les trois boules d’un tirage sont distinctes.
+        </p>
+        <p>
+          Un tirage est donc une combinaison de 3 boules parmi 9, et le nombre de tirages possibles est{' '}
+          <M>{'\\mathrm{card}(\\Omega) = C_9^3'}</M>.
+        </p>
+        <p>Il s’agit de calculer <M>{'C_9^3'}</M>. Or,</p>
+        <Formula>
+          {'\\begin{aligned} C_9^3 &= \\frac{9!}{3!\\,6!} \\\\[2pt] &= \\frac{9 \\times 8 \\times 7}{3 \\times 2 \\times 1} \\\\[2pt] &= \\frac{504}{6} \\\\[2pt] &= 84. \\end{aligned}'}
+        </Formula>
       </>
     ),
     result: '84 tirages différents.',
@@ -59,32 +58,24 @@ export const exercises: ExerciseData[] = [
     ),
     answer: (
       <>
-        <Step n={1} label="Ce qu’on cherche">
-          <p>
-            Un tirage avec exactement deux rouges, c’est deux boules prises parmi les 4 rouges, et une boule prise parmi
-            les boules qui ne sont pas rouges.
-          </p>
-        </Step>
-        <Step n={2} label="Les deux rouges">
-          <p>
-            On choisit 2 boules parmi les 4 rouges, sans ordre&nbsp;:
-          </p>
-          <Formula>{'C_4^2 = \\frac{4 \\times 3}{2} = 6'}</Formula>
-        </Step>
-        <Step n={3} label="La troisième boule">
-          <p>
-            Elle doit être bleue ou noire&nbsp;: il y a <M>{'3 + 2 = 5'}</M> boules non rouges, donc{' '}
-            <M>{'C_5^1 = 5'}</M> choix.
-          </p>
-        </Step>
-        <Step n={4} label="Les deux choix se multiplient">
-          <p>Le principe de multiplication relie les deux étapes&nbsp;:</p>
-          <Formula>{'C_4^2 \\times C_5^1 = 6 \\times 5 = 30'}</Formula>
-        </Step>
+        <p>
+          Soit <M>{'A'}</M> l’événement « le tirage contient exactement deux boules rouges ». Un tirage de{' '}
+          <M>{'A'}</M> est formé de deux boules rouges choisies parmi les quatre de l’urne, et d’une troisième boule
+          choisie parmi les cinq boules qui ne sont pas rouges.
+        </p>
+        <p>
+          Ces deux choix sont indépendants l’un de l’autre, donc le nombre de tirages de <M>{'A'}</M> est le produit
+          des deux nombres de choix : <M>{'\\mathrm{card}(A) = C_4^2 \\times C_5^1'}</M>.
+        </p>
+        <p>Il s’agit de calculer <M>{'\\mathrm{card}(A)'}</M>. Or,</p>
+        <Formula>
+          {'\\begin{aligned} \\mathrm{card}(A) &= C_4^2 \\times C_5^1 \\\\[2pt] &= 6 \\times 5 \\\\[2pt] &= 30. \\end{aligned}'}
+        </Formula>
         <Note>
           <p className="m-0">
-            <strong>Le piège.</strong> On n’écrit pas <M>{'C_4^2 \\times C_7^1'}</M>. La troisième boule ne peut pas être
-            une des 4 rouges&nbsp;: il ne reste que 5 boules possibles, pas 7.
+            <strong>Attention.</strong> La troisième boule ne se choisit pas parmi les sept boules restantes, mais
+            parmi les cinq qui ne sont pas rouges : écrire <M>{'C_4^2 \\times C_7^1'}</M> compterait des tirages à trois
+            boules rouges, qui ne conviennent pas.
           </p>
         </Note>
       </>
@@ -104,40 +95,24 @@ export const exercises: ExerciseData[] = [
     ),
     answer: (
       <>
-        <Step n={1} label="Découper « au moins deux »">
-          <p>
-            Un tirage contient au moins deux bleues s’il en contient exactement deux, ou exactement trois. Ces deux cas
-            ne peuvent pas se produire dans le même tirage&nbsp;: ils sont incompatibles. On compte chaque cas, puis on
-            additionne.
-          </p>
-        </Step>
-        <Step n={2} label="Exactement deux bleues">
-          <p>
-            Deux boules parmi les 3 bleues, et la troisième parmi les 6 boules qui ne sont pas bleues (4 rouges + 2
-            noires)&nbsp;:
-          </p>
-          <Formula>{'C_3^2 \\times C_6^1 = 3 \\times 6 = 18'}</Formula>
-        </Step>
-        <Step n={3} label="Exactement trois bleues">
-          <p>
-            Les trois bleues, et rien d’autre&nbsp;: <M>{'C_3^3 = 1'}</M>.
-          </p>
-        </Step>
-        <Step n={4} label="Le total">
-          <p>Les deux cas sont incompatibles, donc on additionne&nbsp;:</p>
-          <Formula>{'18 + 1 = 19'}</Formula>
-        </Step>
-        <Note>
-          <p className="m-0">
-            <strong>Le piège.</strong> Écrire <M>{'C_3^2 \\times C_7^1 = 21'}</M> compte trois fois chaque tirage de
-            trois bleues&nbsp;: une fois par choix des deux bleues mises dans la paire. Le découpage en deux cas séparés
-            évite ce double comptage.
-          </p>
-        </Note>
+        <p>
+          Soit <M>{'B'}</M> l’événement « le tirage contient au moins deux boules bleues ». Un tirage contient au moins
+          deux bleues s’il en contient exactement deux, ou exactement trois. Ces deux cas ne peuvent pas se produire
+          dans le même tirage : ils sont incompatibles.
+        </p>
+        <p>
+          Le nombre de tirages de <M>{'B'}</M> est donc la somme des nombres de tirages de chacun des deux cas, soit{' '}
+          <M>{'\\mathrm{card}(B) = C_3^2 \\times C_6^1 + C_3^3'}</M>, où les six boules qui ne sont pas bleues sont les
+          quatre rouges et les deux noires.
+        </p>
+        <p>Il s’agit de calculer <M>{'\\mathrm{card}(B)'}</M>. Or,</p>
+        <Formula>
+          {'\\begin{aligned} \\mathrm{card}(B) &= C_3^2 \\times C_6^1 + C_3^3 \\\\[2pt] &= 3 \\times 6 + 1 \\\\[2pt] &= 18 + 1 \\\\[2pt] &= 19. \\end{aligned}'}
+        </Formula>
         <Note>
           <p className="m-0">
             <strong>Contrôle.</strong> Les tirages avec au plus une bleue valent{' '}
-            <M>{'C_6^3 + C_3^1 C_6^2 = 20 + 45 = 65'}</M>. Et <M>{'65 + 19 = 84'}</M>&nbsp;: on retrouve bien le nombre
+            <M>{'C_6^3 + C_3^1 \\times C_6^2 = 20 + 45 = 65'}</M>, et <M>{'65 + 19 = 84'}</M> : on retrouve le nombre
             total de tirages de l’exercice 1.
           </p>
         </Note>

@@ -14,22 +14,6 @@ export type ExerciseData = {
   result: React.ReactNode
 }
 
-/**
- * One numbered step of an answer: the numeral is its own mark in the margin,
- * the label names what the step settles, the text is the reasoning.
- */
-export function Step({ n, label, children }: { n: number; label: string; children: React.ReactNode }) {
-  return (
-    <div className="mt-6 grid grid-cols-[1.35rem_1fr] gap-x-4 first:mt-0 md:grid-cols-[2rem_1fr] md:gap-x-5">
-      <span className="step-num">{n}</span>
-      <div className="min-w-0">
-        <p className="step-label m-0">{label}</p>
-        <div className="course mt-1.5 text-[1rem] [&>p]:my-2 [&>p:first-child]:mt-0">{children}</div>
-      </div>
-    </div>
-  )
-}
-
 /** A remark beside the reasoning: the trap, a control, a reminder. */
 export function Note({ children }: { children: React.ReactNode }) {
   return <div className="course mt-6 border-l border-line pl-4 text-[0.95rem] text-soft">{children}</div>
