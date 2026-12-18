@@ -3,11 +3,23 @@ import { Link } from 'react-router-dom'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { chapters } from '../data/course'
 import { chapterExercises } from '../data/chapterExercises'
+import { chapter2Exercises } from '../data/chapter2Exercises'
+import { chapter3Exercises } from '../data/chapter3Exercises'
+import { chapter4Exercises } from '../data/chapter4Exercises'
+import { revisionExercises } from '../data/revisionExercises'
 import { useReadSections } from '../lib/progress'
 import { exercises } from './Section11Exercises'
 
-/** Every exercise of the site, with the chapter it belongs to. */
-const allExercises = [...exercises, ...chapterExercises]
+/** Every exercise of the site, with the chapter it belongs to. One list, so the
+    Accueil counts what the Exercices screen really holds. */
+const allExercises = [
+  ...exercises,
+  ...chapterExercises,
+  ...chapter2Exercises,
+  ...chapter3Exercises,
+  ...chapter4Exercises,
+  ...revisionExercises,
+]
 
 /** His Accueil, third file: a sticky course header with the switch in it, then
     the chapters as one index. The number sits in the margin, the hairline under

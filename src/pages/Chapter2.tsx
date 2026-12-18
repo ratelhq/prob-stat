@@ -1,5 +1,7 @@
 import { Formula, M } from '../lib/math'
 import { Page, H2, H3, Def, Table } from '../components/SectionPage'
+import { ExerciseList } from '../components/Exercise'
+import { chapter2Exercises } from '../data/chapter2Exercises'
 
 /* Chapitre 2, Statistique descriptive. Written from Cours ProbStat.pdf p. 24 à
    45 and the slides of the same chapter (Beamer.pdf, diapositives 86 à 159).
@@ -607,13 +609,13 @@ export function Section24() {
       chapterTitle="Statistique descriptive"
       num="2.4"
       title="Exercices du chapitre 2"
-      lead="Les cinq exercices que le cours donne à la fin de ce chapitre, avec leurs énoncés et leurs questions. Le tableau statistique qu’ils demandent contient les modalités, les effectifs, les fréquences, les pourcentages, les effectifs cumulés, les fréquences cumulées et les pourcentages cumulés."
+      lead="Les exercices du cours sur ce chapitre : une variable qualitative, une variable quantitative discrète, une variable continue découpée en classes, puis deux variables quantitatives. Un indice si tu bloques, puis la réponse rédigée pas à pas."
       sources={[
         {
           kind: 'Support de cours',
           name: 'Cours ProbStat.pdf',
           pages: 'p. 44 à 45',
-          covers: 'Les cinq énoncés du chapitre, repris ici avec leurs questions.',
+          covers: 'Les énoncés du chapitre, repris avec leurs données et leurs questions.',
         },
         {
           kind: 'Diapositives du cours',
@@ -623,94 +625,7 @@ export function Section24() {
         },
       ]}
     >
-      <p>
-        Ces exercices suivent l’ordre du chapitre : une variable qualitative, une variable quantitative discrète, une
-        variable quantitative continue découpée en classes, puis deux variables quantitatives. Les réponses rédigées
-        sont sur la page Exercices, section par section.
-      </p>
-
-      <H2>Exercice 1 : la couleur de quinze plantes</H2>
-
-      <p>
-        On donne les couleurs de <M>{String.raw`n = 15`}</M> plantes.
-      </p>
-
-      <Formula>{String.raw`\text{V V R N R R V R R R J N N N N}`}</Formula>
-
-      <p>
-        De quel type est la variable couleur ? Construire le tableau statistique et en déduire le mode. Construire le
-        diagramme en secteurs.
-      </p>
-
-      <H2>Exercice 2 : la résistance de trente éprouvettes</H2>
-
-      <p>
-        Trente éprouvettes d’acier spécial sont soumises à des essais de résistance. Pour chacune, on note le nombre de
-        chocs nécessaires pour obtenir la rupture. Les résultats obtenus sont les suivants.
-      </p>
-
-      <Formula>{String.raw`\text{2 2 3 1 2 1 4 2 3 2}`}</Formula>
-      <Formula>{String.raw`\text{3 2 3 3 4 1 1 4 2 3}`}</Formula>
-      <Formula>{String.raw`\text{2 3 2 2 3 4 3 2 3 2}`}</Formula>
-
-      <p>
-        De quel type est cette variable ? Construire le tableau statistique et en déduire le mode. Construire le
-        diagramme en bâtonnets des effectifs. Déterminer la médiane, la moyenne, la variance et l’écart type de cette
-        variable. Déterminer la fonction de répartition et tracer sa courbe.
-      </p>
-
-      <H2>Exercice 3 : le poids de cinquante élèves</H2>
-
-      <p>
-        On pèse les <M>{String.raw`n = 50`}</M> élèves d’une classe et on obtient les résultats suivants.
-      </p>
-
-      <Formula>{String.raw`\text{43 43 43 47 48 48 48 48 49 49}`}</Formula>
-      <Formula>{String.raw`\text{49 50 50 51 51 52 53 53 53 54}`}</Formula>
-      <Formula>{String.raw`\text{54 56 56 56 57 59 59 59 62 62}`}</Formula>
-      <Formula>{String.raw`\text{63 63 65 65 67 67 68 70 70 70}`}</Formula>
-      <Formula>{String.raw`\text{72 72 73 77 77 81 83 86 92 93}`}</Formula>
-
-      <p>
-        De quel type est la variable poids ? Construire le tableau statistique en adoptant quatre classes seulement.
-        Déterminer la fonction de répartition et tracer sa courbe. Déterminer la médiane directement et par
-        interpolation linéaire. Déterminer la classe modale et les centres des classes. En déduire la moyenne, la
-        variance et l’écart type de la variable poids.
-      </p>
-
-      <H2>Exercice 4 : ancienneté et absences</H2>
-
-      <p>
-        On considère un échantillon de <M>{String.raw`n = 10`}</M> fonctionnaires âgés de quarante à cinquante ans dans
-        un ministère. Soit <M>{String.raw`X`}</M> le nombre d’années de service et <M>{String.raw`Y`}</M> le nombre de
-        jours d’absence pour raison de maladie au cours de l’année précédente.
-      </p>
-
-      <Table
-        head={['', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']}
-        rows={[
-          ['xi', '2', '14', '16', '8', '13', '20', '24', '7', '5', '11'],
-          ['yi', '3', '13', '17', '12', '10', '8', '20', '7', '2', '8'],
-        ]}
-      />
-
-      <p>
-        Déterminer les moyennes de <M>{String.raw`X`}</M> et <M>{String.raw`Y`}</M> et la covariance entre elles.
-        Déterminer le coefficient de corrélation et l’interpréter. Déterminer la droite de régression linéaire de{' '}
-        <M>{String.raw`Y`}</M> en <M>{String.raw`X`}</M>, tracer le nuage de points et cette droite, et vérifier que la
-        droite passe par le point de coordonnées les deux moyennes. Établir, sur la base de ce modèle, le nombre de
-        jours d’absence pour un fonctionnaire ayant vingt-deux ans de service. Déterminer la variance résiduelle et le
-        coefficient de détermination, puis interpréter.
-      </p>
-
-      <H2>Exercice 5 : deux caractères sur cent individus</H2>
-
-      <p>
-        On étudie un échantillon de taille <M>{String.raw`n = 100`}</M> sur lequel ont été mesurés deux caractères{' '}
-        <M>{String.raw`X`}</M> et <M>{String.raw`Y`}</M>, et on a observé les résultats résumés par le cours dans ses
-        tableaux de sommes. L’énoncé complet de cet exercice est donné en diapositives, avec les sommes qui servent au
-        calcul de la covariance.
-      </p>
+      <ExerciseList items={chapter2Exercises} />
     </Page>
   )
 }

@@ -3,6 +3,7 @@ import { ScreenHeader } from '../components/ScreenHeader'
 import { chapters } from '../data/course'
 import { chapterExercises } from '../data/chapterExercises'
 import { exercises as section11 } from './Section11Exercises'
+import { chapter2Exercises } from '../data/chapter2Exercises'
 import { chapter3Exercises } from '../data/chapter3Exercises'
 import { chapter4Exercises } from '../data/chapter4Exercises'
 import { revisionExercises } from '../data/revisionExercises'
@@ -18,6 +19,7 @@ import { Children, isValidElement, type ReactNode } from 'react'
 const all: ExerciseData[] = [
   ...section11,
   ...chapterExercises,
+  ...chapter2Exercises,
   ...chapter3Exercises,
   ...chapter4Exercises,
   ...revisionExercises,
