@@ -12,8 +12,9 @@ export default {
         line: 'rgb(var(--line) / <alpha-value>)',
       },
       fontFamily: {
-        sans: ['Inter Variable', 'Inter', 'system-ui', 'sans-serif'],
-        serif: ['Newsreader Variable', 'Newsreader', 'Georgia', 'serif'],
+        /* Two families, self-hosted, no fallback before the woff2. */
+        sans: ['Inter'],
+        serif: ['Instrument Serif'],
       },
       maxWidth: {
         prose: '38rem',

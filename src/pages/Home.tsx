@@ -11,8 +11,8 @@ const fade = {
 
 export function Home() {
   return (
-    <div className="mx-auto w-full max-w-page px-5 md:px-8">
-      <section className="grid gap-12 border-b border-line pb-14 pt-14 md:pb-20 md:pt-24 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
+    <div className="mx-auto w-full max-w-page px-6 md:px-8">
+      <section className="grid gap-12 border-b border-line pb-14 pt-1 md:pb-20 md:pt-4 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
         <div>
           <motion.div {...fade} transition={{ duration: 0.4 }} className="flex items-center gap-3">
             <span className="top-mark">
@@ -28,7 +28,7 @@ export function Home() {
           <motion.h1
             {...fade}
             transition={{ duration: 0.45, delay: 0.04 }}
-            className="mt-5 max-w-[26ch] font-serif text-[1.95rem] leading-[1.15] tracking-tight md:text-[3.15rem]"
+            className="mt-5 font-serif text-[1.42rem] leading-none tracking-[-0.02em] md:text-[2.6rem]"
           >
             Comprendre les probabilités et la statistique, une notion après l’autre.
           </motion.h1>

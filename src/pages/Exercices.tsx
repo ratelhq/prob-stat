@@ -8,8 +8,8 @@ import { chapterExercises } from '../data/chapterExercises'
  */
 export function Exercices() {
   return (
-    <div className="mx-auto w-full max-w-page px-5 md:px-8">
-      <header className="max-w-prose pb-12 pt-12 md:pt-16">
+    <div className="mx-auto w-full max-w-page px-6 md:px-8">
+      <header className="max-w-prose pb-12 pt-1">
         <h1 className="ex-page-title">Les exercices du chapitre 1</h1>
         <p className="ex-page-intro">Douze exercices, du plus simple au plus difficile. Ouvrez-en un, cherchez-le, puis regardez la réponse : elle est écrite comme sur une copie, avec le raisonnement avant le calcul et le résultat seul sur sa dernière ligne.</p>
       </header>

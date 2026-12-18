@@ -65,7 +65,7 @@ function Badge({ y }: { y: number }) {
         fontSize={7}
         fontWeight={700}
         fill="rgb(var(--paper))"
-        fontFamily="Inter, system-ui, sans-serif"
+        fontFamily="Inter"
       >
         PDF
       </text>
