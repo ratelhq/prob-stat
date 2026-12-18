@@ -13,15 +13,20 @@
   --paper: 255 255 255;
   --paper-raise: 255 255 255;
   --ink: 17 17 17;
-  --ink-soft: 116 116 122;
+  --ink-soft: 99 99 107;
   --ink-faint: 179 179 179;
-  --line: 227 227 227;
+  --line: 222 222 222;
+  /* The brand: olive from his exercises file. Tints, a rule, a link, an
+     outline. Never a large fill. */
+  --accent: 93 116 48;
+  --accent-edge: 69 90 27;
+  --brand-tint: 233 239 227;
   /* The dock's ladder, mapped by role from the prototype and kept as steps:
      plate = the page itself (his white on white, held only by the shadow),
      tint = plate - 16, muted = plate - 76. */
   --plate: 255 255 255;
   --tint: 239 239 239;
-  --meta: 116 116 122;
+  --meta: 99 99 107;
   --sheet-shadow: 0 7px 10px rgb(0 0 0 / 0.11);
   /* The dock keeps his own palette, character for character: it is a port, so
      nothing of the site's cream reaches it. */
@@ -46,14 +51,17 @@
   --paper: 14 14 16;
   --paper-raise: 27 27 30;
   --ink: 243 243 243;
-  --ink-soft: 142 142 148;
+  --ink-soft: 155 155 165;
   --ink-faint: 110 110 116;
-  --line: 42 42 46;
+  --line: 38 40 44;
+  --accent: 168 188 118;
+  --accent-edge: 97 109 68;
+  --brand-tint: 45 59 39;
   /* Same three steps on Nuit: plate = page + 13 (he lifts the plate in the
      dark), tint = plate + 15, muted = plate + 83. */
   --plate: 27 27 30;
   --tint: 42 42 46;
-  --meta: 142 142 148;
+  --meta: 155 155 165;
   --sheet-shadow: 0 7px 10px rgb(0 0 0 / 0.6);
   --d-bg: #0e0e10;
   --d-plate: #1b1b1e;
@@ -1234,5 +1242,423 @@
   .sheet,
   .sheet-scrim {
     display: none;
+  }
+}
+
+/* ------------------------------------------------------------ exercises */
+
+/* Ported from his math-exercises file: the row, the outlined numeral, the
+   level tag, the plus/minus, the collapsing panel, the formula box, the ghost
+   pills, the hint and the staggered answer. Geometry, timings and easings are
+   his; the colours are the app's, with his olive as the brand tint. */
+
+.exercise-list {
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  border-bottom: 1px solid rgb(var(--line));
+}
+
+.ex {
+  border-top: 1px solid rgb(var(--line));
+}
+
+.ex:first-child {
+  border-top: 0;
+}
+
+.ex-head {
+  display: grid;
+  grid-template-columns: 88px 1fr auto 28px;
+  align-items: center;
+  column-gap: 16px;
+  width: 100%;
+  padding: 28px 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ex-head:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 4px;
+}
+
+.ex-num {
+  font-family: theme(fontFamily.serif);
+  font-size: clamp(3rem, 8vw, 4.2rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgb(var(--ink));
+  transition:
+    color 0.5s var(--ease),
+    transform 0.5s var(--ease);
+}
+
+.ex-head:hover .ex-num {
+  transform: translateX(4px);
+}
+
+.ex-head[aria-expanded='true'] .ex-num {
+  color: rgb(var(--ink));
+}
+
+.ex-title {
+  font-family: theme(fontFamily.serif);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.ex-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 10px;
+  background: rgb(var(--brand-tint));
+  border: 1px solid rgb(var(--ink));
+  border-radius: 999px;
+  font-family: theme(fontFamily.sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: rgb(var(--ink));
+}
+
+.ex-tag i {
+  width: 6px;
+  height: 6px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  transition: transform 0.4s var(--ease);
+}
+
+.ex-tag[data-level='1'] i:nth-child(-n + 1),
+.ex-tag[data-level='2'] i:nth-child(-n + 2),
+.ex-tag[data-level='3'] i:nth-child(-n + 3) {
+  background: currentColor;
+}
+
+.ex-tag span {
+  margin-left: 4px;
+}
+
+.ex-head:hover .ex-tag i {
+  transform: scale(1.35);
+}
+
+.ex-icon {
+  position: relative;
+  width: 22px;
+  height: 22px;
+}
+
+.ex-icon::before,
+.ex-icon::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: currentColor;
+  transition: transform 0.5s var(--ease);
+}
+
+.ex-icon::after {
+  transform: rotate(90deg);
+}
+
+.ex-head[aria-expanded='true'] .ex-icon::after {
+  transform: rotate(0deg);
+}
+
+.ex-head[aria-expanded='true'] .ex-icon::before {
+  transform: rotate(180deg);
+}
+
+/* The panel: 0fr to 1fr, so the height is the browser's, not a guess. */
+.ex-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease);
+}
+
+.ex-panel[data-open] {
+  grid-template-rows: 1fr;
+}
+
+.ex-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.ex-body {
+  margin-left: 104px;
+  padding: 4px 0 44px;
+  max-width: 640px;
+}
+
+.ex-label {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 3px 11px;
+  background: rgb(var(--brand-tint));
+  border-radius: 999px;
+  font-family: theme(fontFamily.sans);
+  font-weight: 500;
+  font-size: 0.74rem;
+  color: rgb(var(--ink));
+}
+
+.ex-question {
+  margin: 0 0 20px;
+  font-family: theme(fontFamily.sans);
+  font-size: 1.15rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.ex-question p {
+  margin: 0;
+}
+
+/* One box for every display formula, in the answers as on the page. */
+.formula {
+  margin: 12px 0 18px;
+  padding: 14px 18px;
+  border: 1px solid rgb(var(--ink));
+  border-radius: 12px;
+  background: rgb(var(--paper-raise));
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.formula--def,
+.formula--result {
+  margin: 12px 0 18px;
+}
+
+.formula-body {
+  padding: 0;
+  overflow: visible;
+}
+
+.formula-body > .katex-display > .katex,
+.formula--def .formula-body > .katex-display > .katex {
+  font-size: 1.1em;
+}
+
+.ex-find .formula-body > .katex-display > .katex {
+  font-size: 1.25em;
+}
+
+.ex-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.ex-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: none;
+  border: 1px solid rgb(var(--ink));
+  border-radius: 999px;
+  color: rgb(var(--ink));
+  font-family: theme(fontFamily.sans);
+  font-weight: 500;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.ex-btn:hover {
+  background: rgb(var(--ink));
+  color: rgb(var(--paper));
+}
+
+.ex-btn:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+}
+
+.ex-hint-btn[aria-expanded='true'] {
+  background: rgb(var(--brand-tint));
+}
+
+.ex-hint-btn[aria-expanded='true']:hover {
+  background: rgb(var(--ink));
+}
+
+.ex-hint-btn svg path:first-child {
+  fill: transparent;
+  transition: fill 0.4s;
+}
+
+.ex-hint-btn[aria-expanded='true'] svg path:first-child {
+  fill: currentColor;
+}
+
+.ex-hint {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 14px 18px;
+  background: rgb(var(--brand-tint));
+  border-radius: 14px;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.5s var(--ease) 0.1s,
+    transform 0.5s var(--ease) 0.1s;
+}
+
+.ex-hint-panel[data-open] .ex-hint {
+  opacity: 1;
+  transform: none;
+}
+
+.ex-hint-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  background: rgb(var(--paper-raise));
+  border: 1px solid rgb(var(--ink));
+  border-radius: 50%;
+}
+
+.ex-hint p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.ex-hint .course p {
+  margin: 0;
+}
+
+.ex-answer {
+  margin-top: 28px;
+}
+
+.ex-step {
+  margin: 0;
+  color: rgb(var(--ink-soft));
+  font-size: 0.95rem;
+  line-height: 1.6;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+  transition-delay: 0s;
+}
+
+.ex-step p {
+  margin: 0;
+}
+
+.ex-step .katex {
+  color: rgb(var(--ink));
+}
+
+.ex-answer-panel[data-open] .ex-step {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i, 0) * 120ms + 250ms);
+}
+
+.ex-final {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.8s var(--ease);
+  transition-delay: 0s;
+}
+
+.ex-answer-panel[data-open] .ex-final {
+  clip-path: inset(0 0 0 0);
+  transition-delay: calc(var(--n, 3) * 120ms + 450ms);
+}
+
+.ex-final .result {
+  margin: 0;
+}
+
+.ex-final .result::before {
+  display: none;
+}
+
+.ex-final .result-body > .katex-display > .katex {
+  font-size: 1.6em;
+  color: rgb(var(--ink));
+}
+
+.ex-final .formula {
+  padding: 20px 18px;
+  margin-top: 10px;
+}
+
+.ex-final .result-sentence {
+  margin: 12px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgb(var(--ink-soft));
+  max-width: none;
+}
+
+@media (max-width: 620px) {
+  .ex-head {
+    grid-template-columns: auto 1fr 28px;
+    grid-template-areas:
+      'num . icon'
+      'title title title'
+      'tag tag tag';
+    row-gap: 10px;
+    padding: 22px 0;
+  }
+
+  .ex-num {
+    grid-area: num;
+  }
+
+  .ex-title {
+    grid-area: title;
+  }
+
+  .ex-tag {
+    grid-area: tag;
+    justify-self: start;
+  }
+
+  .ex-icon {
+    grid-area: icon;
+  }
+
+  .ex-body {
+    margin-left: 0;
+  }
+
+  .ex-final .result-body > .katex-display > .katex {
+    font-size: 1.35em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ex *,
+  .ex *::before,
+  .ex *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }

@@ -1,4 +1,4 @@
-import { Exercise, Note, type ExerciseData } from '../components/Exercise'
+import { ExerciseList, Note, type ExerciseData } from '../components/Exercise'
 import { Formula, Result } from '../lib/math'
 
 const statement = (
@@ -18,6 +18,7 @@ export const exercises: ExerciseData[] = [
     n: 1,
     level: 'Facile',
     title: 'Combien de tirages différents peut‑on obtenir ?',
+    find: String.raw`\text{nombre de tirages} = \;?`,
     statement,
     hint: (
       <p className="m-0">
@@ -50,6 +51,7 @@ export const exercises: ExerciseData[] = [
     n: 2,
     level: 'Moyen',
     title: 'Combien de tirages avec exactement deux rouges ?',
+    find: String.raw`\text{nombre de tirages à deux rouges} = \;?`,
     statement,
     hint: (
       <p className="m-0">
@@ -89,6 +91,7 @@ export const exercises: ExerciseData[] = [
     n: 3,
     level: 'Difficile',
     title: 'Combien de tirages avec au moins deux bleues ?',
+    find: String.raw`\text{nombre de tirages à deux bleues ou plus} = \;?`,
     statement,
     hint: (
       <p className="m-0">
@@ -145,9 +148,7 @@ export function Exercises() {
           puis compter «&nbsp;au moins&nbsp;».
         </p>
       </div>
-      {exercises.map((e) => (
-        <Exercise key={e.n} data={e} />
-      ))}
+      <ExerciseList items={exercises} />
     </div>
   )
 }
