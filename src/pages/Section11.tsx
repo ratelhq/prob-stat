@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { DecisionKey, Examples, Notion } from '../components/Notion'
 import { Formula, FormulaRow, M } from '../lib/math'
+import { useSectionSwipe } from '../lib/useSectionSwipe'
 import { Exercises } from './Section11Exercises'
 
 const toc = [
@@ -27,6 +28,7 @@ function H3({ children }: { children: React.ReactNode }) {
 }
 
 export function Section11() {
+  useSectionSwipe()
   return (
     <div className="mx-auto w-full max-w-page px-5 md:px-8">
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-16">

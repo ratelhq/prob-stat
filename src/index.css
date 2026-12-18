@@ -208,9 +208,9 @@
   @apply font-sans text-[0.72rem] uppercase tracking-[0.12em] text-ink;
 }
 
-/* The bottom tab bar leaves room for the phone's home indicator. */
+/* The floating bar sits clear of the phone's home indicator. */
 .tabbar {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
+  bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 /* The page must end clear of the bottom tab bar, home indicator included. */

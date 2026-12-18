@@ -1,9 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import { BookOpenText, FileCheck2, ListChecks, ListTree } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { chapters } from '../data/course'
 import { ThemeToggle } from './ThemeToggle'
+import { IconAccueil, IconCours, IconExercices, IconExamens, IconSommaire } from './MobileIcons'
 
 const navItems = [
   { to: '/', label: 'Le cours' },
@@ -11,36 +11,39 @@ const navItems = [
   { to: '/examens', label: 'Examens' },
 ]
 
-/* The four tabs use the icon set; the theme switch keeps its own half-disc,
-   which says the current state instead of naming an action. */
-const icons = {
-  cours: <BookOpenText size={20} strokeWidth={1.5} />,
-  sommaire: <ListTree size={20} strokeWidth={1.5} />,
-  exercices: <ListChecks size={20} strokeWidth={1.5} />,
-  examens: <FileCheck2 size={20} strokeWidth={1.5} />,
-}
-
-function Tab({ to, label, icon, end }: { to: string; label: string; icon: React.ReactNode; end?: boolean }) {
+function Tab({
+  to,
+  label,
+  icon,
+  end,
+  active,
+}: {
+  to: string
+  label: string
+  icon: React.ReactNode
+  end?: boolean
+  active?: boolean
+}) {
   return (
     <NavLink
       to={to}
       end={end}
-      className={({ isActive }) =>
-        `relative flex flex-col items-center gap-1 pb-2 pt-2.5 no-underline transition-colors ${
-          isActive ? 'text-ink' : 'text-faint'
+      className={({ isActive }) => {
+        const on = active === undefined ? isActive : active
+        return `mx-0.5 flex flex-col items-center gap-1 rounded-[14px] px-1 pb-1.5 pt-1.5 no-underline transition-colors ${
+          on ? 'bg-accent/10 text-accent' : 'text-faint'
         }`
-      }
+      }}
     >
-      {({ isActive }) => (
-        <>
-          <span
-            className={`absolute inset-x-5 top-0 h-[2px] rounded-full transition-opacity ${isActive ? 'bg-accent opacity-100' : 'opacity-0'}`}
-            aria-hidden="true"
-          />
-          <span className="block h-5 w-5">{icon}</span>
-          <span className="text-[0.66rem] leading-none tracking-wide">{label}</span>
-        </>
-      )}
+      {({ isActive }) => {
+        const on = active === undefined ? isActive : active
+        return (
+          <>
+            <span className="block h-[22px] w-[22px]">{icon}</span>
+            <span className={`text-[0.62rem] leading-none tracking-wide ${on ? 'font-medium' : ''}`}>{label}</span>
+          </>
+        )
+      }}
     </NavLink>
   )
 }
@@ -48,6 +51,9 @@ function Tab({ to, label, icon, end }: { to: string; label: string; icon: React.
 export function Layout({ children }: { children: React.ReactNode }) {
   const [sheetOpen, setSheetOpen] = useState(false)
   const location = useLocation()
+  const inChapter = location.pathname.startsWith('/chapitre')
+  const chapterSlug = location.pathname.split('/')[2] || '1'
+  const courseHref = `/chapitre/${inChapter ? chapterSlug : '1'}`
 
   useEffect(() => {
     setSheetOpen(false)
@@ -111,22 +117,32 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
       </footer>
 
-      {/* Phone navigation: a tab bar at the bottom, the way an app does it. */}
-      <nav className="tabbar fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/97 backdrop-blur-sm md:hidden">
-        <div className="mx-auto grid max-w-page grid-cols-4 px-2">
-          <Tab to="/" end label="Le cours" icon={icons.cours} />
-          <button
-            type="button"
-            onClick={() => setSheetOpen(true)}
-            aria-expanded={sheetOpen}
-            className="relative flex flex-col items-center gap-1 pb-2 pt-2.5 text-faint transition-colors"
-          >
-            <span className="absolute inset-x-5 top-0 h-[2px] rounded-full bg-accent opacity-0" aria-hidden="true" />
-            <span className="block h-5 w-5">{icons.sommaire}</span>
-            <span className="text-[0.66rem] leading-none tracking-wide">Sommaire</span>
-          </button>
-          <Tab to="/exercices" label="Exercices" icon={icons.exercices} />
-          <Tab to="/examens" label="Examens" icon={icons.examens} />
+      {/* Phone navigation: a floating bar, inset from the edges, with the
+          sommaire standing proud in the middle. */}
+      <nav className="tabbar fixed inset-x-3 bottom-3 z-40 rounded-[22px] border border-line bg-paper/92 shadow-[0_10px_28px_-14px_rgba(28,25,20,0.35)] backdrop-blur-md md:hidden">
+        <div className="grid grid-cols-5 items-end px-1 pb-1 pt-1.5">
+          <Tab to="/" end label="Accueil" icon={<IconAccueil />} />
+          <Tab to={courseHref} label="Cours" icon={<IconCours />} active={inChapter} />
+          <div className="flex flex-col items-center">
+            <button
+              type="button"
+              onClick={() => setSheetOpen(true)}
+              aria-expanded={sheetOpen}
+              aria-label="Ouvrir le sommaire"
+              className="-mt-6 flex h-12 w-12 items-center justify-center rounded-[16px] bg-accent text-paper ring-[5px] ring-paper transition-transform active:scale-95"
+            >
+              <IconSommaire size={22} />
+            </button>
+            <span
+              className={`pb-1.5 pt-1 text-[0.62rem] leading-none tracking-wide transition-colors ${
+                sheetOpen ? 'text-accent' : 'text-soft'
+              }`}
+            >
+              Sommaire
+            </span>
+          </div>
+          <Tab to="/exercices" label="Exercices" icon={<IconExercices />} />
+          <Tab to="/examens" label="Examens" icon={<IconExamens />} />
         </div>
       </nav>
 
@@ -170,17 +186,30 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     <div className="mt-2 border-t border-line">
                       {c.sections.map((s) => {
                         const written = s.status === 'written' && s.slug
+                        const current = location.pathname === `/chapitre/${c.slug}/${s.slug}`
                         return written ? (
                           <Link
                             key={s.num}
                             to={`/chapitre/${c.slug}/${s.slug}`}
-                            className="flex items-baseline gap-3 border-b border-line py-2.5 no-underline"
+                            aria-current={current ? 'page' : undefined}
+                            className={`flex items-baseline gap-3 border-b border-line py-2.5 pl-3 no-underline ${
+                              current ? 'border-l-2 border-l-accent' : 'border-l-2 border-l-transparent'
+                            }`}
                           >
-                            <span className="w-9 shrink-0 font-serif text-[0.8rem] text-soft">{s.num}</span>
-                            <span className="text-[0.9rem] leading-snug">{s.title}</span>
+                            <span
+                              className={`w-9 shrink-0 font-serif text-[0.8rem] ${current ? 'text-accent' : 'text-soft'}`}
+                            >
+                              {s.num}
+                            </span>
+                            <span className={`text-[0.9rem] leading-snug ${current ? 'text-ink' : 'text-soft'}`}>
+                              {s.title}
+                            </span>
                           </Link>
                         ) : (
-                          <div key={s.num} className="flex items-baseline gap-3 border-b border-line py-2.5 text-faint">
+                          <div
+                            key={s.num}
+                            className="flex items-baseline gap-3 border-b border-line py-2.5 pl-3 text-faint"
+                          >
                             <span className="w-9 shrink-0 font-serif text-[0.8rem]">{s.num}</span>
                             <span className="text-[0.9rem] leading-snug">{s.title}</span>
                           </div>
