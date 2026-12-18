@@ -45,7 +45,8 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
     let dx = 0
 
     const ownsHorizontalScroll = (node: EventTarget | null) => {
-      let el = node as HTMLElement | null
+      if (!(node instanceof Element)) return false
+      let el: HTMLElement | null = node as HTMLElement
       while (el && el !== document.body) {
         const style = getComputedStyle(el)
         const scrolls = style.overflowX === 'auto' || style.overflowX === 'scroll'
