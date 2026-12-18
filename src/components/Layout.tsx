@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
+import { BookOpenText, FileCheck2, ListChecks, ListTree } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { chapters } from '../data/course'
 import { ThemeToggle } from './ThemeToggle'
@@ -10,20 +11,54 @@ const navItems = [
   { to: '/examens', label: 'Examens' },
 ]
 
+/* The four tabs use the icon set; the theme switch keeps its own half-disc,
+   which says the current state instead of naming an action. */
+const icons = {
+  cours: <BookOpenText size={20} strokeWidth={1.5} />,
+  sommaire: <ListTree size={20} strokeWidth={1.5} />,
+  exercices: <ListChecks size={20} strokeWidth={1.5} />,
+  examens: <FileCheck2 size={20} strokeWidth={1.5} />,
+}
+
+function Tab({ to, label, icon, end }: { to: string; label: string; icon: React.ReactNode; end?: boolean }) {
+  return (
+    <NavLink
+      to={to}
+      end={end}
+      className={({ isActive }) =>
+        `relative flex flex-col items-center gap-1 pb-2 pt-2.5 no-underline transition-colors ${
+          isActive ? 'text-ink' : 'text-faint'
+        }`
+      }
+    >
+      {({ isActive }) => (
+        <>
+          <span
+            className={`absolute inset-x-5 top-0 h-[2px] rounded-full transition-opacity ${isActive ? 'bg-accent opacity-100' : 'opacity-0'}`}
+            aria-hidden="true"
+          />
+          <span className="block h-5 w-5">{icon}</span>
+          <span className="text-[0.66rem] leading-none tracking-wide">{label}</span>
+        </>
+      )}
+    </NavLink>
+  )
+}
+
 export function Layout({ children }: { children: React.ReactNode }) {
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [sheetOpen, setSheetOpen] = useState(false)
   const location = useLocation()
 
   useEffect(() => {
-    setMenuOpen(false)
+    setSheetOpen(false)
   }, [location.pathname])
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    document.body.style.overflow = sheetOpen ? 'hidden' : ''
     return () => {
       document.body.style.overflow = ''
     }
-  }, [menuOpen])
+  }, [sheetOpen])
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -61,76 +96,104 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
           <div className="ml-auto flex items-center gap-2 md:ml-0">
             <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => setMenuOpen((v) => !v)}
-              aria-label={menuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
-              aria-expanded={menuOpen}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line text-soft transition-colors hover:text-ink md:hidden"
-            >
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                {menuOpen ? (
-                  <path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-                ) : (
-                  <path d="M2.5 5h11M2.5 11h11" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-                )}
-              </svg>
-            </button>
           </div>
         </div>
       </header>
 
-      <AnimatePresence>
-        {menuOpen ? (
-          <motion.div
-            className="fixed inset-x-0 bottom-0 top-16 z-30 overflow-y-auto border-t border-line bg-paper md:hidden"
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.18, ease: 'easeOut' }}
-          >
-            <nav className="mx-auto w-full max-w-page px-5 py-6">
-              <div className="flex flex-col">
-                {navItems.map((item) => (
-                  <NavLink
-                    key={item.to}
-                    to={item.to}
-                    end={item.to === '/'}
-                    className="border-b border-line py-3.5 font-serif text-lg no-underline"
-                  >
-                    {item.label}
-                  </NavLink>
-                ))}
-              </div>
+      <main className="flex-1 pb-20 md:pb-0">{children}</main>
 
-              <p className="eyebrow mt-8">Les quatre chapitres</p>
-              <div className="mt-3 flex flex-col">
-                {chapters.map((c) => (
-                  <Link
-                    key={c.slug}
-                    to={`/chapitre/${c.slug}`}
-                    className="flex items-baseline gap-3 border-b border-line py-3 no-underline"
-                  >
-                    <span className="font-serif text-sm text-accent">{c.n}</span>
-                    <span className="font-serif text-[1.02rem] leading-snug">{c.title}</span>
-                  </Link>
-                ))}
-              </div>
-            </nav>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-
-      <main className="flex-1">{children}</main>
-
-      <footer className="mt-20 border-t border-line">
-        <div className="mx-auto flex w-full max-w-page flex-col gap-2 px-5 py-8 text-[0.78rem] text-faint md:flex-row md:items-baseline md:justify-between md:px-8">
+      <footer className="mt-20 border-b border-line md:border-b-0">
+        <div className="mx-auto flex w-full max-w-page flex-col gap-2 px-5 py-8 pb-24 text-[0.78rem] text-faint md:flex-row md:items-baseline md:justify-between md:px-8 md:pb-8">
           <p className="m-0">
             Contenu tiré du cours, des séries de TD et des sujets d’examen du module de Probabilités et statistique.
           </p>
           <p className="m-0">Site en construction, section par section.</p>
         </div>
       </footer>
+
+      {/* Phone navigation: a tab bar at the bottom, the way an app does it. */}
+      <nav className="tabbar fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/97 backdrop-blur-sm md:hidden">
+        <div className="mx-auto grid max-w-page grid-cols-4 px-2">
+          <Tab to="/" end label="Le cours" icon={icons.cours} />
+          <button
+            type="button"
+            onClick={() => setSheetOpen(true)}
+            aria-expanded={sheetOpen}
+            className="relative flex flex-col items-center gap-1 pb-2 pt-2.5 text-faint transition-colors"
+          >
+            <span className="absolute inset-x-5 top-0 h-[2px] rounded-full bg-accent opacity-0" aria-hidden="true" />
+            <span className="block h-5 w-5">{icons.sommaire}</span>
+            <span className="text-[0.66rem] leading-none tracking-wide">Sommaire</span>
+          </button>
+          <Tab to="/exercices" label="Exercices" icon={icons.exercices} />
+          <Tab to="/examens" label="Examens" icon={icons.examens} />
+        </div>
+      </nav>
+
+      <AnimatePresence>
+        {sheetOpen ? (
+          <>
+            <motion.button
+              type="button"
+              aria-label="Fermer le sommaire"
+              onClick={() => setSheetOpen(false)}
+              className="fixed inset-0 z-40 bg-ink/25 md:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.18 }}
+            />
+            <motion.div
+              role="dialog"
+              aria-label="Sommaire"
+              className="fixed inset-x-0 bottom-0 z-50 max-h-[82vh] overflow-y-auto rounded-t-2xl border-t border-line bg-paper md:hidden"
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              exit={{ y: '100%' }}
+              transition={{ type: 'spring', damping: 32, stiffness: 320 }}
+              drag="y"
+              dragConstraints={{ top: 0, bottom: 0 }}
+              dragElastic={{ top: 0, bottom: 0.5 }}
+              onDragEnd={(_, info) => {
+                if (info.offset.y > 90) setSheetOpen(false)
+              }}
+            >
+              <div className="mx-auto mb-1 mt-2.5 h-1 w-10 rounded-full bg-line" aria-hidden="true" />
+              <div className="px-5 pb-10 pt-3">
+                <p className="eyebrow m-0">Sommaire</p>
+                {chapters.map((c) => (
+                  <div key={c.slug} className="mt-6">
+                    <Link to={`/chapitre/${c.slug}`} className="flex items-baseline gap-3 no-underline">
+                      <span className="font-serif text-[0.85rem] text-accent">{c.n}</span>
+                      <span className="font-serif text-[1.05rem] leading-snug">{c.title}</span>
+                    </Link>
+                    <div className="mt-2 border-t border-line">
+                      {c.sections.map((s) => {
+                        const written = s.status === 'written' && s.slug
+                        return written ? (
+                          <Link
+                            key={s.num}
+                            to={`/chapitre/${c.slug}/${s.slug}`}
+                            className="flex items-baseline gap-3 border-b border-line py-2.5 no-underline"
+                          >
+                            <span className="w-9 shrink-0 font-serif text-[0.8rem] text-soft">{s.num}</span>
+                            <span className="text-[0.9rem] leading-snug">{s.title}</span>
+                          </Link>
+                        ) : (
+                          <div key={s.num} className="flex items-baseline gap-3 border-b border-line py-2.5 text-faint">
+                            <span className="w-9 shrink-0 font-serif text-[0.8rem]">{s.num}</span>
+                            <span className="text-[0.9rem] leading-snug">{s.title}</span>
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </>
+        ) : null}
+      </AnimatePresence>
     </div>
   )
 }

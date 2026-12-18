@@ -63,12 +63,31 @@
   @apply font-serif text-ink;
   font-size: 1.0625rem;
   line-height: 1.75;
+  text-align: left;
 }
 
 @media (min-width: 768px) {
   .course {
     font-size: 1.125rem;
     line-height: 1.78;
+  }
+}
+
+/* On the phone the column is narrow, so the text is justified and hyphenated;
+   headings and list markers stay ragged. */
+@media (max-width: 767px) {
+  .course {
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    hyphenate-limit-chars: 7 3 3;
+  }
+
+  .course h1,
+  .course h2,
+  .course h3 {
+    text-align: left;
+    hyphens: manual;
   }
 }
 
@@ -88,31 +107,72 @@
   @apply text-soft;
 }
 
-/* KaTeX sits inside the prose, on the page, with no container around it. */
+/* KaTeX. Inline maths sits just above body size; display maths is set larger
+   than the text, centred, with stacked fractions, as the main thing on the page. */
 .katex {
-  font-size: 1.04em;
+  font-size: 1.07em;
 }
 
 .katex-display {
   margin: 0;
-  padding: 0;
 }
 
 .formula {
-  @apply my-8 flex items-baseline gap-4;
+  position: relative;
+  margin: 1.9rem 0;
 }
 
-.formula > .formula-body {
-  flex: 1 1 auto;
-  min-width: 0;
+.formula-body {
   overflow-x: auto;
   overflow-y: hidden;
-  padding: 2px 0;
+  text-align: center;
+  padding: 3px 0;
 }
 
-.formula > .formula-tag {
-  @apply shrink-0 font-sans text-[0.68rem] uppercase tracking-[0.14em] text-faint;
-  padding-top: 0.35em;
+.formula-body > .katex-display > .katex {
+  font-size: 1.34em;
+}
+
+@media (max-width: 767px) {
+  .formula {
+    margin: 1.5rem 0;
+  }
+
+  .formula-body > .katex-display > .katex {
+    font-size: 1.16em;
+  }
+}
+
+/* The small label that sits beside a display formula on a wide screen. */
+.formula-tag {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .formula-tag {
+    display: block;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 7rem;
+    text-align: right;
+    @apply font-sans text-[0.66rem] uppercase tracking-[0.14em] text-faint;
+  }
+
+  .formula:has(.formula-tag) .formula-body {
+    padding-right: 6.5rem;
+    padding-left: 6.5rem;
+  }
+}
+
+/* A row of short formulas, side by side on a wide screen, stacked on a phone. */
+.formula-row {
+  @apply my-7 grid grid-cols-1 gap-y-4 border-y border-line py-6 md:grid-cols-4 md:gap-x-4;
+}
+
+.formula-row > div {
+  text-align: center;
 }
 
 .hairline {
@@ -124,8 +184,31 @@
   @apply font-sans text-[0.7rem] uppercase tracking-[0.16em] text-faint;
 }
 
+@media (max-width: 767px) {
+  .eyebrow {
+    font-size: 0.66rem;
+    letter-spacing: 0.13em;
+  }
+}
+
 /* Inline code-free mono for variable names inside prose. */
 .var {
   @apply font-sans text-[0.94em];
   font-variant-numeric: tabular-nums;
+}
+
+/* Exercise numbering: the numeral is its own mark, in the margin. */
+.step-num {
+  @apply font-serif text-[0.95rem] leading-none text-accent;
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.32em;
+}
+
+.step-label {
+  @apply font-sans text-[0.72rem] uppercase tracking-[0.12em] text-ink;
+}
+
+/* The bottom tab bar leaves room for the phone's home indicator. */
+.tabbar {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }

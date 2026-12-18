@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { chapters, totalSections, writtenSections, exerciseSets, exams } from '../data/course'
 
@@ -19,7 +20,7 @@ export function Home() {
           <motion.h1
             {...fade}
             transition={{ duration: 0.45, delay: 0.04 }}
-            className="mt-5 max-w-[26ch] font-serif text-[2.15rem] leading-[1.12] tracking-tight md:text-[3.15rem]"
+            className="mt-5 max-w-[26ch] font-serif text-[1.95rem] leading-[1.15] tracking-tight md:text-[3.15rem]"
           >
             Comprendre les probabilités et la statistique, une notion après l’autre.
           </motion.h1>
@@ -101,9 +102,7 @@ export function Home() {
             className="mt-5 inline-flex items-center gap-2 border-b border-line pb-1 text-[0.85rem] no-underline transition-colors hover:border-accent hover:text-accent"
           >
             Voir les séries
-            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true">
-              <path d="M1 5h9m0 0L6.5 1.5M10 5L6.5 8.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-            </svg>
+            <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
           </Link>
         </div>
 
@@ -117,9 +116,7 @@ export function Home() {
             className="mt-5 inline-flex items-center gap-2 border-b border-line pb-1 text-[0.85rem] no-underline transition-colors hover:border-accent hover:text-accent"
           >
             Voir les sujets
-            <svg width="12" height="10" viewBox="0 0 12 10" fill="none" aria-hidden="true">
-              <path d="M1 5h9m0 0L6.5 1.5M10 5L6.5 8.5" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-            </svg>
+            <ArrowRight size={14} strokeWidth={1.5} aria-hidden="true" />
           </Link>
         </div>
       </section>

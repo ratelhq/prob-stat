@@ -6,7 +6,7 @@ export function Exercices() {
     <div className="mx-auto w-full max-w-page px-5 md:px-8">
       <header className="max-w-prose border-b border-line pb-10 pt-12 md:pt-16">
         <p className="eyebrow m-0">Exercices</p>
-        <h1 className="mt-3 font-serif text-[1.9rem] leading-[1.15] tracking-tight md:text-[2.5rem]">
+        <h1 className="mt-3 font-serif text-[1.72rem] leading-[1.16] tracking-tight md:text-[2.5rem]">
           Les séries d’exercices
         </h1>
         <p className="course mt-5 text-soft">

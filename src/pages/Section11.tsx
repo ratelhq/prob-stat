@@ -1,6 +1,7 @@
+import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { DecisionKey, Examples, Notion } from '../components/Notion'
-import { Formula, M } from '../lib/math'
+import { Formula, FormulaRow, M } from '../lib/math'
 import { Exercises } from './Section11Exercises'
 
 const toc = [
@@ -15,7 +16,7 @@ const toc = [
 
 function H2({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="mt-14 scroll-mt-24 font-serif text-[1.45rem] leading-tight md:mt-16 md:text-[1.7rem]">
+    <h2 id={id} className="mt-14 scroll-mt-24 font-serif text-[1.35rem] leading-tight md:mt-16 md:text-[1.7rem]">
       {children}
     </h2>
   )
@@ -37,7 +38,7 @@ export function Section11() {
               </Link>{' '}
               · Notions de probabilités et variables aléatoires
             </p>
-            <h1 className="mt-3 font-serif text-[2rem] leading-[1.12] tracking-tight md:text-[2.7rem]">
+            <h1 className="mt-3 font-serif text-[1.82rem] leading-[1.14] tracking-tight md:text-[2.7rem]">
               1.1 Rappels sur le dénombrement
             </h1>
             <p className="course mt-5 text-soft">
@@ -46,8 +47,8 @@ export function Section11() {
               ne peut rien calculer. Cette page part de deux questions très simples, puis construit les quatre façons
               de compter du cours, sans rien supposer connu.
             </p>
-            <p className="mt-6 font-sans text-[0.75rem] uppercase tracking-[0.14em] text-faint">
-              Cours, p. 4 à 6 · environ 12 minutes de lecture
+            <p className="mt-6 font-sans text-[0.7rem] uppercase tracking-[0.13em] text-faint md:text-[0.75rem]">
+              Cours, p.&nbsp;4 à 6 · environ 12 minutes de lecture
             </p>
           </header>
 
@@ -323,8 +324,8 @@ export function Section11() {
             <p>
               <strong>5. Vérification par l’autre chemin.</strong> Les arrangements de 3 élèves parmi 18 valent{' '}
               <M>{String.raw`A_{18}^3 = 18 \times 17 \times 16 = 4896`}</M>. Chaque trinôme y apparaît{' '}
-              <M>{String.raw`3! = 6`}</M> fois, une fois par ordre de ses trois élèves :{' '}
-              <M>{String.raw`4896 / 6 = 816`}</M>. Les deux calculs donnent le même résultat.
+              <M>{String.raw`3! = 6`}</M> fois, une fois par ordre de ses trois élèves : 4896 ÷ 6 = 816. Les deux
+              calculs donnent le même résultat.
             </p>
             <p>
               <strong>Conclusion :</strong> il y a 816 trinômes différents.
@@ -345,7 +346,14 @@ export function Section11() {
               </li>
             </ul>
             <p>Et les quatre formules, à savoir retrouver plutôt qu’à réciter :</p>
-            <Formula tag="les quatre">{String.raw`n^p \qquad A_n^p = \frac{n!}{(n-p)!} \qquad C_n^p = \frac{n!}{p!\,(n-p)!} \qquad n!`}</Formula>
+            <FormulaRow
+              items={[
+                String.raw`n^p`,
+                String.raw`A_n^p = \frac{n!}{(n-p)!}`,
+                String.raw`C_n^p = \frac{n!}{p!\,(n-p)!}`,
+                String.raw`n!`,
+              ]}
+            />
 
             <H3>Retour aux deux questions du début</H3>
             <p>
@@ -361,7 +369,8 @@ export function Section11() {
             <Formula>{String.raw`10^4 = 10\,000`}</Formula>
             <p>
               Il existe 10 000 codes à quatre chiffres. Si l’énoncé ajoute que les quatre chiffres doivent être
-              différents, on retombe sur le calcul du début de la page : <M>{String.raw`10 \times 9 \times 8 \times 7 = 5040`}</M>.
+              différents, on retombe sur le calcul du début de la page :{' '}
+              <M>{String.raw`10 \times 9 \times 8 \times 7 = 5040`}</M>.
             </p>
 
             <div className="mt-12 border-t border-line pt-6">
@@ -370,8 +379,12 @@ export function Section11() {
                 exemples et les exercices sont ceux du cours ; les réponses sont rédigées ici pas à pas.
               </p>
               <p className="mt-4">
-                <Link to="/chapitre/1" className="text-[0.85rem] no-underline transition-colors hover:text-accent">
-                  ← Retour au chapitre 1
+                <Link
+                  to="/chapitre/1"
+                  className="inline-flex items-center gap-1.5 text-[0.85rem] no-underline transition-colors hover:text-accent"
+                >
+                  <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
+                  Retour au chapitre 1
                 </Link>
               </p>
             </div>
