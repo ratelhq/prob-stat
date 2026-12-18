@@ -1483,6 +1483,20 @@
   margin-bottom: 0;
 }
 
+/* His exercises design: inside an answer a display formula is a box again.
+   The reading pages keep the boxless formula from his course file. */
+.ex-body .formula,
+.ex-final .formula {
+  margin: 12px 0 18px;
+  padding: 14px 18px;
+  border: 1px solid rgb(var(--edge));
+  border-radius: 12px;
+  background: rgb(var(--paper-raise));
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
 .ex-final .formula {
   padding: 20px 18px;
   margin-top: 10px;
@@ -1513,7 +1527,8 @@
     margin-left: 0;
   }
 
-  .ex-final .result-body > .katex-display > .katex {
+  .ex-final .result-body > .katex-display > .katex,
+  .ex-final .formula-body > .katex-display > .katex {
     font-size: 1.35em;
   }
 }
