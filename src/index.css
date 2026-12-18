@@ -922,7 +922,7 @@
    colour, no border at all. Light: #111 block, white type. Nuit: #f3f3f3
    block, #0e0e10 type. */
 .sheet-item[data-sel='true'] {
-  background: rgb(var(--d-ink));
+  background: var(--d-ink);
   color: rgb(var(--d-wash));
   box-shadow: none;
   border-radius: 12px;
