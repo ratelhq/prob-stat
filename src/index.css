@@ -299,6 +299,34 @@
   }
 }
 
+/* Source card: a border with no fill, the label sitting in a real gap in the
+   top border, three facts inside each on its own line. */
+.src-card {
+  border: 1px solid rgb(var(--line));
+  border-radius: 0;
+  margin: 0;
+  padding: 0.95rem 1.05rem 1.1rem;
+  min-inline-size: 0;
+}
+
+.src-legend {
+  padding: 0 0.5rem;
+  margin-left: 0.3rem;
+  font-family: theme(fontFamily.sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(var(--ink-soft));
+}
+
+.src-kind {
+  font-family: theme(fontFamily.sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--ink-soft));
+}
+
 /* Small caps label used for section numbers and eyebrows. */
 .eyebrow {
   @apply font-sans text-[0.7rem] uppercase tracking-[0.16em] text-faint;

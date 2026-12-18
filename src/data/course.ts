@@ -33,11 +33,13 @@ export const chapters: Chapter[] = [
       "Poser un modèle mathématique qui décrit une situation aléatoire avec le langage des événements, puis quantifier la chance qu'un événement se réalise.",
     sources: [
       {
+        kind: 'Support de cours',
         name: 'Cours ProbStat.pdf',
         pages: 'p. 4 à 23',
         covers: 'Tout le chapitre : dénombrement, vocabulaire des événements, probabilité sur un ensemble fini, variables aléatoires, puis les exercices du chapitre.',
       },
       {
+        kind: 'Diapositives du cours',
         name: 'Beamer.pdf',
         pages: 'diapositives du chapitre 1',
         covers: 'Le même cours en diapositives, qui sert de contrôle quand une formule du polycopié est ambiguë.',
@@ -52,11 +54,13 @@ export const chapters: Chapter[] = [
         covers: 'Compter les résultats possibles : principe de multiplication, arrangements, permutations, combinaisons.',
         sources: [
           {
-            name: 'Cours ProbStat.pdf',
+            kind: 'Support de cours',
+        name: 'Cours ProbStat.pdf',
             pages: 'p. 4 à 6',
             covers: 'Le principe de multiplication, les arrangements, les permutations et les combinaisons, puis l’exercice d’urne qui clôt la section.',
           },
           {
+            kind: 'TD corrigé',
             name: 'Correction TD1.pdf',
             pages: 'p. 1 et 2',
             covers: 'La rédaction des corrigés : c’est la méthode suivie ici pour écrire les réponses des exercices.',
@@ -103,6 +107,7 @@ export const chapters: Chapter[] = [
       'Décrire une population à partir d’une ou de deux variables : tableaux, paramètres de position et de dispersion, puis statistique bivariée.',
         sources: [
       {
+        kind: 'Support de cours',
         name: 'Cours ProbStat.pdf',
         pages: 'p. 24 à 45',
         covers: 'Tout le chapitre : séries brutes, effectifs et fréquences, représentations graphiques, paramètres de position et de dispersion, puis les exercices.',
@@ -143,6 +148,7 @@ sections: [
       'Passer de l’échantillon à la population : distribution d’échantillonnage de la moyenne, de la proportion et de la variance, estimation ponctuelle, intervalles de confiance.',
         sources: [
       {
+        kind: 'Support de cours',
         name: 'Cours ProbStat.pdf',
         pages: 'p. 46 à 56',
         covers: 'Tout le chapitre : échantillon, distribution d’échantillonnage, estimation ponctuelle et par intervalle de confiance, puis les exercices.',
@@ -177,6 +183,7 @@ sections: [
       'Décider, à partir d’un échantillon et avec un risque fixé, si une hypothèse sur la population tient ou non.',
         sources: [
       {
+        kind: 'Support de cours',
         name: 'Cours ProbStat.pdf',
         pages: 'p. 57 à 72',
         covers: 'Tout le chapitre : hypothèses nulle et alternative, risques, tests sur une moyenne et une proportion, puis les exercices.',
