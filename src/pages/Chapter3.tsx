@@ -226,3 +226,231 @@ export function Section31() {
     </Page>
   )
 }
+
+/* ------------------------------------------------------------------ 3.2 */
+
+export function Section32() {
+  return (
+    <Page
+      chapter={3}
+      chapterTitle="Échantillonnage et estimation"
+      num="3.2"
+      title="Estimation"
+      lead="Un seul nombre ne dit pas sa propre précision. Cette page donne d’abord les estimateurs ponctuels, puis les intervalles de confiance autour d’eux : pour une moyenne, pour une proportion, pour une variance, et la taille d’échantillon qu’il faut pour atteindre une marge donnée."
+      sources={[
+        {
+          kind: 'Support de cours',
+          name: 'Cours ProbStat.pdf',
+          pages: 'p. 51 à 54',
+          covers: 'Les estimateurs ponctuels, les intervalles de confiance de la moyenne dans les deux cas, la taille de l’échantillon, l’intervalle de la proportion et celui de la variance, avec les quatre exemples corrigés.',
+        },
+        {
+          kind: 'Diapositives du cours',
+          name: 'Beamer.pdf',
+          pages: 'diapositives 180 à 196',
+          covers: 'Le même chapitre en diapositives, avec les formules des intervalles.',
+        },
+        {
+          kind: 'Table',
+          name: 'Loi-de-Student.pdf',
+          pages: 'table de Student',
+          covers: 'Les valeurs de t qui servent aux petits échantillons.',
+        },
+        {
+          kind: 'Table',
+          name: 'Loi-du-khi-deux.pdf',
+          pages: 'table du khi-deux',
+          covers: 'Les deux valeurs a et b de l’intervalle de confiance de la variance.',
+        },
+      ]}
+    >
+      <H2>L’estimation ponctuelle</H2>
+
+      <p>
+        Estimer un paramètre, une moyenne, une variance, une proportion, c’est chercher une valeur approchée en se
+        basant sur les résultats d’un échantillon. Quand le paramètre est estimé par un seul nombre déduit de
+        l’échantillon, ce nombre s’appelle une estimation ponctuelle.
+      </p>
+
+      <Def>
+        <p className="m-0">
+          La moyenne d’échantillon est un estimateur de la moyenne de la population. La variance corrigée de
+          l’échantillon est un estimateur de la variance de la population. La proportion d’échantillon est un estimateur
+          de la proportion de la population.
+        </p>
+      </Def>
+
+      <Formula>{String.raw`\bar{X} = \frac{1}{n}\sum_{i=1}^{n} X_i \quad \text{estime} \quad \mu,`}</Formula>
+
+      <Formula>{String.raw`S^2 = \frac{1}{n-1}\sum_{i=1}^{n} (X_i - \bar{X})^2 \quad \text{estime} \quad \sigma^2,`}</Formula>
+
+      <Formula>{String.raw`\bar{p} = \frac{\text{nombre de cas favorables}}{n} \quad \text{estime} \quad p.`}</Formula>
+
+      <p>
+        La variance de l’estimateur se divise par <M>{String.raw`n-1`}</M> et non par <M>{String.raw`n`}</M> : c’est
+        la correction qui rend l’estimateur sans biais, parce que les écarts se calculent autour de la moyenne de
+        l’échantillon et non autour de celle de la population.
+      </p>
+
+      <H2>L’estimation par intervalle de confiance</H2>
+
+      <p>
+        Une estimation ponctuelle, si utile soit-elle, ne dit rien de sa précision : elle ne tient pas compte de
+        l’erreur possible due aux fluctuations d’échantillonnage. La théorie des intervalles de confiance construit,
+        autour de l’estimation, un intervalle qui a une grande probabilité de contenir la vraie valeur du paramètre.
+      </p>
+
+      <Def>
+        <p className="m-0">
+          Un intervalle de confiance au seuil de confiance <M>{String.raw`1-\alpha`}</M> est un intervalle aléatoire
+          qui contient le paramètre inconnu avec la probabilité <M>{String.raw`1-\alpha`}</M>. Le risque{' '}
+          <M>{String.raw`\alpha`}</M> est la probabilité de se tromper.
+        </p>
+      </Def>
+
+      <H2>L’intervalle de confiance de la moyenne</H2>
+
+      <p>
+        Le premier cas est celui d’un grand échantillon, d’au moins trente individus, dont la variance de population est
+        connue. L’intervalle est alors centré sur la moyenne observée, et sa demi-largeur est l’écart type divisé par la
+        racine de la taille, multiplié par le quantile de la loi normale :
+      </p>
+
+      <Formula>{String.raw`IC_{1-\alpha} = \left[\bar{x} - z_\alpha \frac{\sigma}{\sqrt{n}}\ ;\ \bar{x} + z_\alpha \frac{\sigma}{\sqrt{n}}\right],`}</Formula>
+
+      <p>
+        où <M>{String.raw`z_\alpha`}</M> se lit dans la table de la loi normale centrée réduite par la relation
+        suivante, <M>{String.raw`\Phi`}</M> désignant sa fonction de répartition :
+      </p>
+
+      <Formula>{String.raw`\Phi(z_\alpha) = 1 - \frac{\alpha}{2}.`}</Formula>
+
+      <p>
+        Le même intervalle vaut pour un petit échantillon quand la variable suit une loi normale et que sa variance est
+        connue. Quand la variance de la population est inconnue mais que l’échantillon reste grand, on la remplace par
+        l’écart type de l’échantillon et la forme ne change pas :
+      </p>
+
+      <Formula>{String.raw`IC_{1-\alpha} = \left[\bar{x} - z_\alpha \frac{s}{\sqrt{n}}\ ;\ \bar{x} + z_\alpha \frac{s}{\sqrt{n}}\right].`}</Formula>
+
+      <H3>Un exemple corrigé : la taille des hommes adultes</H3>
+
+      <p>
+        On a observé la taille de deux cents hommes marocains adultes et obtenu une moyenne de cent soixante-huit
+        centimètres. La variance de la population est connue et vaut un. Pour un seuil de confiance de quatre-vingt-quinze
+        pour cent, le risque vaut cinq pour cent, donc la table donne le quantile :
+      </p>
+
+      <Formula>{String.raw`\Phi(z_\alpha) = 1 - \frac{0{,}05}{2} = 0{,}975 \ \Rightarrow\ z_\alpha = 1{,}96.`}</Formula>
+
+      <p>
+        La demi-largeur vaut alors un virgule quatre-vingt-seize fois un divisé par la racine de deux cents, soit
+        quatorze centièmes, et l’intervalle se referme sur la moyenne observée :
+      </p>
+
+      <Formula>{String.raw`IC_{95\%} = \left[168 - 1{,}96\frac{1}{\sqrt{200}}\ ;\ 168 + 1{,}96\frac{1}{\sqrt{200}}\right] = [167{,}86\ ;\ 168{,}14].`}</Formula>
+
+      <H3>Le petit échantillon : la loi de Student</H3>
+
+      <p>
+        Quand l’échantillon compte moins de trente individus, que la variable suit une loi normale et que la variance
+        est inconnue, le quantile de la loi normale ne suffit plus : la variance estimée apporte sa propre incertitude,
+        et la loi devient celle de Student, à <M>{String.raw`n-1`}</M> degrés de liberté.
+      </p>
+
+      <Formula>{String.raw`IC_{1-\alpha} = \left[\bar{x} - t_\alpha \frac{s}{\sqrt{n}}\ ;\ \bar{x} + t_\alpha \frac{s}{\sqrt{n}}\right],`}</Formula>
+
+      <p>
+        où <M>{String.raw`t_\alpha`}</M> se lit dans la table de Student par la relation suivante :
+      </p>
+
+      <Formula>{String.raw`P(T > t_\alpha) = \frac{\alpha}{2}.`}</Formula>
+
+      <H3>Un exemple corrigé : le loyer près du campus</H3>
+
+      <p>
+        Un journaliste étudiant interroge dix appartements dans un rayon d’un kilomètre de l’université. Le loyer
+        mensuel moyen de l’échantillon vaut trois cent cinquante, pour un écart type de trente, et on suppose les
+        loyers distribués normalement. Pour un seuil de confiance de quatre-vingt-quinze pour cent, le risque vaut cinq
+        pour cent, donc la queue cherchée vaut deux virgule cinq pour cent, et la table de Student à neuf degrés de
+        liberté donne le quantile :
+      </p>
+
+      <Formula>{String.raw`\alpha = 0{,}05, \quad \frac{\alpha}{2} = 0{,}025, \quad n-1 = 9 \ \Rightarrow\ t_\alpha = 2{,}262.`}</Formula>
+
+      <p>
+        La demi-largeur vaut deux virgule deux cent soixante-deux fois trente divisé par la racine de dix, soit environ
+        vingt et un virgule quarante-six :
+      </p>
+
+      <Formula>{String.raw`IC_{95\%} = \left[350 - 2{,}262\frac{30}{\sqrt{10}}\ ;\ 350 + 2{,}262\frac{30}{\sqrt{10}}\right] = [328{,}54\ ;\ 371{,}46].`}</Formula>
+
+      <p>
+        On est donc confiant à quatre-vingt-quinze pour cent que le loyer moyen réel se trouve entre ces deux bornes.
+      </p>
+
+      <H2>La taille de l’échantillon</H2>
+
+      <p>
+        La demi-largeur de l’intervalle s’appelle la marge d’erreur. Si on se fixe une marge maximale{' '}
+        <M>{String.raw`E`}</M> et un seuil de confiance, la formule se retourne et donne la taille qu’il faut :
+      </p>
+
+      <Formula>{String.raw`E = z_\alpha \frac{\sigma}{\sqrt{n}} \ \Rightarrow\ n = \left[\frac{z_\alpha \sigma}{E}\right]^2.`}</Formula>
+
+      <p>
+        Avec une marge de cinq cents, un écart type de cinq mille et le quantile de quatre-vingt-quinze pour cent, on
+        obtient une taille de trois cent quatre-vingt-quatre : il faut interroger trois cent quatre-vingt-quatre
+        personnes pour atteindre une précision de plus ou moins cinq cents au seuil de quatre-vingt-quinze pour cent.
+      </p>
+
+      <Formula>{String.raw`n = \left[\frac{1{,}96 \times 5000}{500}\right]^2 = 384.`}</Formula>
+
+      <H2>L’intervalle de confiance de la proportion</H2>
+
+      <p>
+        Pour une proportion, l’intervalle se construit de la même façon, avec la variance d’une proportion, qui est le
+        produit de la proportion par son complément :
+      </p>
+
+      <Formula>{String.raw`IC_{1-\alpha} = \left[\bar{p} - z_\alpha\sqrt{\frac{\bar{p}(1-\bar{p})}{n}}\ ;\ \bar{p} + z_\alpha\sqrt{\frac{\bar{p}(1-\bar{p})}{n}}\right].`}</Formula>
+
+      <H3>Un exemple corrigé : le sondage politique</H3>
+
+      <p>
+        Une société de sondages interroge cinq cents votants par téléphone, et deux cent vingt d’entre eux déclarent
+        qu’ils voteraient pour un candidat donné. La proportion observée vaut donc :
+      </p>
+
+      <Formula>{String.raw`\bar{p} = \frac{220}{500} = 0{,}44.`}</Formula>
+
+      <p>
+        Au seuil de quatre-vingt-quinze pour cent, le quantile vaut un virgule quatre-vingt-seize, et l’intervalle se
+        calcule directement :
+      </p>
+
+      <Formula>{String.raw`IC_{95\%} = \left[0{,}44 - 1{,}96\sqrt{\frac{0{,}44 \times 0{,}56}{500}}\ ;\ 0{,}44 + 1{,}96\sqrt{\frac{0{,}44 \times 0{,}56}{500}}\right] = [0{,}3965\ ;\ 0{,}4835].`}</Formula>
+
+      <p>
+        La société est donc confiante à quatre-vingt-quinze pour cent que la proportion réelle des votants favorables se
+        trouve entre trente-neuf virgule soixante-cinq et quarante-huit virgule trente-cinq pour cent.
+      </p>
+
+      <H2>L’intervalle de confiance de la variance</H2>
+
+      <p>
+        Pour la variance, on repart de la loi du khi-deux de la section précédente. On cherche deux nombres{' '}
+        <M>{String.raw`a`}</M> et <M>{String.raw`b`}</M> qui laissent le risque réparti en deux queues :
+      </p>
+
+      <Formula>{String.raw`P(Y^2 \ge a) = \frac{\alpha}{2}, \qquad P(Y^2 \ge b) = 1 - \frac{\alpha}{2}.`}</Formula>
+
+      <p>
+        L’intervalle de confiance de la variance s’écrit alors avec ces deux valeurs, et il n’est pas symétrique autour
+        de la variance observée, parce que la loi du khi-deux ne l’est pas :
+      </p>
+
+      <Formula>{String.raw`IC_{1-\alpha} = \left[\frac{(n-1)s^2}{a}\ ;\ \frac{(n-1)s^2}{b}\right].`}</Formula>
+    </Page>
+  )
+}

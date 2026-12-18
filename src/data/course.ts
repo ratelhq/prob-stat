@@ -169,7 +169,8 @@ sections: [
       {
         num: '3.2',
         title: 'Estimation',
-        status: 'pending',
+        status: 'written',
+        slug: '3-2',
         covers: 'Estimation ponctuelle, intervalles de confiance, taille de l’échantillon.',
       },
       {
