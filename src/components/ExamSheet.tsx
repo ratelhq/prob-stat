@@ -161,10 +161,15 @@ export function ExamSheet({ paper, onClose }: { paper: ExamPaper; onClose: () =>
     /* KaTeX's fonts arrive after the first paint: the formulas are measured
        again once they are in place, or a fit made on the fallback font leaves
        the widest ones cut. */
-    if (document.fonts?.ready) void document.fonts.ready.then(fit)
+    const timers = [setTimeout(fit, 400), setTimeout(fit, 1400)]
+    const fonts = document.fonts
+    if (fonts?.addEventListener) fonts.addEventListener('loadingdone', fit)
+    else if (fonts?.ready) void fonts.ready.then(fit)
     window.addEventListener('resize', fit)
     return () => {
       cancelAnimationFrame(frame)
+      timers.forEach(clearTimeout)
+      if (fonts?.removeEventListener) fonts.removeEventListener('loadingdone', fit)
       window.removeEventListener('resize', fit)
     }
   }, [corrige, paper])
