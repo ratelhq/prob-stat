@@ -119,7 +119,51 @@
 
 .formula {
   position: relative;
-  margin: 1.9rem 0;
+  margin: 2.15rem 0;
+}
+
+/* One rhythm for every block of mathematics: a definition, a calculation, a
+   result all sit in the same column with the same air around them. */
+.formula--def {
+  margin: 1.75rem 0;
+}
+
+.formula--def .formula-body > .katex-display > .katex {
+  font-size: 1.2em;
+}
+
+.formula--result {
+  margin: 2.5rem 0 1.5rem;
+}
+
+/* The line an answer closes on: the number alone, marked off by a short ochre
+   rule, with the sentence that names it underneath. */
+.result {
+  margin: 2.6rem 0 0.5rem;
+}
+
+.result::before {
+  content: '';
+  display: block;
+  width: 2.25rem;
+  height: 1px;
+  margin: 0 auto 1.5rem;
+  background: rgb(var(--accent) / 0.55);
+}
+
+.result-body {
+  text-align: center;
+  overflow-x: auto;
+}
+
+.result-body > .katex-display > .katex {
+  font-size: 1.7em;
+  color: rgb(var(--accent));
+}
+
+.result-sentence {
+  margin: 1rem auto 0;
+  max-width: 32rem;
 }
 
 .formula-body {
@@ -135,7 +179,19 @@
 
 @media (max-width: 767px) {
   .formula {
+    margin: 1.85rem 0;
+  }
+
+  .formula--def {
     margin: 1.5rem 0;
+  }
+
+  .formula--result {
+    margin: 2.1rem 0 1.2rem;
+  }
+
+  .result-body > .katex-display > .katex {
+    font-size: 1.5em;
   }
 
   .formula-body > .katex-display > .katex {

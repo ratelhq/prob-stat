@@ -8,10 +8,8 @@ export type ExerciseData = {
   title: string
   statement: React.ReactNode
   hint?: React.ReactNode
-  /** The written answer, as a series of Step blocks. */
+  /** The written answer: prose, then blocks of mathematics, then the result. */
   answer: React.ReactNode
-  /** The line the exercise ends on. */
-  result: React.ReactNode
 }
 
 /** A remark beside the reasoning: the trap, a control, a reminder. */
@@ -89,14 +87,7 @@ export function Exercise({ data }: { data: ExerciseData }) {
             transition={{ duration: 0.32, ease: [0.22, 0.61, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="mt-7 border-t border-line pt-6 md:pl-16">
-              {data.answer}
-
-              <div className="mt-8 flex items-baseline gap-3 border-t border-line pt-4">
-                <span className="eyebrow shrink-0 text-accent">Réponse</span>
-                <span className="font-serif text-[1.02rem] leading-snug md:text-[1.1rem]">{data.result}</span>
-              </div>
-            </div>
+            <div className="mt-7 border-t border-line pt-6 md:pl-16">{data.answer}</div>
           </motion.div>
         ) : null}
       </AnimatePresence>

@@ -1,3 +1,5 @@
+import type { SourceItem } from '../components/Sources'
+
 export type SectionStatus = 'written' | 'pending'
 
 export type Section = {
@@ -7,6 +9,8 @@ export type Section = {
   slug?: string
   /** One line saying what the section covers, taken from the course's own plan. */
   covers: string
+  /** The documents this section is written from, with their page ranges. */
+  sources?: SourceItem[]
 }
 
 export type Chapter = {
@@ -15,6 +19,8 @@ export type Chapter = {
   title: string
   /** What the chapter sets out to do, in one sentence. */
   goal: string
+  /** The documents the chapter draws on, with the pages it covers. */
+  sources: SourceItem[]
   sections: Section[]
 }
 
@@ -25,6 +31,18 @@ export const chapters: Chapter[] = [
     title: 'Notions de probabilités et variables aléatoires',
     goal:
       "Poser un modèle mathématique qui décrit une situation aléatoire avec le langage des événements, puis quantifier la chance qu'un événement se réalise.",
+    sources: [
+      {
+        name: 'Cours ProbStat.pdf',
+        pages: 'p. 4 à 23',
+        covers: 'Tout le chapitre : dénombrement, vocabulaire des événements, probabilité sur un ensemble fini, variables aléatoires, puis les exercices du chapitre.',
+      },
+      {
+        name: 'Beamer.pdf',
+        pages: 'diapositives du chapitre 1',
+        covers: 'Le même cours en diapositives, qui sert de contrôle quand une formule du polycopié est ambiguë.',
+      },
+    ],
     sections: [
       {
         num: '1.1',
@@ -32,6 +50,18 @@ export const chapters: Chapter[] = [
         status: 'written',
         slug: '1-1',
         covers: 'Compter les résultats possibles : principe de multiplication, arrangements, permutations, combinaisons.',
+        sources: [
+          {
+            name: 'Cours ProbStat.pdf',
+            pages: 'p. 4 à 6',
+            covers: 'Le principe de multiplication, les arrangements, les permutations et les combinaisons, puis l’exercice d’urne qui clôt la section.',
+          },
+          {
+            name: 'Correction TD1.pdf',
+            pages: 'p. 1 et 2',
+            covers: 'La rédaction des corrigés : c’est la méthode suivie ici pour écrire les réponses des exercices.',
+          },
+        ],
       },
       {
         num: '1.2',
@@ -71,7 +101,14 @@ export const chapters: Chapter[] = [
     title: 'Statistique descriptive',
     goal:
       'Décrire une population à partir d’une ou de deux variables : tableaux, paramètres de position et de dispersion, puis statistique bivariée.',
-    sections: [
+        sources: [
+      {
+        name: 'Cours ProbStat.pdf',
+        pages: 'p. 24 à 45',
+        covers: 'Tout le chapitre : séries brutes, effectifs et fréquences, représentations graphiques, paramètres de position et de dispersion, puis les exercices.',
+      },
+    ],
+sections: [
       {
         num: '2.1',
         title: 'Introduction',
@@ -104,7 +141,14 @@ export const chapters: Chapter[] = [
     title: 'Échantillonnage et estimation',
     goal:
       'Passer de l’échantillon à la population : distribution d’échantillonnage de la moyenne, de la proportion et de la variance, estimation ponctuelle, intervalles de confiance.',
-    sections: [
+        sources: [
+      {
+        name: 'Cours ProbStat.pdf',
+        pages: 'p. 46 à 56',
+        covers: 'Tout le chapitre : échantillon, distribution d’échantillonnage, estimation ponctuelle et par intervalle de confiance, puis les exercices.',
+      },
+    ],
+sections: [
       {
         num: '3.1',
         title: 'Échantillonnage',
@@ -131,7 +175,14 @@ export const chapters: Chapter[] = [
     title: 'Tests d’hypothèses',
     goal:
       'Décider, à partir d’un échantillon et avec un risque fixé, si une hypothèse sur la population tient ou non.',
-    sections: [
+        sources: [
+      {
+        name: 'Cours ProbStat.pdf',
+        pages: 'p. 57 à 72',
+        covers: 'Tout le chapitre : hypothèses nulle et alternative, risques, tests sur une moyenne et une proportion, puis les exercices.',
+      },
+    ],
+sections: [
       {
         num: '4.1',
         title: 'Introduction',

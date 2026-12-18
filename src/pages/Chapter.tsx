@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
+import { Sources } from '../components/Sources'
 import { chapters, chapterBySlug } from '../data/course'
 import { NotFound } from './NotFound'
 
@@ -60,7 +61,9 @@ export function ChapterPage() {
           })}
         </ol>
 
-        <p className="mt-6 max-w-prose text-[0.82rem] leading-relaxed text-faint">
+        <Sources items={chapter.sources} title="Sources du chapitre" />
+
+        <p className="mt-8 max-w-prose text-[0.82rem] leading-relaxed text-faint">
           Le site s’écrit section par section. Une section grisée n’a pas encore de page : elle sera rédigée dans
           l’ordre du cours, et cette page se remplira au fur et à mesure.
         </p>

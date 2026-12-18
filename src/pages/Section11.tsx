@@ -1,9 +1,14 @@
 import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { DecisionKey, Examples, Notion } from '../components/Notion'
+import { Sources } from '../components/Sources'
+import { chapters } from '../data/course'
 import { Formula, FormulaRow, M } from '../lib/math'
 import { useSectionSwipe } from '../lib/useSectionSwipe'
 import { Exercises } from './Section11Exercises'
+
+const sectionSources =
+  chapters.find((c) => c.slug === '1')?.sections.find((s) => s.slug === '1-1')?.sources ?? []
 
 const toc = [
   { id: 'depart', label: 'Deux questions pour commencer' },
@@ -375,10 +380,11 @@ export function Section11() {
               <M>{String.raw`10 \times 9 \times 8 \times 7 = 5040`}</M>.
             </p>
 
-            <div className="mt-12 border-t border-line pt-6">
-              <p className="m-0 text-[0.82rem] leading-relaxed text-faint">
-                Section rédigée à partir de la section 1.1 du cours (p. 4 à 6) et de l’exercice qui la clôt (p. 6). Les
-                exemples et les exercices sont ceux du cours ; les réponses sont rédigées ici pas à pas.
+            <Sources items={sectionSources} />
+
+            <div className="mt-10 border-t border-line pt-6">
+              <p className="m-0 max-w-prose text-[0.85rem] leading-relaxed text-soft">
+                Les exemples et les exercices sont ceux du cours ; les réponses sont rédigées ici pas à pas.
               </p>
               <p className="mt-4">
                 <Link

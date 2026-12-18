@@ -1,5 +1,5 @@
 import { Exercise, Note, type ExerciseData } from '../components/Exercise'
-import { Formula, M } from '../lib/math'
+import { Formula, Result } from '../lib/math'
 
 const statement = (
   <p className="m-0">
@@ -8,10 +8,10 @@ const statement = (
   </p>
 )
 
-/* The answers follow the teacher's own correction: the objects are named first,
-   the reasoning is written in prose with the numbers inside the sentence, the
-   calculation is a chain of equalities aligned on the equals sign, and it ends
-   on the numeric result. */
+/* The answers follow the teacher's own correction, and the rule the site keeps
+   everywhere: prose is prose, every formula stands alone in its own block, and
+   the answer ends on its own line before the sentence that names it. Not one
+   symbol inside a sentence. */
 
 export const exercises: ExerciseData[] = [
   {
@@ -28,22 +28,23 @@ export const exercises: ExerciseData[] = [
     answer: (
       <>
         <p>
-          Soit <M>{'\\Omega'}</M> l’ensemble des tirages de trois boules parmi les neuf de l’urne, et{' '}
-          <M>{'\\mathrm{card}(\\Omega)'}</M> son nombre d’éléments. Les trois boules sont tirées simultanément, donc
-          l’ordre du tirage n’intervient pas : <M>{'\\{R_1, R_2, B_1\\}'}</M> et <M>{'\\{B_1, R_1, R_2\\}'}</M> sont le
-          même tirage. Une boule tirée n’est pas remise, donc les trois boules d’un tirage sont distinctes.
+          Un tirage, c’est une poignée de trois boules prises dans l’urne. Les trois boules sont saisies en même temps,
+          donc l’ordre dans lequel elles sortent ne compte pas : les mêmes trois boules, quelle que soit la façon de
+          les nommer, forment un seul et même tirage. Une boule tirée n’est pas remise dans l’urne, donc un tirage ne
+          contient jamais deux fois la même boule.
         </p>
         <p>
-          Un tirage est donc une combinaison de 3 boules parmi 9, et le nombre de tirages possibles est{' '}
-          <M>{'\\mathrm{card}(\\Omega) = C_9^3'}</M>.
+          Compter les tirages possibles revient donc à compter les façons de choisir trois boules parmi les neuf, sans
+          ordre et sans répétition : le nombre de combinaisons de trois boules parmi neuf.
         </p>
-        <p>Il s’agit de calculer <M>{'C_9^3'}</M>. Or,</p>
+        <Formula kind="def">{String.raw`C_9^3`}</Formula>
+        <p>Il s’agit de calculer ce nombre. Or,</p>
         <Formula>
-          {'\\begin{aligned} C_9^3 &= \\frac{9!}{3!\\,6!} \\\\[2pt] &= \\frac{9 \\times 8 \\times 7}{3 \\times 2 \\times 1} \\\\[2pt] &= \\frac{504}{6} \\\\[2pt] &= 84. \\end{aligned}'}
+          {String.raw`\begin{aligned} C_9^3 &= \frac{9!}{3!\,6!} \\[6pt] &= \frac{9 \times 8 \times 7}{3 \times 2 \times 1} \\[6pt] &= \frac{504}{6} \\[6pt] &= 84. \end{aligned}`}
         </Formula>
+        <Result value={String.raw`84`} sentence="Il y a donc 84 tirages différents possibles." />
       </>
     ),
-    result: '84 tirages différents.',
   },
   {
     n: 2,
@@ -59,28 +60,30 @@ export const exercises: ExerciseData[] = [
     answer: (
       <>
         <p>
-          Soit <M>{'A'}</M> l’événement « le tirage contient exactement deux boules rouges ». Un tirage de{' '}
-          <M>{'A'}</M> est formé de deux boules rouges choisies parmi les quatre de l’urne, et d’une troisième boule
-          choisie parmi les cinq boules qui ne sont pas rouges.
+          Un tirage qui contient exactement deux boules rouges est fait de deux parties : deux boules rouges prises
+          parmi les quatre de l’urne, et une troisième boule prise parmi celles qui ne sont pas rouges, c’est-à-dire
+          parmi les cinq autres.
         </p>
         <p>
-          Ces deux choix sont indépendants l’un de l’autre, donc le nombre de tirages de <M>{'A'}</M> est le produit
-          des deux nombres de choix : <M>{'\\mathrm{card}(A) = C_4^2 \\times C_5^1'}</M>.
+          Ces deux choix se font l’un indépendamment de l’autre. Pour chaque paire de rouges, la troisième boule peut
+          être n’importe laquelle des cinq non rouges : le nombre de tirages est donc le produit des deux nombres de
+          choix.
         </p>
-        <p>Il s’agit de calculer <M>{'\\mathrm{card}(A)'}</M>. Or,</p>
+        <Formula kind="def">{String.raw`C_4^2 \times C_5^1`}</Formula>
+        <p>Il s’agit de calculer ce produit. Or,</p>
         <Formula>
-          {'\\begin{aligned} \\mathrm{card}(A) &= C_4^2 \\times C_5^1 \\\\[2pt] &= 6 \\times 5 \\\\[2pt] &= 30. \\end{aligned}'}
+          {String.raw`\begin{aligned} C_4^2 \times C_5^1 &= \frac{4 \times 3}{2 \times 1} \times 5 \\[6pt] &= 6 \times 5 \\[6pt] &= 30. \end{aligned}`}
         </Formula>
+        <Result value={String.raw`30`} sentence="Trente tirages contiennent donc exactement deux boules rouges." />
         <Note>
           <p className="m-0">
-            <strong>Attention.</strong> La troisième boule ne se choisit pas parmi les sept boules restantes, mais
-            parmi les cinq qui ne sont pas rouges : écrire <M>{'C_4^2 \\times C_7^1'}</M> compterait des tirages à trois
-            boules rouges, qui ne conviennent pas.
+            <strong>Attention.</strong> La troisième boule ne se choisit pas parmi les sept boules qui restent après
+            les deux rouges, mais parmi les cinq qui ne sont pas rouges. Compter à partir des sept ferait entrer dans
+            le total des tirages à trois boules rouges, qui ne conviennent pas ici.
           </p>
         </Note>
       </>
     ),
-    result: '30 tirages.',
   },
   {
     n: 3,
@@ -96,29 +99,38 @@ export const exercises: ExerciseData[] = [
     answer: (
       <>
         <p>
-          Soit <M>{'B'}</M> l’événement « le tirage contient au moins deux boules bleues ». Un tirage contient au moins
-          deux bleues s’il en contient exactement deux, ou exactement trois. Ces deux cas ne peuvent pas se produire
-          dans le même tirage : ils sont incompatibles.
+          Un tirage contient au moins deux boules bleues s’il en contient exactement deux, ou exactement trois. Ces
+          deux situations ne peuvent pas se produire dans le même tirage : elles sont incompatibles. Leur nombre de
+          tirages s’ajoute donc.
         </p>
         <p>
-          Le nombre de tirages de <M>{'B'}</M> est donc la somme des nombres de tirages de chacun des deux cas, soit{' '}
-          <M>{'\\mathrm{card}(B) = C_3^2 \\times C_6^1 + C_3^3'}</M>, où les six boules qui ne sont pas bleues sont les
-          quatre rouges et les deux noires.
+          Dans le premier cas, on prend deux bleues parmi les trois de l’urne et la troisième boule parmi les six qui
+          ne sont pas bleues, c’est-à-dire les quatre rouges et les deux noires. Dans le second cas, on prend les trois
+          bleues, et rien d’autre.
         </p>
-        <p>Il s’agit de calculer <M>{'\\mathrm{card}(B)'}</M>. Or,</p>
+        <Formula kind="def">{String.raw`C_3^2 \times C_6^1 + C_3^3`}</Formula>
+        <p>Il s’agit de calculer cette somme. Or,</p>
         <Formula>
-          {'\\begin{aligned} \\mathrm{card}(B) &= C_3^2 \\times C_6^1 + C_3^3 \\\\[2pt] &= 3 \\times 6 + 1 \\\\[2pt] &= 18 + 1 \\\\[2pt] &= 19. \\end{aligned}'}
+          {String.raw`\begin{aligned} C_3^2 \times C_6^1 + C_3^3 &= 3 \times 6 + 1 \\[6pt] &= 18 + 1 \\[6pt] &= 19. \end{aligned}`}
         </Formula>
+        <Result
+          value={String.raw`19`}
+          sentence="Dix-neuf tirages contiennent au moins deux boules bleues."
+        />
         <Note>
           <p className="m-0">
-            <strong>Contrôle.</strong> Les tirages avec au plus une bleue valent{' '}
-            <M>{'C_6^3 + C_3^1 \\times C_6^2 = 20 + 45 = 65'}</M>, et <M>{'65 + 19 = 84'}</M> : on retrouve le nombre
-            total de tirages de l’exercice 1.
+            <strong>Contrôle.</strong> Les tirages qui contiennent au plus une bleue se comptent de la même façon : on
+            prend zéro bleue ou une seule, et on complète avec les six boules non bleues.
           </p>
+          <Formula>
+            {String.raw`\begin{aligned} C_6^3 + C_3^1 \times C_6^2 &= 20 + 3 \times 15 \\[6pt] &= 20 + 45 \\[6pt] &= 65 \end{aligned}`}
+          </Formula>
+          <p className="m-0">Et les deux ensembles réunis doivent redonner tous les tirages :</p>
+          <Formula>{String.raw`65 + 19 = 84.`}</Formula>
+          <p className="m-0">On retrouve bien le total de l’exercice 1.</p>
         </Note>
       </>
     ),
-    result: '19 tirages.',
   },
 ]
 

@@ -31,7 +31,7 @@ function Tab({
       className={({ isActive }) => {
         const on = active === undefined ? isActive : active
         return `mx-0.5 flex flex-col items-center gap-1 rounded-[14px] px-1 pb-1.5 pt-1.5 no-underline transition-colors ${
-          on ? 'bg-accent/10 text-accent' : 'text-faint'
+          on ? 'bg-accent/10 text-accent ring-1 ring-inset ring-accent/25' : 'text-faint'
         }`
       }}
     >
@@ -122,19 +122,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <nav className="tabbar fixed inset-x-3 bottom-3 z-40 rounded-[22px] border border-line bg-paper/92 shadow-[0_10px_28px_-14px_rgba(28,25,20,0.35)] backdrop-blur-md md:hidden">
         <div className="grid grid-cols-5 items-end px-1 pb-1 pt-1.5">
           <Tab to="/" end label="Accueil" icon={<IconAccueil />} />
-          <Tab to={courseHref} label="Cours" icon={<IconCours />} active={inChapter} />
+          <Tab to={courseHref} label="Le cours" icon={<IconCours />} active={inChapter} />
           <div className="flex flex-col items-center">
             <button
               type="button"
               onClick={() => setSheetOpen(true)}
               aria-expanded={sheetOpen}
               aria-label="Ouvrir le sommaire"
-              className="-mt-6 flex h-12 w-12 items-center justify-center rounded-[16px] bg-accent text-paper ring-[5px] ring-paper transition-transform active:scale-95"
+              className="-mt-[26px] flex h-11 w-11 items-center justify-center rounded-[15px] bg-accent text-paper ring-4 ring-paper transition-transform active:scale-95"
             >
               <IconSommaire size={22} />
             </button>
             <span
-              className={`pb-1.5 pt-1 text-[0.62rem] leading-none tracking-wide transition-colors ${
+              className={`pb-2 pt-1.5 text-[0.62rem] leading-none tracking-wide transition-colors ${
                 sheetOpen ? 'text-accent' : 'text-soft'
               }`}
             >
