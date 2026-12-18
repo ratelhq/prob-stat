@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" class="light">
+<html lang="fr" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,10 +23,10 @@
     <script>
       // Light is the default, whatever the phone or laptop is set to.
       try {
-        if (localStorage.getItem('ps-theme') === 'dark') {
-          document.documentElement.classList.remove('light')
-          document.documentElement.classList.add('dark')
-        }
+        var param = new URLSearchParams(window.location.search).get('theme')
+        var saved = localStorage.getItem('ps-theme')
+        document.documentElement.dataset.theme =
+          param === 'dark' || param === 'light' ? param : saved === 'dark' ? 'dark' : 'light'
       } catch (e) {}
     </script>
   </head>

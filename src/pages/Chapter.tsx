@@ -4,9 +4,9 @@ import { Sources } from '../components/Sources'
 import { chapters, chapterBySlug } from '../data/course'
 import { NotFound } from './NotFound'
 
-export function ChapterPage() {
-  const { chapter: slug } = useParams()
-  const chapter = chapterBySlug(slug)
+export function ChapterPage({ slug: fixed }: { slug?: string } = {}) {
+  const params = useParams()
+  const chapter = chapterBySlug(fixed ?? params.chapter)
   if (!chapter) return <NotFound />
 
   const index = chapters.findIndex((c) => c.slug === chapter.slug)

@@ -9,7 +9,7 @@
 /* Papier (clair) and Nuit (sombre). Seven tokens change; typography, measure
    and rule weights do not, so nothing shifts when the mode changes. */
 :root,
-.light {
+[data-theme='light'] {
   --paper: 251 248 241;
   --paper-raise: 255 253 248;
   --ink: 27 25 22;
@@ -20,7 +20,7 @@
   color-scheme: light;
 }
 
-.dark {
+[data-theme='dark'] {
   --paper: 20 19 16;
   --paper-raise: 27 26 22;
   --ink: 239 232 218;
@@ -32,23 +32,19 @@
 }
 
 /* Only while the mode changes: every surface crosses over together. */
-html.theme-anim body,
-html.theme-anim body * {
-  transition:
-    background-color 280ms ease,
-    color 220ms ease,
-    border-color 280ms ease,
-    fill 220ms ease,
-    stroke 220ms ease,
-    box-shadow 280ms ease;
+/* The theme change spreads from the switch as a drop of the new colour. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
-/* The wash that carries the eye from one mode to the other. */
-.theme-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  pointer-events: none;
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
 }
 
 @layer base {
@@ -425,18 +421,148 @@ html.theme-anim body * {
   }
 }
 
-/* ---------------------------------------------------------------- marks */
+/* ------------------------------------------------------------- top bar */
 
-.mark-link {
-  display: inline-flex;
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  margin-left: -0.4rem;
-  border-radius: 4px;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: rgb(var(--paper));
 }
 
+.top-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 18px;
+  background: linear-gradient(rgb(var(--paper)), rgb(var(--paper) / 0));
+  pointer-events: none;
+}
+
+.top-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+/* The square mark: ink block, the mark drawn in paper, the ochre tuned so it
+   reads on whichever colour the block is. */
+.top-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  background: rgb(var(--ink));
+  color: rgb(var(--paper));
+  --accent: 199 154 69;
+}
+
+[data-theme='dark'] .top-mark {
+  --accent: 161 116 31;
+}
+
+.top-mark svg {
+  display: block;
+}
+
+.top-name {
+  font-family: theme(fontFamily.serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: rgb(var(--ink));
+}
+
+/* --------------------------------------------------------------- switch */
+
+.theme-switch {
+  width: 40px;
+  height: 40px;
+  margin-right: -6px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: rgb(var(--ink));
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+  flex: none;
+}
+
+.theme-switch svg {
+  width: 26px;
+  height: 26px;
+  overflow: visible;
+  transition:
+    transform 0.8s cubic-bezier(0.3, 1.35, 0.5, 1),
+    scale 0.25s;
+}
+
+.theme-switch:active svg {
+  scale: 0.85;
+}
+
+[data-theme='dark'] .theme-switch svg {
+  transform: rotate(360deg);
+}
+
+.stars circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+[data-theme='dark'] .stars circle {
+  transform: scale(1);
+  transition-delay: 0.3s;
+}
+
+[data-theme='dark'] .stars circle:nth-child(2) {
+  transition-delay: 0.4s;
+}
+
+[data-theme='dark'] .stars circle:nth-child(3) {
+  transition-delay: 0.5s;
+}
+
+.cut {
+  transform: translate(8px, -8px);
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+[data-theme='dark'] .cut {
+  transform: translate(-6px, 5px);
+}
+
+.rays {
+  transform-origin: 12px 12px;
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1),
+    opacity 0.3s;
+}
+
+[data-theme='dark'] .rays {
+  transform: rotate(90deg) scale(0.3);
+  opacity: 0;
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid rgb(var(--ink));
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- marks */
+
+/* Preview only: the four marks side by side until he points at one. */
 .mark-picker {
   border-bottom: 1px solid rgb(var(--line));
   background: rgb(var(--paper));
@@ -447,15 +573,7 @@ html.theme-anim body * {
   align-items: center;
   gap: 0.15rem;
   width: 100%;
-  max-width: 74rem;
-  margin: 0 auto;
-  padding: 0.3rem 1.05rem;
-}
-
-@media (min-width: 768px) {
-  .mark-picker-inner {
-    padding: 0.35rem 1.75rem;
-  }
+  padding: 0.3rem 1.35rem;
 }
 
 .mark-picker-label {
@@ -500,115 +618,396 @@ html.theme-anim body * {
   color: rgb(var(--accent));
 }
 
-/* --------------------------------------------------------------- switch */
+/* ----------------------------------------------------------------- dock */
 
-/* A capsule, a disc, a sun that becomes a crescent. */
-.theme-switch {
-  display: inline-flex;
-  padding: 0.375rem;
-  border-radius: 9999px;
-}
-
-.ts-track {
-  position: relative;
-  display: block;
-  width: 2.75rem;
-  height: 1.5rem;
-  border: 1px solid rgb(var(--ink-soft) / 0.35);
-  border-radius: 9999px;
-  background: rgb(var(--paper-raise));
-}
-
-.ts-knob {
+.dock-defs {
   position: absolute;
-  top: 2px;
-  left: 2px;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(400px, calc(100% - 28px));
+  height: 68px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  z-index: 30;
+  touch-action: manipulation;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dock[data-hide='true'] {
+  transform: translate(-50%, 170%);
+}
+
+.dock-shape {
+  position: absolute;
+  inset: 0;
+  filter: url(#dock-goo) drop-shadow(0 12px 22px rgb(var(--ink) / 0.13))
+    drop-shadow(0 2px 4px rgb(var(--ink) / 0.05));
+  pointer-events: none;
+}
+
+.dock-plate {
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--paper-raise));
+  border-radius: 26px;
+}
+
+.dock-blob {
+  position: absolute;
+  top: -17px;
+  left: 0;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgb(var(--paper-raise));
+  transition: transform 0.6s cubic-bezier(0.3, 1.45, 0.5, 1);
+}
+
+.dock-disc {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgb(var(--line) / 0.75);
+  transition:
+    transform 0.6s cubic-bezier(0.3, 1.45, 0.5, 1),
+    opacity 0.3s;
+  pointer-events: none;
+}
+
+.dock-blob.no-anim,
+.dock-disc.no-anim {
+  transition: none;
+}
+
+.dock-tab {
+  position: relative;
+  z-index: 1;
+  background: none;
+  border: 0;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
-  border-radius: 9999px;
-  background: rgb(var(--accent));
-  transition: transform 340ms cubic-bezier(0.34, 1.32, 0.48, 1);
+  color: rgb(var(--ink-faint));
+  cursor: pointer;
+  transition: color 0.25s;
 }
 
-.theme-switch[data-state='dark'] .ts-knob {
-  transform: translateX(20px);
+.dock-tab svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+  transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
-.ts-rays {
+.dock-tab:active svg {
+  transform: scale(0.88);
+}
+
+.dock-lbl {
+  position: absolute;
+  bottom: 19px;
+  font-family: theme(fontFamily.sans);
+  font-weight: 600;
+  font-size: 10.5px;
+  opacity: 0;
+  transform: translateY(5px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+
+.dock-tab[data-active='true'] {
+  color: rgb(var(--ink));
+}
+
+.dock-tab[data-active='true'] svg {
+  transform: translateY(-21px);
+}
+
+.dock-tab[data-active='true']:active svg {
+  transform: translateY(-21px) scale(0.9);
+}
+
+.dock-tab[data-active='true'] .dock-lbl {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.12s;
+}
+
+.dock-tab:focus-visible {
+  outline: 2px solid rgb(var(--ink));
+  outline-offset: -6px;
+  border-radius: 20px;
+}
+
+.dock-fill {
+  fill: none;
+  transition: fill 0.3s;
+}
+
+.dock-tab[data-active='true'] .dock-fill {
+  fill: rgb(var(--paper-raise));
+}
+
+.dock-draw {
+  stroke-dasharray: 1;
+}
+
+.dock-tab[data-active='true'] .dock-draw {
+  animation: dock-draw 0.45s 0.2s ease backwards;
+}
+
+.dock-tab[data-active='true'] .dock-draw.d2 {
+  animation-delay: 0.32s;
+}
+
+@keyframes dock-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.dock-tab[data-active='true'] .dock-pencil {
+  transform-box: fill-box;
+  transform-origin: 0 100%;
+  animation: dock-write 0.6s 0.2s ease;
+}
+
+@keyframes dock-write {
+  0% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(-14deg);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+/* The middle orb: the sigma turns into a cross when the sommaire is open. */
+.orb {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, rgb(var(--ink)), rgb(var(--ink) / 0.86));
+  box-shadow: inset 0 1px 0 rgb(var(--paper) / 0.14);
+  color: rgb(var(--paper));
+  display: grid;
+  place-items: center;
+  transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.orb svg {
+  width: 24px;
+  height: 24px;
+}
+
+.orb svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dock-center:active .orb {
+  transform: scale(0.9);
+}
+
+.dock-center[data-active='true'] .orb {
+  transform: translateY(-21px);
+}
+
+.dock-center[data-active='true']:active .orb {
+  transform: translateY(-21px) scale(0.9);
+}
+
+.sig,
+.x1,
+.x2 {
   transform-box: fill-box;
   transform-origin: center;
   transition:
-    transform 340ms cubic-bezier(0.34, 1.32, 0.48, 1),
-    opacity 220ms ease;
+    transform 0.45s cubic-bezier(0.34, 1.4, 0.5, 1),
+    opacity 0.25s;
 }
 
-.theme-switch[data-state='dark'] .ts-rays {
-  transform: rotate(45deg) scale(0.55);
+.x1,
+.x2 {
   opacity: 0;
+  transform: scale(0.3) rotate(-90deg);
 }
 
-.ts-bite {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: translate(9px, -7px);
-  transition: transform 340ms cubic-bezier(0.34, 1.32, 0.48, 1);
-}
-
-.theme-switch[data-state='dark'] .ts-bite {
-  transform: translate(3.6px, -2.4px);
-}
-
-.ts-stars {
-  position: absolute;
-  inset: 0;
-  transition: opacity 240ms ease;
+.dock-center[data-open='true'] .sig {
   opacity: 0;
+  transform: scale(0.3) rotate(90deg);
 }
 
-.theme-switch[data-state='dark'] .ts-stars {
+.dock-center[data-open='true'] .x1,
+.dock-center[data-open='true'] .x2 {
   opacity: 1;
+  transform: none;
 }
 
-.ts-stars i {
+/* Text never runs into the dock: the page fades out above it. */
+.dock-fade {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(120px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(to bottom, rgb(var(--paper) / 0), rgb(var(--paper)) 72%);
+  pointer-events: none;
+  z-index: 15;
+  transition: opacity 0.3s;
+}
+
+.dock-fade[data-hide='true'] {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------- sheet */
+
+.sheet-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgb(var(--paper) / 0.6);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  z-index: 20;
+}
+
+.sheet {
+  position: fixed;
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+  width: min(400px, calc(100% - 28px));
+  max-height: 62vh;
+  overflow-y: auto;
+  background: rgb(var(--paper-raise));
+  border-radius: 28px;
+  box-shadow:
+    0 12px 40px rgb(var(--ink) / 0.14),
+    0 2px 8px rgb(var(--ink) / 0.06);
+  padding: 22px 10px 10px;
+  z-index: 25;
+  transform-origin: 50% 100%;
+}
+
+.sheet h2 {
+  font-family: theme(fontFamily.serif);
+  font-weight: 500;
+  font-size: 22px;
+  margin: 0 14px 12px;
+  color: rgb(var(--ink));
+}
+
+.sheet-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 18px;
+  padding: 13px 14px;
+  color: rgb(var(--ink-faint));
+  font-family: theme(fontFamily.serif);
+  font-size: 18px;
+  cursor: pointer;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+
+.sheet-item[data-written='false'] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.sheet-n {
+  width: 34px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet-t {
+  flex: 1;
+}
+
+.sheet-ck {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  stroke: rgb(var(--ink));
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sheet-ck path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.sheet-item[data-sel='true'] {
+  background: rgb(var(--line) / 0.4);
+  color: rgb(var(--ink));
+}
+
+.sheet-item[data-sel='true'] .sheet-ck path {
+  stroke-dashoffset: 0;
+}
+
+/* ---------------------------------------------------------------- swipe */
+
+.swipe-viewport {
+  position: relative;
+  overflow-x: clip;
+  min-height: 50vh;
+}
+
+.swipe-track {
   position: absolute;
-  width: 1.5px;
-  height: 1.5px;
-  border-radius: 9999px;
-  background: rgb(var(--ink-soft));
+  top: 0;
+  left: 0;
+  width: 400%;
+  display: flex;
 }
 
-.ts-stars i:nth-child(1) {
-  top: 5px;
-  left: 6px;
+.swipe-screen {
+  width: 25%;
+  flex: none;
 }
 
-.ts-stars i:nth-child(2) {
-  top: 11px;
-  left: 11px;
-  width: 1px;
-  height: 1px;
-}
-
-.ts-stars i:nth-child(3) {
-  top: 7px;
-  left: 15px;
-  width: 1px;
-  height: 1px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ts-knob,
-  .ts-rays,
-  .ts-bite,
-  .ts-stars {
-    transition-duration: 1ms;
-  }
-
-  html.theme-anim body,
-  html.theme-anim body * {
-    transition-duration: 1ms;
-  }
+/* The page must end clear of the dock, home indicator included. */
+.page-foot {
+  padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
 }

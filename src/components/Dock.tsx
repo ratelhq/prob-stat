@@ -1,0 +1,305 @@
+import { AnimatePresence, motion } from 'framer-motion'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { chapters } from '../data/course'
+import { SECTIONS, dock, dockColumn, sectionIndex } from '../lib/sections'
+
+const BLOB = 60
+
+type Entry = { num: string; title: string; to: string; written: boolean }
+
+/** The sommaire lists the course itself, in its own order and numbering. */
+const entries: Entry[] = chapters.flatMap((chapter) =>
+  chapter.sections.map((section) => {
+    const written = section.status === 'written' && !!section.slug
+    return {
+      num: section.num,
+      title: section.title,
+      written,
+      to: written ? `/chapitre/${chapter.slug}/${section.slug}` : `/chapitre/${chapter.slug}`,
+    }
+  }),
+)
+
+export function Dock({
+  open,
+  onOpen,
+  onClose,
+}: {
+  open: boolean
+  onOpen: () => void
+  onClose: () => void
+}) {
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const [hidden, setHidden] = useState(false)
+  const [pending, setPending] = useState<string | null>(null)
+  const blob = useRef<HTMLSpanElement>(null)
+  const disc = useRef<HTMLSpanElement>(null)
+  const tabs = useRef<Array<HTMLButtonElement | null>>([])
+  const orb = useRef<HTMLButtonElement>(null)
+  const cur = sectionIndex(pathname)
+  const target = useRef(0)
+  target.current = open ? 2 : dockColumn(cur)
+
+  const centreOf = useCallback(
+    (el: HTMLElement | null) => (el ? el.offsetLeft + el.offsetWidth / 2 - BLOB / 2 : 0),
+    [],
+  )
+
+  const setBlob = useCallback((x: number, anim: boolean) => {
+    const b = blob.current
+    const d = disc.current
+    if (!b || !d) return
+    if (!anim) {
+      b.classList.add('no-anim')
+      d.classList.add('no-anim')
+    }
+    b.style.transform = `translateX(${x}px)`
+    d.style.transform = `translateX(${x + 7}px)`
+    if (!anim) {
+      void b.offsetWidth
+      b.classList.remove('no-anim')
+      d.classList.remove('no-anim')
+    }
+  }, [])
+
+  const columnCentre = useCallback(
+    (column: number) => {
+      if (column === 2) return centreOf(orb.current)
+      return centreOf(tabs.current[column < 2 ? column : column - 1] ?? null)
+    },
+    [centreOf],
+  )
+
+  useEffect(() => {
+    dock.setBlobAt = setBlob
+    dock.columnCentre = columnCentre
+    dock.isSheetOpen = () => open
+  }, [setBlob, columnCentre, open])
+
+  // Every change of tab, or of the sheet, carries the blob to its column.
+  useEffect(() => {
+    setBlob(columnCentre(target.current), true)
+  }, [cur, open, setBlob, columnCentre])
+
+  // First paint, rotation and the fonts landing: placed, not animated.
+  useEffect(() => {
+    const place = () => setBlob(columnCentre(target.current), false)
+    place()
+    window.addEventListener('resize', place)
+    document.fonts?.ready.then(place).catch(() => {})
+    return () => window.removeEventListener('resize', place)
+  }, [setBlob, columnCentre])
+
+  // The dock steps out of the way while you read down, and comes back up.
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      if (open) return
+      const y = window.scrollY
+      const d = y - last
+      const max = document.documentElement.scrollHeight - window.innerHeight
+      last = y
+      if (y < 24 || y > max - 24 || d < -4) setHidden(false)
+      else if (d > 6) setHidden(true)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [open])
+
+  useEffect(() => {
+    setHidden(false)
+  }, [pathname])
+
+  const go = (index: number) => {
+    onClose()
+    const path = SECTIONS[index].path
+    if (path === pathname) setBlob(columnCentre(dockColumn(index)), true)
+    else navigate(path)
+  }
+
+  const pick = (entry: Entry) => {
+    if (!entry.written) return
+    setPending(entry.to)
+    window.setTimeout(() => {
+      setPending(null)
+      onClose()
+      navigate(entry.to)
+    }, 300)
+  }
+
+  const active = (index: number) => !open && cur === index
+
+  return (
+    <>
+      <svg className="dock-defs" width="0" height="0" aria-hidden="true">
+        <defs>
+          <filter id="dock-goo" x="-10%" y="-90%" width="120%" height="280%" colorInterpolationFilters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="b" />
+            <feColorMatrix
+              in="b"
+              mode="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -8"
+            />
+          </filter>
+        </defs>
+      </svg>
+
+      <div className="dock-fade" data-hide={hidden} aria-hidden="true" />
+
+      <nav className="dock" data-hide={hidden} aria-label="Navigation principale">
+        <div className="dock-shape">
+          <span className="dock-plate" />
+          <span className="dock-blob no-anim" ref={blob} />
+        </div>
+        <span className="dock-disc no-anim" ref={disc} />
+
+        <button
+          type="button"
+          className="dock-tab"
+          data-active={active(0)}
+          ref={(el) => {
+            tabs.current[0] = el
+          }}
+          onClick={() => go(0)}
+          aria-label="Accueil"
+          aria-current={active(0) ? 'page' : undefined}
+        >
+          <svg viewBox="0 0 24 24">
+            <path className="dock-fill" d="M5 10.8L12 5l7 5.8v8.4a.8.8 0 01-.8.8H5.8a.8.8 0 01-.8-.8z" />
+            <path className="dock-draw" pathLength={1} d="M10 20v-5h4v5" />
+          </svg>
+          <span className="dock-lbl">Accueil</span>
+        </button>
+
+        <button
+          type="button"
+          className="dock-tab"
+          data-active={active(1)}
+          ref={(el) => {
+            tabs.current[1] = el
+          }}
+          onClick={() => go(1)}
+          aria-label="Le cours"
+          aria-current={active(1) ? 'page' : undefined}
+        >
+          <svg viewBox="0 0 24 24">
+            <path
+              className="dock-fill"
+              d="M12 7C10.3 5.6 8 5.2 4.5 5.2V18c3.5 0 5.8.4 7.5 1.8 1.7-1.4 4-1.8 7.5-1.8V5.2C16 5.2 13.7 5.6 12 7zM12 7v12.8"
+            />
+            <path className="dock-draw" pathLength={1} d="M7 9.5h2.5" />
+            <path className="dock-draw d2" pathLength={1} d="M14.5 9.5H17" />
+          </svg>
+          <span className="dock-lbl">Le cours</span>
+        </button>
+
+        <button
+          type="button"
+          className="dock-tab dock-center"
+          data-active={active(2)}
+          data-open={open}
+          ref={orb}
+          onClick={() => (open ? onClose() : onOpen())}
+          aria-label="Sommaire"
+          aria-expanded={open}
+        >
+          <span className="orb">
+            <svg viewBox="0 0 24 24">
+              <g className="sig">
+                <path d="M6.5 7.5h.01M11 7.5h6.5" />
+                <path d="M6.5 12h.01M11 12h6.5" />
+                <path d="M6.5 16.5h.01M11 16.5h6.5" />
+              </g>
+              <path className="x1" d="M8 8l8 8" />
+              <path className="x2" d="M16 8l-8 8" />
+            </svg>
+          </span>
+        </button>
+
+        <button
+          type="button"
+          className="dock-tab"
+          data-active={active(3)}
+          ref={(el) => {
+            tabs.current[2] = el
+          }}
+          onClick={() => go(2)}
+          aria-label="Exercices"
+          aria-current={active(3) ? 'page' : undefined}
+        >
+          <svg viewBox="0 0 24 24">
+            <path className="dock-fill dock-pencil" d="M5 19l.8-3.6L16 5.2a2 2 0 012.8 2.8L8.6 18.2z" />
+            <path d="M14.5 6.8l2.8 2.8" />
+            <path d="M12.5 20h7" />
+          </svg>
+          <span className="dock-lbl">Exercices</span>
+        </button>
+
+        <button
+          type="button"
+          className="dock-tab"
+          data-active={active(4)}
+          ref={(el) => {
+            tabs.current[3] = el
+          }}
+          onClick={() => go(3)}
+          aria-label="Examens"
+          aria-current={active(4) ? 'page' : undefined}
+        >
+          <svg viewBox="0 0 24 24">
+            <rect className="dock-fill" x="5.5" y="5" width="13" height="15" rx="2.5" />
+            <path d="M9.5 5V3.8h5V5" />
+            <path className="dock-draw" pathLength={1} d="M9 13l2.3 2.3L15.3 11" />
+          </svg>
+          <span className="dock-lbl">Examens</span>
+        </button>
+      </nav>
+
+      <AnimatePresence>
+        {open ? (
+          <>
+            <motion.div
+              className="sheet-scrim"
+              onClick={onClose}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+            />
+            <motion.div
+              className="sheet"
+              role="dialog"
+              aria-label="Sommaire"
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.96 }}
+              transition={{ duration: 0.4, ease: [0.34, 1.35, 0.5, 1] }}
+            >
+              <h2>Sommaire</h2>
+              <div className="sheet-list">
+                {entries.map((entry) => (
+                  <button
+                    key={`${entry.to}-${entry.num}`}
+                    type="button"
+                    className="sheet-item"
+                    data-sel={(pending ?? pathname) === entry.to}
+                    data-written={entry.written}
+                    onClick={() => pick(entry)}
+                  >
+                    <span className="sheet-n">{entry.num}</span>
+                    <span className="sheet-t">{entry.title}</span>
+                    <svg className="sheet-ck" viewBox="0 0 20 20">
+                      <path pathLength={1} d="M4.5 10.5l3.5 3.5 7.5-8" />
+                    </svg>
+                  </button>
+                ))}
+              </div>
+            </motion.div>
+          </>
+        ) : null}
+      </AnimatePresence>
+    </>
+  )
+}

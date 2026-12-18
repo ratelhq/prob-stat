@@ -4,7 +4,6 @@ import { DecisionKey, Examples, Notion } from '../components/Notion'
 import { Sources } from '../components/Sources'
 import { chapters } from '../data/course'
 import { Formula, FormulaRow, M } from '../lib/math'
-import { useSectionSwipe } from '../lib/useSectionSwipe'
 import { Exercises } from './Section11Exercises'
 
 const sectionSources =
@@ -33,7 +32,6 @@ function H3({ children }: { children: React.ReactNode }) {
 }
 
 export function Section11() {
-  useSectionSwipe()
   return (
     <div className="mx-auto w-full max-w-page px-5 md:px-8">
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-16">
