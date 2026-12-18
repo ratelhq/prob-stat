@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom'
 import { PageHead } from '../components/PageHead'
 import { Formula, M, Result } from '../lib/math'
 
@@ -6,20 +5,9 @@ import { Formula, M, Result } from '../lib/math'
    (Cours ProbStat.pdf, p. 6 à 18) and from the slides that cover the same
    notions. Definitions and examples are the course's; the wording is ours. */
 
-function Head({ num, chapter, title, lead }: { num: string; chapter: string; title: string; lead: React.ReactNode }) {
+function Head({ num, title, lead }: { num: string; title: string; lead: React.ReactNode }) {
   return (
-    <PageHead
-      eyebrow={
-        <>
-          <Link to="/chapitre/1" className="no-underline hover:underline">
-            {chapter}
-          </Link>{' '}
-          · Notions de probabilités et variables aléatoires
-        </>
-      }
-      title={`${num} ${title}`}
-      sub={lead}
-    />
+    <PageHead title={`${num} ${title}`} sub={lead} />
   )
 }
 
@@ -71,7 +59,6 @@ export function Section12() {
     <Page>
       <Head
         num="1.2"
-        chapter="Chapitre 1"
         title="Notions de probabilités : vocabulaire"
         lead="Une expérience aléatoire ne se raconte pas avec des mots de tous les jours : elle se décrit avec un ensemble de résultats possibles et des sous-ensembles de cet ensemble. Cette page pose ce vocabulaire, celui que tout le chapitre utilise ensuite."
       />
@@ -161,7 +148,6 @@ export function Section13() {
     <Page>
       <Head
         num="1.3"
-        chapter="Chapitre 1"
         title="Opérations sur les événements"
         lead="Les événements sont des ensembles, donc on peut les réunir, les croiser et les compléter. Ces trois opérations traduisent exactement trois mots du langage courant : « ou », « et », « ne pas »."
       />
@@ -262,7 +248,6 @@ export function Section14() {
     <Page>
       <Head
         num="1.4"
-        chapter="Chapitre 1"
         title="Notion de probabilité sur un ensemble fini"
         lead="Compter les résultats ne suffit pas : il faut encore leur donner un poids. Une probabilité est une pondération de l’univers, et c’est cette pondération qui permet de passer du nombre de cas à une chance sur tant."
       />
@@ -476,7 +461,6 @@ export function Section15() {
     <Page>
       <Head
         num="1.5"
-        chapter="Chapitre 1"
         title="Notion de variables aléatoires"
         lead="Jusqu’ici un événement répond par oui ou non. Une variable aléatoire répond par un nombre : elle transforme chaque résultat de l’expérience en une valeur, et permet alors de parler de moyenne, d’écart et de dispersion."
       />

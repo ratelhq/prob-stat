@@ -432,10 +432,17 @@
 
 /* --------------------------------------------------------------- switch */
 
+/* His .sw: one button in the corner, no bar around it. 40 by 40, no border,
+   no background, 14px from the top and the page's own 24px from the right, at
+   every width. */
 .theme-switch {
+  position: fixed;
+  top: 14px;
+  right: 24px;
+  z-index: 50;
   width: 40px;
   height: 40px;
-  margin-right: -6px;
+  margin-right: 0;
   border: 0;
   padding: 0;
   background: none;
@@ -972,21 +979,9 @@
   padding-bottom: 2rem;
 }
 
-@media (max-width: 767px) {
-  .page-foot {
-    padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
-  }
-}
-
-/* One navigation at a time: the dock is the phone's, the top bar is the
-   mouse's. Nothing of the dock renders from 768 px up. */
-@media (min-width: 768px) {
-  .dock,
-  .dock-fade,
-  .sheet,
-  .sheet-scrim {
-    display: none;
-  }
+/* The dock is the only navigation at every width, so every page clears it. */
+.page-foot {
+  padding-bottom: calc(150px + env(safe-area-inset-bottom, 0px));
 }
 
 /* ------------------------------------------------------------ exercises */
@@ -1422,7 +1417,7 @@
 }
 
 .page-title {
-  margin: 12px 0 0;
+  margin: 0;
   font-family: theme(fontFamily.serif);
   font-size: clamp(1.8rem, 7.4vw, 3.6rem);
   font-weight: 400;
@@ -1439,11 +1434,10 @@
 }
 
 .page-meta {
-  margin: 20px 0 0;
+  margin: 10px 0 0;
   font-family: theme(fontFamily.sans);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
+  font-size: 0.75rem;
+  line-height: 1.5;
   color: rgb(var(--ink-faint));
 }
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
 import { ChapterPage } from '../pages/Chapter'
 import { Examens } from '../pages/Examens'
 import { Exercices } from '../pages/Exercices'
@@ -18,14 +18,6 @@ const known = (pathname: string) =>
   pathname.startsWith('/exercices') ||
   pathname.startsWith('/examens')
 
-/* The three places the dock's tabs lead, for a mouse. Same links, same order
-   as the top bar had before the dock; the square mark still goes home. */
-const navItems = [
-  { to: '/chapitre/1', label: 'Le cours', match: (p: string) => p.startsWith('/chapitre') },
-  { to: '/exercices', label: 'Exercices', match: (p: string) => p.startsWith('/exercices') },
-  { to: '/examens', label: 'Examens', match: (p: string) => p.startsWith('/examens') },
-]
-
 export function Layout() {
   const { pathname } = useLocation()
   const [sheet, setSheet] = useState(false)
@@ -34,18 +26,6 @@ export function Layout() {
     setSheet(false)
     window.scrollTo(0, 0)
   }, [pathname])
-
-  /* From 768 px the dock does not exist: if the sheet was open when the window
-     grew, it closes rather than hanging over a page with no control under it. */
-  useEffect(() => {
-    const wide = window.matchMedia('(min-width: 768px)')
-    const sync = () => {
-      if (wide.matches) setSheet(false)
-    }
-    sync()
-    wide.addEventListener('change', sync)
-    return () => wide.removeEventListener('change', sync)
-  }, [])
 
   const slug = pathname.match(/^\/chapitre\/([^/]+)/)?.[1] ?? '1'
   const section = pathname.match(/^\/chapitre\/1\/(1-[1-6])$/)?.[1]
@@ -61,21 +41,8 @@ export function Layout() {
   const screens = [<Home />, course, <Exercices />, <Examens />]
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <header className="top-bar">
-        <nav className="top-nav" aria-label="Sections du cours">
-          {navItems.map((item) => {
-            const on = item.match(pathname)
-            return (
-              <Link key={item.to} to={item.to} aria-current={on ? 'page' : undefined}>
-                {item.label}
-              </Link>
-            )
-          })}
-        </nav>
-
-        <ThemeSwitch />
-      </header>
+    <div className="flex min-h-screen flex-col pt-[72px]">
+      <ThemeSwitch />
 
       {known(pathname) ? (
         <SwipeTrack screens={screens} />

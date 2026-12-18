@@ -16,7 +16,7 @@ export function ChapterPage({ slug: fixed }: { slug?: string } = {}) {
 
   return (
     <div className="mx-auto w-full max-w-page px-5 md:px-8">
-      <PageHead className="pb-10" eyebrow={<>Chapitre {chapter.n}</>} title={chapter.title} sub={chapter.goal} />
+      <PageHead className="pb-10" title={chapter.title} sub={chapter.goal} />
 
       <section className="py-10">
         <div className="flex items-baseline justify-between">

@@ -1,4 +1,4 @@
-import { Children, useId, useState } from 'react'
+import { Children, useEffect, useId, useState } from 'react'
 import { Formula } from '../lib/math'
 
 export type ExerciseData = {
@@ -46,10 +46,20 @@ const bulb = (
  * formula boxes are his, and the answer arrives step by step and ends with the
  * result sweeping in from the left.
  */
-export function Exercise({ data }: { data: ExerciseData }) {
-  const [open, setOpen] = useState(false)
+export function Exercise({ data, open, onToggle }: { data: ExerciseData; open: boolean; onToggle: () => void }) {
   const [hint, setHint] = useState(false)
+  /* The answer is masked in every exercise, even once the row is open: only
+     the show-the-answer control reveals it, and closing the row masks it
+     again. */
+  const [shown, setShown] = useState(false)
   const id = useId()
+
+  useEffect(() => {
+    if (!open) {
+      setShown(false)
+      setHint(false)
+    }
+  }, [open])
 
   const steps = Children.toArray(data.answer)
 
@@ -62,7 +72,7 @@ export function Exercise({ data }: { data: ExerciseData }) {
         className="ex-head"
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => setOpen((v) => !v)}
+        onClick={onToggle}
       >
         <span className="ex-num">{data.n}</span>
         <span className="ex-title">{data.title}</span>
@@ -103,10 +113,11 @@ export function Exercise({ data }: { data: ExerciseData }) {
               <button
                 type="button"
                 className="ex-btn ex-reveal"
-                aria-expanded={open}
-                onClick={() => setOpen((v) => !v)}
+                aria-expanded={shown}
+                aria-controls={`${id}-answer`}
+                onClick={() => setShown((v) => !v)}
               >
-                {open ? 'Masquer la réponse' : 'Montrer la réponse'}
+                {shown ? 'Masquer la réponse' : 'Afficher la réponse'}
               </button>
             </div>
 
@@ -125,7 +136,12 @@ export function Exercise({ data }: { data: ExerciseData }) {
               </div>
             ) : null}
 
-            <div className="ex-panel ex-answer-panel" data-open={open ? '' : undefined}>
+            <div
+              className="ex-panel ex-answer-panel"
+              id={`${id}-answer`}
+              data-open={open && shown ? '' : undefined}
+              {...(open && shown ? {} : closed)}
+            >
               <div className="ex-inner">
                 <div className="ex-answer" style={{ '--n': steps.length } as React.CSSProperties}>
                   {steps.map((step, i) => (
@@ -152,12 +168,20 @@ export function Exercise({ data }: { data: ExerciseData }) {
   )
 }
 
-/** A series of exercises in one list: a hairline above each row and one below. */
+/** A series of exercises in one list: a hairline above each row and one below.
+    It behaves like an accordion: opening a row closes the one that was open,
+    so only the exercise being worked on is unfolded. */
 export function ExerciseList({ items }: { items: ExerciseData[] }) {
+  const [openN, setOpenN] = useState<number | null>(null)
   return (
     <div className="exercise-list">
       {items.map((item) => (
-        <Exercise key={item.n} data={item} />
+        <Exercise
+          key={item.n}
+          data={item}
+          open={openN === item.n}
+          onToggle={() => setOpenN((v) => (v === item.n ? null : item.n))}
+        />
       ))}
     </div>
   )

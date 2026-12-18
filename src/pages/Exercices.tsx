@@ -13,7 +13,6 @@ export function Exercices() {
       <PageHead
         rule={false}
         className="pb-12"
-        eyebrow="Exercices · chapitre 1"
         title="Les exercices du chapitre 1"
         sub="Douze exercices, du plus simple au plus difficile. Ouvrez-en un, cherchez-le, puis regardez la réponse : elle est écrite comme sur une copie, avec le raisonnement avant le calcul et le résultat seul sur sa dernière ligne."
       />

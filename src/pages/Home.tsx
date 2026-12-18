@@ -25,7 +25,6 @@ export function Home() {
           <motion.div {...fade} transition={{ duration: 0.45, delay: 0.04 }} className="mt-6">
             <PageHead
               rule={false}
-              eyebrow="Cours et exercices · du début à l’examen"
               title="Comprendre les probabilités et la statistique, une notion après l’autre."
               sub="Chaque notion part de zéro : l’idée en mots simples, avant toute formule. La formule vient ensuite, avec chaque symbole expliqué. Puis un exemple rédigé, et des exercices du plus simple au plus difficile, avec la réponse écrite pas à pas. À la fin du parcours, les sujets d’examen et leurs corrigés."
             />

@@ -145,12 +145,9 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
       if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY, e.target)
     }
     const onTouchMove = (e: TouchEvent) => move(e.touches[0].clientX, e.touches[0].clientY, e)
-    /* The mouse only swipes on the phone layout, where the dock is the only
-       navigation. From 768 px a drag is a text selection, not a gesture. */
-    const onMouseDown = (e: MouseEvent) => {
-      if (window.matchMedia('(min-width: 768px)').matches) return
-      start(e.clientX, e.clientY, e.target)
-    }
+    /* The dock is the only navigation at every width, so the mouse drags the
+       track at every width too, as in his file. */
+    const onMouseDown = (e: MouseEvent) => start(e.clientX, e.clientY, e.target)
     const onMouseMove = (e: MouseEvent) => move(e.clientX, e.clientY, e)
 
     document.addEventListener('touchstart', onTouchStart, { passive: true })

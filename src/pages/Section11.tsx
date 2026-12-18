@@ -38,14 +38,6 @@ export function Section11() {
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-16">
         <article className="min-w-0">
           <PageHead
-            eyebrow={
-              <>
-                <Link to="/chapitre/1" className="no-underline hover:underline">
-                  Chapitre 1
-                </Link>{' '}
-                · Notions de probabilités et variables aléatoires
-              </>
-            }
             title="1.1 Rappels sur le dénombrement"
             sub="Avant de parler de probabilité, il faut savoir compter. Une probabilité s’écrit toujours comme un rapport entre le nombre de cas favorables et le nombre de cas possibles : si l’on ne sait pas compter ces cas, on ne peut rien calculer. Cette page part de deux questions très simples, puis construit les quatre façons de compter du cours, sans rien supposer connu."
             meta={<>Cours, p.&nbsp;4 à 6 · environ 12 minutes de lecture</>}
