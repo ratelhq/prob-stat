@@ -690,6 +690,10 @@
   transition: none;
 }
 
+.dock[data-sheet='true'] .dock-disc {
+  opacity: 0;
+}
+
 .dock-tab {
   position: relative;
   z-index: 1;

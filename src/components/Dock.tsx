@@ -148,7 +148,7 @@ export function Dock({
 
       <div className="dock-fade" data-hide={hidden} aria-hidden="true" />
 
-      <nav className="dock" data-hide={hidden} aria-label="Navigation principale">
+      <nav className="dock" data-hide={hidden} data-sheet={open} aria-label="Navigation principale">
         <div className="dock-shape">
           <span className="dock-plate" />
           <span className="dock-blob no-anim" ref={blob} />
@@ -221,7 +221,7 @@ export function Dock({
         <button
           type="button"
           className="dock-tab"
-          data-active={active(3)}
+          data-active={active(2)}
           ref={(el) => {
             tabs.current[2] = el
           }}
@@ -240,7 +240,7 @@ export function Dock({
         <button
           type="button"
           className="dock-tab"
-          data-active={active(4)}
+          data-active={active(3)}
           ref={(el) => {
             tabs.current[3] = el
           }}
