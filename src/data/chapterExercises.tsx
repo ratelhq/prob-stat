@@ -402,7 +402,11 @@ export const chapterExercises: ExerciseData[] = [
           d’être en bonne santé.
         </P>
         <Formula>
-          {String.raw`P(P) = 0{,}05 + 0{,}15 = 0{,}20, \qquad P(N) = 1 - 0{,}20 = 0{,}80, \qquad P(M) = 1 - 0{,}5 = 0{,}5.`}
+          {String.raw`P(P) = 0{,}05 + 0{,}15 = 0{,}20, \qquad P(N) = 1 - 0{,}20 = 0{,}80,`}
+        </Formula>
+
+        <Formula>
+          {String.raw`P(M) = 1 - 0{,}5 = 0{,}5.`}
         </Formula>
         <P>
           Un individu en bonne santé et négatif, c’est un individu en bonne santé qui n’est pas positif : on retire du

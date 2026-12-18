@@ -138,7 +138,11 @@ export function Section12() {
       </p>
 
       <Formula>
-        {String.raw`\Omega = \{1,2,3,4,5,6\}, \qquad \operatorname{card}(\Omega) = 6, \qquad B = \{2,4,6\}.`}
+        {String.raw`\Omega = \{1,2,3,4,5,6\}, \qquad \operatorname{card}(\Omega) = 6,`}
+      </Formula>
+
+      <Formula>
+        {String.raw`B = \{2,4,6\}.`}
       </Formula>
 
       <p>
