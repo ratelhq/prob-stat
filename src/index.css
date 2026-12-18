@@ -1277,7 +1277,7 @@
 }
 
 .ex-step {
-  margin: 0;
+  margin: 0 0 14px;
   color: rgb(var(--ink-soft));
   font-size: 0.95rem;
   line-height: 1.6;
@@ -1291,6 +1291,10 @@
 
 .ex-step p {
   margin: 0;
+}
+
+.ex-step:last-of-type {
+  margin-bottom: 0;
 }
 
 .ex-step .katex {

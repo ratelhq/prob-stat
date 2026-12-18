@@ -95,7 +95,7 @@ export const chapters: Chapter[] = [
         num: '1.6',
         title: 'Exercices du chapitre 1',
         status: 'written', slug: '1-6',
-        covers: 'Les exercices du chapitre, corrigés pas à pas.',
+        covers: 'Douze exercices, du dénombrement aux probabilités conditionnelles.',
       },
     ],
   },

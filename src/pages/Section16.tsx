@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ExerciseList } from '../components/Exercise'
 import { exercises } from './Section11Exercises'
+import { chapterExercises } from '../data/chapterExercises'
 
 /** 1.6 Exercices du chapitre 1, in the exercise row design. */
 export function Section16() {
@@ -17,13 +18,13 @@ export function Section16() {
           1.6 Exercices du chapitre 1
         </h1>
         <p className="course mt-5 text-soft">
-          Les exercices du cours, avec un indice et une réponse rédigée pas à pas. L’urne est celle du cours : neuf
-          boules, quatre rouges, trois bleues, deux noires, trois boules tirées simultanément.
+          Les exercices du chapitre, avec un indice et une réponse rédigée pas à pas : les trois questions de l’urne du
+          cours, puis les neuf exercices de fin de chapitre.
         </p>
       </header>
 
       <section className="py-8">
-        <ExerciseList items={exercises} />
+        <ExerciseList items={[...exercises, ...chapterExercises]} />
       </section>
     </div>
   )
