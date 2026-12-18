@@ -90,7 +90,6 @@ export const p2017_2018_rattrapage: PaperAnswers = [
           <F>{String.raw`\bar{x} = \frac{10 \times 75 + 26 \times 105 + 8 \times 135 + 4 \times 165}{48} = 108{,}75.`}</F>
           <F>{String.raw`10 \times 75^2 + 26 \times 105^2 + 8 \times 135^2 + 4 \times 165^2 = 597600.`}</F>
           <F>{String.raw`\sigma^2 = \frac{597600}{48} - 108{,}75^2 = 12450 - 11826{,}56 = 623{,}44.`}</F>
-          <F>{String.raw`\sigma^2 = 12450 - 11826{,}56 = 623{,}44.`}</F>
           <F>{String.raw`\sigma = \sqrt{623{,}44} = 24{,}97.`}</F>
         </>
       ),
