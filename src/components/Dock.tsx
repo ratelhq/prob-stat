@@ -44,6 +44,10 @@ export function Dock({
   const navigate = useNavigate()
   const [hidden, setHidden] = useState(false)
   const [sel, setSel] = useState(0)
+  /* The tab the blob is nearest to while a finger is down; null when nothing
+     is being dragged, and the route decides as usual. */
+  const [liveActive, setLiveActive] = useState<number | null>(null)
+  const [commitMs, setCommitMs] = useState<number | null>(null)
   const [capIn, setCapIn] = useState(0)
   const hist = useRef<HTMLDivElement>(null)
   const scrubbing = useRef(false)
@@ -108,6 +112,8 @@ export function Dock({
     dock.setBlobAt = setBlob
     dock.columnCentre = columnCentre
     dock.isSheetOpen = () => open
+    dock.setActive = setLiveActive
+    dock.setCommit = setCommitMs
   }, [setBlob, columnCentre, open])
 
   // Every change of tab, or of the sheet, carries the blob to its column.
@@ -142,6 +148,7 @@ export function Dock({
 
   useEffect(() => {
     setHidden(false)
+    setLiveActive(null)
   }, [pathname])
 
   /* Opening the sheet lands on the section on screen, and the caption replays
@@ -207,7 +214,7 @@ export function Dock({
     navigate(path)
   }
 
-  const active = (index: number) => !open && cur === index
+  const active = (index: number) => !open && (liveActive ?? cur) === index
 
   return (
     <>
@@ -226,7 +233,14 @@ export function Dock({
 
       <div className="dock-fade" data-hide={hidden} aria-hidden="true" />
 
-      <nav className="dock" data-hide={hidden} data-sheet={open} aria-label="Navigation principale">
+      <nav
+        className="dock"
+        data-hide={hidden}
+        data-sheet={open}
+        data-commit={commitMs !== null ? 'true' : undefined}
+        style={commitMs !== null ? ({ '--commit': `${commitMs}ms` } as React.CSSProperties) : undefined}
+        aria-label="Navigation principale"
+      >
         <div className="dock-shape">
           <span className="dock-plate" />
           <span className="dock-blob no-anim" ref={blob} />

@@ -109,6 +109,7 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
       const a = Math.floor(p)
       const b = Math.min(SECTIONS.length - 1, a + 1)
       const f = p - a
+      dock.setActive(Math.round(p))
       const ca = dock.columnCentre(dockColumn(a))
       const cb = dock.columnCentre(dockColumn(b))
       dock.setBlobAt(ca + (cb - ca) * f, 'drag')
@@ -136,11 +137,15 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
              duration and curve so the two come to rest on the same frame. */
           const left = Math.min(1, Math.max(0, 1 - Math.abs(dx) / w))
           const dur = Math.round(220 + 100 * left)
+          dock.setActive(next)
+          dock.setCommit(dur)
+          window.setTimeout(() => dock.setCommit(null), dur + 60)
           dock.setBlobAt(dock.columnCentre(dockColumn(next)), 'commit', dur)
           animate(x, -next * w, { duration: dur / 1000, ease: [0.22, 1, 0.36, 1] }).then(() => {
             navigate(SECTIONS[next].path)
           })
         } else {
+          dock.setActive(null)
           animate(x, -cur * w, { duration: 0.35, ease: [0.22, 1, 0.36, 1] })
           dock.setBlobAt(dock.columnCentre(dockColumn(cur)), 'settle')
           setHeight(screensRef.current[cur]?.offsetHeight ?? null)

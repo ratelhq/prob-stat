@@ -2069,3 +2069,15 @@
 .sheet-col[data-chapter-start='true'] {
   margin-left: 8px;
 }
+
+/* On a committing swipe the icons, the colours, the labels and the blob all
+   take the one commit duration, so they land on the same frame. */
+.dock[data-commit='true'] .dock-tab svg {
+  transition-duration: var(--commit);
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dock[data-commit='true'] .dock-lbl {
+  transition-duration: var(--commit);
+  transition-delay: 0s;
+}

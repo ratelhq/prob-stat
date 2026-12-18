@@ -23,4 +23,6 @@ export const dock = {
   setBlobAt: (_x: number, _mode: 'instant' | 'drag' | 'settle' | 'commit', _dur?: number) => {},
   columnCentre: (_column: number) => 0,
   isSheetOpen: () => false,
+  setActive: (_i: number | null) => {},
+  setCommit: (_ms: number | null) => {},
 }
