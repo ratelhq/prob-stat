@@ -61,7 +61,7 @@ export function ChapterPage({ slug: fixed }: { slug?: string } = {}) {
           })}
         </ol>
 
-        <Sources items={chapter.sources} title="Sources du chapitre" />
+        <Sources items={chapter.sources} />
 
         <p className="mt-8 max-w-prose text-[0.82rem] leading-relaxed text-faint">
           Le site s’écrit section par section. Une section grisée n’a pas encore de page : elle sera rédigée dans

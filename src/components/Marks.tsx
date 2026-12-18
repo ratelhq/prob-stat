@@ -1,103 +1,21 @@
-import type { MouseEvent } from 'react'
+/**
+ * The mark, taken from his statistics site (inferential-stats) exactly as that
+ * site draws it: the bell curve of its own icon, same path, same weight, same
+ * proportions. The only change is the viewBox, cropped to the shape's own
+ * bounding box so it reads at 21 px inside the square; the curve is untouched.
+ *
+ * Source: https://ratelhq.github.io/inferential-stats/favicon-light.svg
+ * Path: one closed outline, drawn at translate(19, 79) in a 100 x 100 box.
+ */
+const CURVE =
+  'M 0.00 -0.00 L 1.29 -0.06 L 2.54 -0.24 L 3.73 -0.52 L 4.88 -0.91 L 5.99 -1.41 L 7.05 -2.00 L 8.08 -2.68 L 9.06 -3.45 L 10.00 -4.30 L 10.90 -5.23 L 11.77 -6.24 L 12.60 -7.30 L 13.40 -8.44 L 14.17 -9.63 L 14.91 -10.87 L 15.61 -12.16 L 16.29 -13.49 L 16.95 -14.86 L 17.57 -16.27 L 18.18 -17.71 L 18.76 -19.16 L 19.32 -20.64 L 19.86 -22.13 L 20.38 -23.64 L 20.89 -25.14 L 21.38 -26.65 L 21.85 -28.15 L 22.32 -29.64 L 22.77 -31.11 L 23.21 -32.57 L 23.64 -34.00 L 24.07 -35.40 L 24.48 -36.77 L 24.90 -38.10 L 25.31 -39.38 L 25.72 -40.62 L 26.13 -41.80 L 26.54 -42.92 L 26.95 -43.98 L 27.37 -44.98 L 27.79 -45.90 L 28.22 -46.74 L 28.65 -47.50 L 29.10 -48.17 L 29.56 -48.75 L 30.02 -49.23 L 30.50 -49.61 L 31.00 -49.88 L 31.50 -49.61 L 31.98 -49.23 L 32.44 -48.75 L 32.90 -48.17 L 33.35 -47.50 L 33.78 -46.74 L 34.21 -45.90 L 34.63 -44.98 L 35.05 -43.98 L 35.46 -42.92 L 35.87 -41.80 L 36.28 -40.62 L 36.69 -39.38 L 37.10 -38.10 L 37.52 -36.77 L 37.93 -35.40 L 38.36 -34.00 L 38.79 -32.57 L 39.23 -31.11 L 39.68 -29.64 L 40.15 -28.15 L 40.62 -26.65 L 41.11 -25.14 L 41.62 -23.64 L 42.14 -22.13 L 42.68 -20.64 L 43.24 -19.16 L 43.82 -17.71 L 44.43 -16.27 L 45.05 -14.86 L 45.71 -13.49 L 46.39 -12.16 L 47.09 -10.87 L 47.83 -9.63 L 48.60 -8.44 L 49.40 -7.30 L 50.23 -6.24 L 51.10 -5.23 L 52.00 -4.30 L 52.94 -3.45 L 53.92 -2.68 L 54.95 -2.00 L 56.01 -1.41 L 57.12 -0.91 L 58.27 -0.52 L 59.46 -0.24 L 60.71 -0.06 L 62.00 0.00 Z'
 
-export type MarkId = 'A' | 'B' | 'C' | 'D'
+const BOX = '19.00 29.12 62.00 49.88'
 
-export const MARKS: { id: MarkId; name: string }[] = [
-  { id: 'A', name: 'Le rapport' },
-  { id: 'B', name: 'L’urne' },
-  { id: 'C', name: 'La marge' },
-  { id: 'D', name: 'La table' },
-]
-
-const ACCENT = 'rgb(var(--accent))'
-
-/** The four marks, drawn on a 24 grid so they hold small. One idea each,
-    three strokes at most, currentColor for the structure, the ochre once. */
-export function Mark({ id, size = 24 }: { id: MarkId; size?: number }) {
-  const common = {
-    width: size,
-    height: size,
-    viewBox: '0 0 24 24',
-    fill: 'none',
-    'aria-hidden': true as const,
-    focusable: 'false' as const,
-  }
-
-  if (id === 'A') {
-    // A disc cut into two unequal parts: the smaller part solid.
-    return (
-      <svg {...common}>
-        <circle cx="12" cy="12" r="9.4" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M12 12 L12 2.6 A9.4 9.4 0 0 1 21.26 13.63 Z" fill={ACCENT} />
-      </svg>
-    )
-  }
-
-  if (id === 'B') {
-    // A vessel with a lip, holding three balls: two full, one empty.
-    return (
-      <svg {...common}>
-        <path
-          d="M6.3 7.6h11.4v5.4a5.7 5.7 0 0 1-11.4 0z"
-          stroke="currentColor"
-          strokeWidth="1.6"
-          strokeLinejoin="round"
-        />
-        <path d="M4.6 7.6h14.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-        <circle cx="12" cy="10.1" r="1.75" fill={ACCENT} />
-        <circle cx="9.7" cy="13.4" r="1.75" fill={ACCENT} />
-        <circle cx="14.3" cy="13.4" r="1.75" stroke={ACCENT} strokeWidth="1.2" />
-      </svg>
-    )
-  }
-
-  if (id === 'C') {
-    // A measure that carries its margin: two caps, the line broken in the middle.
-    return (
-      <svg {...common}>
-        <path d="M3 12h6.6M14.4 12h6.6" stroke={ACCENT} strokeWidth="1.8" strokeLinecap="round" />
-        <path d="M3 9.5v5M21 9.5v5" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-      </svg>
-    )
-  }
-
-  // D: a table of three by three, one cell full.
+export function Mark({ size = 22 }: { size?: number }) {
   return (
-    <svg {...common}>
-      <rect x="3.1" y="3.1" width="17.8" height="17.8" stroke="currentColor" strokeWidth="1.6" />
-      <path d="M9 3.1v17.8M15 3.1v17.8M3.1 9h17.8M3.1 15h17.8" stroke="currentColor" strokeWidth="1.15" />
-      <rect x="9" y="9" width="6" height="6" fill={ACCENT} />
+    <svg viewBox={BOX} width={size} height={size} aria-hidden="true" focusable="false">
+      <path d={CURVE} transform="translate(19 79)" fill="currentColor" />
     </svg>
-  )
-}
-
-/** Preview only: the four stay side by side until he points at one. */
-export function MarkPicker({ value, onChange }: { value: MarkId; onChange: (id: MarkId) => void }) {
-  const pick = (id: MarkId) => (event: MouseEvent<HTMLButtonElement>) => {
-    event.preventDefault()
-    onChange(id)
-  }
-
-  return (
-    <div className="mark-picker">
-      <div className="mark-picker-inner">
-        <span className="mark-picker-label">Marque</span>
-        {MARKS.map((m) => (
-          <button
-            key={m.id}
-            type="button"
-            onClick={pick(m.id)}
-            data-on={value === m.id}
-            className="mark-opt"
-            aria-pressed={value === m.id}
-            aria-label={`Marque ${m.id} : ${m.name}`}
-            title={m.name}
-          >
-            <Mark id={m.id} size={20} />
-            <span className="mark-opt-letter">{m.id}</span>
-          </button>
-        ))}
-      </div>
-    </div>
   )
 }

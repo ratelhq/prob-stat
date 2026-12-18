@@ -55,15 +55,15 @@ export const chapters: Chapter[] = [
         sources: [
           {
             kind: 'Support de cours',
-        name: 'Cours ProbStat.pdf',
+            name: 'Cours ProbStat.pdf',
             pages: 'p. 4 à 6',
             covers: 'Le principe de multiplication, les arrangements, les permutations et les combinaisons, puis l’exercice d’urne qui clôt la section.',
           },
           {
-            kind: 'TD corrigé',
-            name: 'Correction TD1.pdf',
-            pages: 'p. 1 et 2',
-            covers: 'La rédaction des corrigés : c’est la méthode suivie ici pour écrire les réponses des exercices.',
+            kind: 'Diapositives du cours',
+            name: 'Beamer.pdf',
+            pages: 'diapositives 4 à 7',
+            covers: 'Les mêmes notions dans l’ordre où le cours les énonce : p-listes, arrangements sans répétition, permutations, combinaisons.',
           },
         ],
       },

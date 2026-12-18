@@ -378,7 +378,10 @@ export function Section11() {
               <M>{String.raw`10 \times 9 \times 8 \times 7 = 5040`}</M>.
             </p>
 
-            <Sources items={sectionSources} />
+            <Sources
+              items={sectionSources}
+              note="La rédaction des réponses suit celle du corrigé du TD d’échantillonnage du même enseignant, dont la méthode est reprise ici."
+            />
 
             <div className="mt-10 border-t border-line pt-6">
               <p className="m-0 max-w-prose text-[0.85rem] leading-relaxed text-soft">

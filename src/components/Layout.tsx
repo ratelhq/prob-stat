@@ -7,21 +7,9 @@ import { Home } from '../pages/Home'
 import { NotFound } from '../pages/NotFound'
 import { Section11 } from '../pages/Section11'
 import { Dock } from './Dock'
-import { Mark, MarkPicker, type MarkId } from './Marks'
+import { Mark } from './Marks'
 import { SwipeTrack } from './SwipeTrack'
 import { ThemeSwitch } from './ThemeSwitch'
-
-function readMark(): MarkId {
-  try {
-    const param = new URLSearchParams(window.location.search).get('mark')
-    if (param && 'ABCD'.includes(param.toUpperCase())) return param.toUpperCase() as MarkId
-    const stored = localStorage.getItem('ps-mark')
-    if (stored && 'ABCD'.includes(stored)) return stored as MarkId
-  } catch {
-    /* nothing stored yet */
-  }
-  return 'A'
-}
 
 const known = (pathname: string) =>
   pathname === '/' ||
@@ -40,15 +28,6 @@ const navItems = [
 export function Layout() {
   const { pathname } = useLocation()
   const [sheet, setSheet] = useState(false)
-  const [mark, setMark] = useState<MarkId>(readMark)
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('ps-mark', mark)
-    } catch {
-      /* private mode: the choice just does not persist */
-    }
-  }, [mark])
 
   useEffect(() => {
     setSheet(false)
@@ -76,7 +55,7 @@ export function Layout() {
       <header className="top-bar">
         <Link to="/" className="top-logo" aria-label="Probabilités et statistique, accueil">
           <span className="top-mark">
-            <Mark id={mark} size={21} />
+            <Mark size={22} />
           </span>
           <span className="top-name">Probabilités &amp; Statistique</span>
         </Link>
@@ -94,8 +73,6 @@ export function Layout() {
 
         <ThemeSwitch />
       </header>
-
-      <MarkPicker value={mark} onChange={setMark} />
 
       {known(pathname) ? (
         <SwipeTrack screens={screens} />
