@@ -899,15 +899,6 @@
   flex: 1;
 }
 
-.sheet-dot {
-  width: 6px;
-  height: 6px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--d-ink);
-  margin-left: 4px;
-}
-
 .sheet-ck {
   width: 20px;
   height: 20px;
@@ -927,10 +918,13 @@
 
 /* Selected row: his .final part, a ruled box, in ink only. The green pill is
    withdrawn until he picks between the three candidates. */
+/* The selected row: a solid ink block with the type knocked out in the page
+   colour, no border at all. Light: #111 block, white type. Nuit: #f3f3f3
+   block, #0e0e10 type. */
 .sheet-item[data-sel='true'] {
-  background: none;
-  color: var(--d-ink);
-  box-shadow: inset 0 0 0 1px var(--d-ink);
+  background: rgb(var(--d-ink));
+  color: rgb(var(--d-wash));
+  box-shadow: none;
   border-radius: 12px;
 }
 
@@ -1405,22 +1399,41 @@
   }
 }
 
-/* The exercises screen's own header, his: the title in Instrument Serif at
-   clamp(2.6rem, 8vw, 4.5rem), the line under it in sans at .95rem, and 48px
-   before the first row's hairline. */
-.ex-page-title {
+/* One header on every page: the small caps label, then one title size, then
+   the subtitle. His rule for the title, held on every page: Instrument Serif
+   400, line-height 1, -0.02em, clamp(1.8rem, 7.4vw, 3.6rem). */
+.eyebrow {
   margin: 0;
+  font-family: theme(fontFamily.sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: rgb(var(--ink-faint));
+}
+
+.page-title {
+  margin: 12px 0 0;
   font-family: theme(fontFamily.serif);
-  font-size: clamp(2.6rem, 8vw, 4.5rem);
+  font-size: clamp(1.8rem, 7.4vw, 3.6rem);
   font-weight: 400;
   line-height: 1;
   letter-spacing: -0.02em;
 }
 
-.ex-page-intro {
+.page-sub {
   margin: 12px 0 0;
   font-family: theme(fontFamily.sans);
   font-size: 0.95rem;
   line-height: 1.5;
   color: rgb(var(--ink-soft));
+}
+
+.page-meta {
+  margin: 20px 0 0;
+  font-family: theme(fontFamily.sans);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: rgb(var(--ink-faint));
 }

@@ -1,4 +1,5 @@
 import { ExerciseList } from '../components/Exercise'
+import { PageHead } from '../components/PageHead'
 import { exercises } from './Section11Exercises'
 import { chapterExercises } from '../data/chapterExercises'
 
@@ -9,10 +10,13 @@ import { chapterExercises } from '../data/chapterExercises'
 export function Exercices() {
   return (
     <div className="mx-auto w-full max-w-page px-6 md:px-8">
-      <header className="max-w-prose pb-12 pt-1">
-        <h1 className="ex-page-title">Les exercices du chapitre 1</h1>
-        <p className="ex-page-intro">Douze exercices, du plus simple au plus difficile. Ouvrez-en un, cherchez-le, puis regardez la réponse : elle est écrite comme sur une copie, avec le raisonnement avant le calcul et le résultat seul sur sa dernière ligne.</p>
-      </header>
+      <PageHead
+        rule={false}
+        className="pb-12"
+        eyebrow="Exercices · chapitre 1"
+        title="Les exercices du chapitre 1"
+        sub="Douze exercices, du plus simple au plus difficile. Ouvrez-en un, cherchez-le, puis regardez la réponse : elle est écrite comme sur une copie, avec le raisonnement avant le calcul et le résultat seul sur sa dernière ligne."
+      />
 
       <section className="pb-6">
         <ExerciseList items={[...exercises, ...chapterExercises]} />

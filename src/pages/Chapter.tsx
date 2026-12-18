@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
+import { PageHead } from '../components/PageHead'
 import { Sources } from '../components/Sources'
 import { chapters, chapterBySlug } from '../data/course'
 import { NotFound } from './NotFound'
@@ -15,11 +16,7 @@ export function ChapterPage({ slug: fixed }: { slug?: string } = {}) {
 
   return (
     <div className="mx-auto w-full max-w-page px-5 md:px-8">
-      <header className="max-w-prose border-b border-line pb-10 pt-12 md:pt-16">
-        <p className="eyebrow m-0">Chapitre {chapter.n}</p>
-        <h1 className="mt-3 font-serif text-[1.72rem] leading-[1.16] tracking-tight md:text-[2.5rem]">{chapter.title}</h1>
-        <p className="course mt-5 text-soft">{chapter.goal}</p>
-      </header>
+      <PageHead className="pb-10" eyebrow={<>Chapitre {chapter.n}</>} title={chapter.title} sub={chapter.goal} />
 
       <section className="py-10">
         <div className="flex items-baseline justify-between">

@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { chapters, totalSections, writtenSections, exerciseSets, exams } from '../data/course'
 import { Mark } from '../components/Marks'
+import { PageHead } from '../components/PageHead'
 
 const fade = {
   initial: { opacity: 0, y: 8 },
@@ -12,7 +13,7 @@ const fade = {
 export function Home() {
   return (
     <div className="mx-auto w-full max-w-page px-6 md:px-8">
-      <section className="grid gap-12 border-b border-line pb-14 pt-1 md:pb-20 md:pt-4 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
+      <section className="grid gap-12 border-b border-line pb-14 md:pb-20 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
         <div>
           <motion.div {...fade} transition={{ duration: 0.4 }} className="flex items-start gap-3">
             <span className="top-mark">
@@ -21,24 +22,13 @@ export function Home() {
             <span className="top-name">Probabilités et Statistique inférentielle</span>
           </motion.div>
 
-          <motion.p {...fade} transition={{ duration: 0.4, delay: 0.02 }} className="eyebrow m-0 mt-6">
-            Cours et exercices · du début à l’examen
-          </motion.p>
-
-          <motion.h1
-            {...fade}
-            transition={{ duration: 0.45, delay: 0.04 }}
-            className="mt-5 font-serif text-[1.42rem] leading-none tracking-[-0.02em] md:text-[2.6rem]"
-          >
-            Comprendre les probabilités et la statistique, une notion après l’autre.
-          </motion.h1>
-
-          <motion.div {...fade} transition={{ duration: 0.45, delay: 0.08 }} className="mt-6 max-w-prose">
-            <p className="course text-soft">
-              Chaque notion part de zéro : l’idée en mots simples, avant toute formule. La formule vient ensuite, avec
-              chaque symbole expliqué. Puis un exemple rédigé, et des exercices du plus simple au plus difficile, avec
-              la réponse écrite pas à pas. À la fin du parcours, les sujets d’examen et leurs corrigés.
-            </p>
+          <motion.div {...fade} transition={{ duration: 0.45, delay: 0.04 }} className="mt-6">
+            <PageHead
+              rule={false}
+              eyebrow="Cours et exercices · du début à l’examen"
+              title="Comprendre les probabilités et la statistique, une notion après l’autre."
+              sub="Chaque notion part de zéro : l’idée en mots simples, avant toute formule. La formule vient ensuite, avec chaque symbole expliqué. Puis un exemple rédigé, et des exercices du plus simple au plus difficile, avec la réponse écrite pas à pas. À la fin du parcours, les sujets d’examen et leurs corrigés."
+            />
           </motion.div>
         </div>
 

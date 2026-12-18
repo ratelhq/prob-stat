@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { PageHead } from '../components/PageHead'
 import { Formula, M, Result } from '../lib/math'
 
 /* The four sections that follow 1.1, written from the course itself
@@ -7,18 +8,18 @@ import { Formula, M, Result } from '../lib/math'
 
 function Head({ num, chapter, title, lead }: { num: string; chapter: string; title: string; lead: React.ReactNode }) {
   return (
-    <header className="max-w-prose border-b border-line pb-8 pt-12 md:pt-16">
-      <p className="eyebrow m-0 font-sans text-[0.7rem] uppercase tracking-[0.16em] text-faint">
-        <Link to="/chapitre/1" className="no-underline hover:underline">
-          {chapter}
-        </Link>{' '}
-        · Notions de probabilités et variables aléatoires
-      </p>
-      <h1 className="mt-3 font-serif text-[1.82rem] leading-[1.14] tracking-tight md:text-[2.7rem]">
-        {num} {title}
-      </h1>
-      <p className="course mt-5 text-soft">{lead}</p>
-    </header>
+    <PageHead
+      eyebrow={
+        <>
+          <Link to="/chapitre/1" className="no-underline hover:underline">
+            {chapter}
+          </Link>{' '}
+          · Notions de probabilités et variables aléatoires
+        </>
+      }
+      title={`${num} ${title}`}
+      sub={lead}
+    />
   )
 }
 

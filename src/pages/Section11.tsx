@@ -1,6 +1,7 @@
 import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { DecisionKey, Examples, Notion } from '../components/Notion'
+import { PageHead } from '../components/PageHead'
 import { Sources } from '../components/Sources'
 import { chapters } from '../data/course'
 import { Formula, FormulaRow, M } from '../lib/math'
@@ -36,26 +37,19 @@ export function Section11() {
     <div className="mx-auto w-full max-w-page px-5 md:px-8">
       <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-16">
         <article className="min-w-0">
-          <header className="max-w-prose border-b border-line pb-8 pt-12 md:pt-16">
-            <p className="eyebrow m-0">
-              <Link to="/chapitre/1" className="no-underline hover:underline">
-                Chapitre 1
-              </Link>{' '}
-              · Notions de probabilités et variables aléatoires
-            </p>
-            <h1 className="mt-3 font-serif text-[1.82rem] leading-[1.14] tracking-tight md:text-[2.7rem]">
-              1.1 Rappels sur le dénombrement
-            </h1>
-            <p className="course mt-5 text-soft">
-              Avant de parler de probabilité, il faut savoir compter. Une probabilité s’écrit toujours comme un rapport
-              entre le nombre de cas favorables et le nombre de cas possibles : si l’on ne sait pas compter ces cas, on
-              ne peut rien calculer. Cette page part de deux questions très simples, puis construit les quatre façons
-              de compter du cours, sans rien supposer connu.
-            </p>
-            <p className="mt-6 font-sans text-[0.7rem] uppercase tracking-[0.13em] text-faint md:text-[0.75rem]">
-              Cours, p.&nbsp;4 à 6 · environ 12 minutes de lecture
-            </p>
-          </header>
+          <PageHead
+            eyebrow={
+              <>
+                <Link to="/chapitre/1" className="no-underline hover:underline">
+                  Chapitre 1
+                </Link>{' '}
+                · Notions de probabilités et variables aléatoires
+              </>
+            }
+            title="1.1 Rappels sur le dénombrement"
+            sub="Avant de parler de probabilité, il faut savoir compter. Une probabilité s’écrit toujours comme un rapport entre le nombre de cas favorables et le nombre de cas possibles : si l’on ne sait pas compter ces cas, on ne peut rien calculer. Cette page part de deux questions très simples, puis construit les quatre façons de compter du cours, sans rien supposer connu."
+            meta={<>Cours, p.&nbsp;4 à 6 · environ 12 minutes de lecture</>}
+          />
 
           <div className="course max-w-prose">
             <H2 id="depart">Deux questions pour commencer</H2>
