@@ -79,7 +79,9 @@ export function Home() {
                     {c.title}
                   </span>
                   <span className="col-start-2 mt-1 text-[0.78rem] text-faint md:col-start-3 md:mt-0 md:text-right">
-                    {done > 0 ? `${done} / ${c.sections.length} rédigée` : `${c.sections.length} sections`}
+                    {done > 0
+                      ? `${done} / ${c.sections.length} ${done > 1 ? 'rédigées' : 'rédigée'}`
+                      : `${c.sections.length} sections`}
                   </span>
                 </Link>
               </motion.div>
