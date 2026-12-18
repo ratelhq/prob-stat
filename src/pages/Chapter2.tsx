@@ -375,3 +375,225 @@ export function Section22() {
     </Page>
   )
 }
+
+/* ------------------------------------------------------------------ 2.3 */
+
+export function Section23() {
+  return (
+    <Page
+      chapter={2}
+      chapterTitle="Statistique descriptive"
+      num="2.3"
+      title="Statistique descriptive bivariée"
+      lead="Deux caractères sur la même population, et une question : sont-ils liés ? Le tableau de contingence répond pour deux variables qualitatives, la droite de régression pour deux variables quantitatives, et le coefficient de corrélation dit si cette droite mérite d’être crue."
+      sources={[
+        {
+          kind: 'Support de cours',
+          name: 'Cours ProbStat.pdf',
+          pages: 'p. 37 à 42',
+          covers: 'Le tableau de contingence et ses marges, la boîte à moustaches, la covariance, le coefficient de corrélation et ses seuils, la droite de régression, la prédiction, les résidus, la variance résiduelle et le coefficient de détermination, avec l’exemple des neuf étudiants.',
+        },
+        {
+          kind: 'Diapositives du cours',
+          name: 'Beamer.pdf',
+          pages: 'diapositives 145 à 159',
+          covers: 'Le même chapitre en diapositives, avec les figures de la droite de régression.',
+        },
+      ]}
+    >
+      <p>
+        On étudie maintenant deux caractères sur une même population de <M>{String.raw`n`}</M> individus, et on cherche
+        s’il existe un lien entre eux. Chacun des deux peut être quantitatif ou qualitatif. La série statistique est
+        alors une suite de couples, un couple par individu :
+      </p>
+
+      <Formula>{String.raw`(x_1, y_1), \quad (x_2, y_2), \quad \dots, \quad (x_n, y_n).`}</Formula>
+
+      <p>
+        L’effectif associé au couple <M>{String.raw`(x_i, y_j)`}</M> se note <M>{String.raw`n_{ij}`}</M>, et sa
+        fréquence est le rapport de cet effectif à l’effectif total :
+      </p>
+
+      <Formula>{String.raw`f_{ij} = \frac{n_{ij}}{n}.`}</Formula>
+
+      <H2>Deux variables qualitatives</H2>
+
+      <p>
+        Quand les deux variables sont qualitatives, le résumé tient dans un tableau à double entrée, le tableau de
+        contingence des effectifs. Le cours prend deux cents personnes, croise le sexe et la couleur des yeux, et range
+        les effectifs dans trois colonnes.
+      </p>
+
+      <Table
+        head={['X / Y', 'Bleu', 'Vert', 'Marron', 'Total']}
+        rows={[
+          ['Homme', '10', '50', '20', '80'],
+          ['Femme', '20', '60', '40', '120'],
+          ['Total', '30', '110', '60', '200'],
+        ]}
+      />
+
+      <p>
+        Les totaux de la dernière ligne et de la dernière colonne s’appellent les effectifs marginaux. La case centrale
+        se lit directement : soixante femmes ont les yeux verts. Chaque ligne et chaque colonne se somme, et le total
+        général vaut l’effectif de la population :
+      </p>
+
+      <Formula>{String.raw`n_{11} + n_{12} + n_{13} = n_{1\bullet}, \qquad n_{21} + n_{22} + n_{23} = n_{2\bullet},`}</Formula>
+
+      <Formula>{String.raw`n_{11} + n_{21} = n_{\bullet 1}, \qquad n_{12} + n_{22} = n_{\bullet 2}, \qquad n_{13} + n_{23} = n_{\bullet 3},`}</Formula>
+
+      <Formula>{String.raw`n_{11} + n_{12} + n_{13} + n_{21} + n_{22} + n_{23} = n.`}</Formula>
+
+      <p>
+        Le tableau des fréquences se construit en divisant chaque case et chaque marge par l’effectif total. Les marges
+        s’appellent alors les fréquences marginales, et le tableau se somme à un.
+      </p>
+
+      <Table
+        head={['X / Y', 'Bleu', 'Vert', 'Marron', 'Total']}
+        rows={[
+          ['Homme', '0,05', '0,25', '0,10', '0,40'],
+          ['Femme', '0,10', '0,30', '0,20', '0,60'],
+          ['Total', '0,15', '0,55', '0,30', '1'],
+        ]}
+      />
+
+      <H2>Une variable quantitative et une variable qualitative</H2>
+
+      <p>
+        Quand une variable est quantitative et l’autre qualitative, on compare les distributions de la variable
+        quantitative groupe par groupe, avec une boîte à moustaches par groupe. La boîte est la partie du graphique
+        comprise entre le premier et le troisième quartile, ces quartiles qui découpent la population en quatre parties
+        d’effectifs égaux. La médiane est à l’intérieur de la boîte, tracée par un trait. Les moustaches joignent le
+        minimum au premier quartile et le troisième quartile au maximum. Le cours l’illustre avec les notes des
+        étudiants d’un côté et leur sexe de l’autre.
+      </p>
+
+      <H2>Deux variables quantitatives</H2>
+
+      <p>
+        On considère une population sur laquelle on étudie deux variables quantitatives, et on veut savoir si elles sont
+        liées par une liaison linéaire, c’est-à-dire si on peut prévoir les valeurs de l’une à partir des valeurs de
+        l’autre. Une telle liaison n’implique pas un lien de cause à effet : deux variables peuvent évoluer ensemble
+        sans que l’une explique l’autre.
+      </p>
+
+      <p>
+        L’exemple du cours porte sur neuf étudiants. Ils donnent un avis pédagogique sur un professeur, sur une échelle
+        de un à vingt, et on relève la note qu’ils ont obtenue l’année précédente auprès du même professeur.
+      </p>
+
+      <Table
+        head={['Étudiant', '1', '2', '3', '4', '5', '6', '7', '8', '9']}
+        rows={[
+          ['Y : avis', '5', '7', '16', '6', '12', '14', '10', '9', '8'],
+          ['X : résultat', '8', '11', '10', '13', '9', '17', '7', '15', '16'],
+        ]}
+      />
+
+      <H3>La covariance</H3>
+
+      <p>
+        La covariance mesure la façon dont les deux variables varient ensemble. Elle s’écrit par les écarts aux
+        moyennes, ou par les produits moins le produit des moyennes :
+      </p>
+
+      <Formula>{String.raw`\sigma_{XY} = \frac{1}{n}\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y}) = \frac{1}{n}\sum_{i=1}^{n} x_i y_i - \bar{x}\bar{y}.`}</Formula>
+
+      <H3>Le coefficient de corrélation</H3>
+
+      <p>
+        Le coefficient de corrélation rapporte la covariance aux deux écarts types. C’est un nombre sans unité, compris
+        entre moins un et un :
+      </p>
+
+      <Formula>{String.raw`r = r_{XY} = \frac{\sigma_{XY}}{\sigma_X \sigma_Y}.`}</Formula>
+
+      <p>
+        Son signe donne le sens de la liaison. Quand il est positif, les points du nuage s’alignent le long d’une droite
+        croissante et les deux variables évoluent dans le même sens. Quand il est négatif, ils s’alignent le long d’une
+        droite décroissante et les variables évoluent en sens opposés.
+      </p>
+
+      <p>
+        Sa valeur absolue donne la force de la liaison, et le cours en donne les seuils. La corrélation est parfaite
+        quand la valeur absolue vaut un, et les variables sont alors fortement corrélées. Elle est très forte au-delà de
+        zéro virgule huit, forte entre zéro virgule cinq et zéro virgule huit, d’intensité moyenne entre zéro virgule
+        deux et zéro virgule cinq, faible entre zéro et zéro virgule deux, et nulle quand le coefficient est nul.
+      </p>
+
+      <H3>La droite de régression et la prédiction</H3>
+
+      <p>
+        La droite de régression linéaire est celle qui ajuste au mieux le nuage de points au sens des moindres carrés.
+        On considère que <M>{String.raw`X`}</M> est la variable explicative et <M>{String.raw`Y`}</M> la variable
+        expliquée, et on écrit l’équation de la droite sous la forme suivante :
+      </p>
+
+      <Formula>{String.raw`y = a + b x.`}</Formula>
+
+      <p>
+        Sur les neuf étudiants, le cours obtient une pente de zéro virgule zéro quatre-vingt-huit et une ordonnée à
+        l’origine de huit virgule six cent vingt-cinq. Pour prévoir l’avis d’un étudiant qui a obtenu douze sur vingt,
+        on remplace <M>{String.raw`x`}</M> par douze :
+      </p>
+
+      <Formula>{String.raw`y = 0{,}088 \times 12 + 8{,}625 = 9{,}681.`}</Formula>
+
+      <H3>Les résidus</H3>
+
+      <p>
+        Le résidu est l’erreur commise quand on prédit une valeur par la droite. C’est la différence entre la valeur
+        observée et la valeur ajustée :
+      </p>
+
+      <Formula>{String.raw`e_i = y_i - (\hat{a} + \hat{b} x_i) = y_i - y_i^{*}.`}</Formula>
+
+      <p>
+        Pour le troisième étudiant, la valeur observée est dix et la valeur ajustée vaut neuf virgule six cent
+        quatre-vingt-un, donc le résidu vaut zéro virgule trois cent dix-neuf :
+      </p>
+
+      <Formula>{String.raw`e_3 = y_3 - y_3^{*} = 10 - 9{,}681 = 0{,}319.`}</Formula>
+
+      <p>
+        La moyenne des résidus est nulle. C’est une propriété de la droite des moindres carrés, et c’est ce qui la
+        distingue d’une droite tracée à vue :
+      </p>
+
+      <Formula>{String.raw`\bar{e} = \frac{1}{n}\sum_{i=1}^{n} e_i = 0.`}</Formula>
+
+      <H3>La variance résiduelle et le coefficient de détermination</H3>
+
+      <p>
+        La variance résiduelle est la variance des résidus, c’est-à-dire la part de la variabilité que la droite ne
+        capte pas. Elle se calcule aussi à partir de la variance de <M>{String.raw`Y`}</M> et du coefficient de
+        corrélation :
+      </p>
+
+      <Formula>{String.raw`\sigma_e^2 = \frac{1}{n}\sum_{i=1}^{n} e_i^2 = \sigma_Y^2 \left(1 - r_{XY}^2\right).`}</Formula>
+
+      <p>
+        Sur l’exemple, la variance de <M>{String.raw`Y`}</M> vaut douze virgule vingt-deux et le coefficient de
+        corrélation vaut zéro virgule zéro quatre-vingt-sept, ce qui laisse une variance résiduelle de douze virgule
+        cent vingt-sept :
+      </p>
+
+      <Formula>{String.raw`\sigma_e^2 = 12{,}22 \times (1 - 0{,}087^2) = 12{,}127.`}</Formula>
+
+      <p>
+        Le coefficient de détermination est le carré du coefficient de corrélation. Il représente la proportion de la
+        variance expliquée par le modèle, et il se lit donc directement en pourcentage :
+      </p>
+
+      <Formula>{String.raw`R^2 = r_{XY}^2 = 0{,}087^2 = 0{,}008.`}</Formula>
+
+      <p>
+        Huit dixièmes de pour cent, c’est très peu : la droite n’explique presque rien de l’avis des étudiants, et le
+        cours conclut à un mauvais ajustement. Le coefficient de détermination est là pour cela, pour empêcher qu’une
+        droite tracée sur un nuage dispersé passe pour une prédiction.
+      </p>
+    </Page>
+  )
+}

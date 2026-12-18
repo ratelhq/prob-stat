@@ -131,7 +131,8 @@ sections: [
       {
         num: '2.3',
         title: 'Statistique descriptive bivariée',
-        status: 'pending',
+        status: 'written',
+        slug: '2-3',
         covers: 'Tableau de contingence, boîte à moustaches, covariance, corrélation, droite de régression, coefficient de détermination.',
       },
       {
