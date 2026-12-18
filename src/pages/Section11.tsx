@@ -1,5 +1,3 @@
-import { ArrowLeft } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { DecisionKey, Examples, Notion } from '../components/Notion'
 import { PageHead } from '../components/PageHead'
 import { Sources } from '../components/Sources'
@@ -372,15 +370,6 @@ export function Section11() {
             <div className="mt-10 border-t border-line pt-6">
               <p className="m-0 max-w-prose text-[0.85rem] leading-relaxed text-soft">
                 Les exemples et les exercices sont ceux du cours ; les réponses sont rédigées ici pas à pas.
-              </p>
-              <p className="mt-4">
-                <Link
-                  to="/chapitre/1"
-                  className="inline-flex items-center gap-1.5 text-[0.85rem] no-underline transition-colors hover:underline"
-                >
-                  <ArrowLeft size={14} strokeWidth={1.5} aria-hidden="true" />
-                  Retour au chapitre 1
-                </Link>
               </p>
             </div>
           </div>
