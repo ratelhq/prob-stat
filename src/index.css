@@ -4144,3 +4144,233 @@
     transform: translateY(8px);
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* The correction, written on the sheet: each answer under its question,
+   in the sheet's own type, with his boxed formula for the result. */
+
+.paper {
+  position: relative;
+}
+
+.xs-miss {
+  margin: 0;
+  padding: 9px 12px;
+  border-left: 2px solid rgb(var(--edge));
+  font: 400 11px/1.5 theme(fontFamily.sans);
+  color: rgb(var(--meta));
+}
+
+.xs-pt {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 5px;
+  border: 1px solid rgb(var(--line));
+  border-radius: 4px;
+  font: 600 9px/1.5 theme(fontFamily.sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(var(--meta));
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+
+.xs-ans {
+  margin: 10px 0 2px;
+  padding-left: 10px;
+  border-left: 1px solid rgb(var(--line));
+}
+
+.xs-ans .xs-p {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.xs-ans .xs-p:last-child {
+  margin-bottom: 0;
+}
+
+.xs-note {
+  color: rgb(var(--meta));
+}
+
+.xs-ans .formula {
+  margin: 8px 0 10px;
+  padding: 8px 10px;
+  border: 1px solid rgb(var(--edge));
+  border-radius: 8px;
+  background: rgb(var(--paper-raise));
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.xs-ans .formula-body > .katex-display > .katex {
+  font-size: 1.05em;
+}
+
+.xs-tb-a {
+  margin: 8px 0 10px;
+}
+
+.xs-tb-a th,
+.xs-tb-a td {
+  padding: 3px 6px;
+  text-align: right;
+}
+
+.xs-tb-a th:first-child,
+.xs-tb-a td:first-child {
+  text-align: left;
+}
+
+.xs-tb-a th {
+  font-weight: 600;
+}
+
+.xs-res {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid rgb(var(--edge));
+  border-radius: 10px;
+  background: rgb(var(--paper-raise));
+}
+
+.xs-res-l {
+  display: block;
+  font: 600 9px/1 theme(fontFamily.sans);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--meta));
+}
+
+.xs-res .formula {
+  margin: 6px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.xs-res .formula-body > .katex-display > .katex {
+  font-size: 1.15em;
+}
+
+.xs-res-s {
+  margin: 8px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgb(var(--ink-soft));
+}
+
+/* The two figures an answer draws: the scatter plot with its line, and the
+   step function of the distribution function. */
+.xf {
+  margin: 10px 0 6px;
+}
+
+.xf-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.xf-grid line {
+  stroke: rgb(var(--line));
+  stroke-width: 1;
+}
+
+.xf-axis line {
+  stroke: rgb(var(--ink-faint));
+  stroke-width: 1.2;
+}
+
+.xf-tick line {
+  stroke: rgb(var(--ink-faint));
+  stroke-width: 1;
+}
+
+.xf-tick text,
+.xf-name {
+  fill: rgb(var(--meta));
+  font: 500 7px theme(fontFamily.sans);
+}
+
+.xf-dot {
+  fill: rgb(var(--ink));
+}
+
+.xf-line {
+  stroke: rgb(var(--ink));
+  stroke-width: 1.6;
+}
+
+.xf-step {
+  fill: none;
+  stroke: rgb(var(--ink));
+  stroke-width: 1.6;
+}
+
+/* The sheet is a grid of two faces: without this, a wide formula or table
+   pushes the paper wider than the phone and the left edge goes off screen. */
+.fc,
+.paper,
+.xs-ex,
+.xs-ans,
+.xs-res,
+.xs-qs,
+.xs-p,
+.formula-body {
+  min-width: 0;
+}
+
+.paper {
+  width: 100%;
+  max-width: 100%;
+}
+
+.xs-ans .formula,
+.xs-res .formula {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.xs-tb-a {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.xs-tb-a td,
+.xs-tb-a th {
+  overflow-wrap: anywhere;
+}
+
+.xs-qs,
+.xs-p {
+  overflow-wrap: break-word;
+}
+
+/* The stamp sits in the corner of the corrected sheet: the header lines keep
+   clear of it instead of running underneath. */
+.fc.rv .xs-h {
+  padding-right: 88px;
+}
+
+/* In the corrected sheet each question opens a new block, so the questions are
+   spaced by their answers and not by five pixels. */
+.fc.rv .xs-qs li + li {
+  margin-top: 18px;
+}
+
+.fc.rv .xs-qs li > .xs-pt:first-child {
+  margin-left: 0;
+}
+
+/* On the phone the answer's formula boxes take the few pixels the list indent
+   would otherwise take, so a wide line is not cut for nothing. */
+@media (max-width: 620px) {
+  .fc.rv .xs-ans .formula {
+    margin-left: -12px;
+  }
+}

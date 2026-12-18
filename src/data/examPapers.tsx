@@ -16,8 +16,10 @@ export type PaperExercise = {
 export type ExamPaper = {
   year: string
   session: 'Normale' | 'Rattrapage'
-  /** No paper in the deck carries a correction: the green state waits for one. */
+  /** Every question the deck prints for this paper carries its correction. */
   ok: boolean
+  /** What the deck is missing for this paper, said plainly on the sheet. */
+  missing?: string
   total: string
   slides: string
   exercises: PaperExercise[]
@@ -27,9 +29,11 @@ export const papers: ExamPaper[] = [
   {
     year: '2018-2019',
     session: 'Normale',
-    ok: false,
+    ok: true,
     total: '2 points',
     slides: 'page 259 du diaporama',
+    missing:
+      'Le diaporama du cours ne donne que l’exercice 1 de ce sujet : la suite de l’épreuve n’y figure pas.',
     exercises: [
       {
         title: 'Exercice 1 (2 pts=1+1)',
@@ -44,9 +48,11 @@ export const papers: ExamPaper[] = [
   {
     year: '2016-2017',
     session: 'Normale',
-    ok: false,
+    ok: true,
     total: '18 points',
     slides: 'pages 260 à 263 du diaporama',
+    missing:
+      'L’exercice 1 de ce sujet ne figure pas dans le diaporama du cours : la numérotation commence à l’exercice 2, et le total des points s’arrête à 18.',
     exercises: [
       {
         title: 'Exercice 2 (9 pts=2+2+1+1+1+2)',
@@ -97,7 +103,7 @@ export const papers: ExamPaper[] = [
   {
     year: '2016-2017',
     session: 'Rattrapage',
-    ok: false,
+    ok: true,
     total: '20 points',
     slides: 'pages 265 à 272 du diaporama',
     exercises: [
@@ -156,7 +162,7 @@ export const papers: ExamPaper[] = [
   {
     year: '2017-2018',
     session: 'Normale',
-    ok: false,
+    ok: true,
     total: '20 points',
     slides: 'pages 273 à 278 du diaporama',
     exercises: [
@@ -217,7 +223,7 @@ export const papers: ExamPaper[] = [
   {
     year: '2017-2018',
     session: 'Rattrapage',
-    ok: false,
+    ok: true,
     total: '20 points',
     slides: 'pages 280 à 288 du diaporama',
     exercises: [

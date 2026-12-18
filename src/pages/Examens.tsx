@@ -61,7 +61,7 @@ export function Examens() {
       <ScreenHeader>Examens</ScreenHeader>
 
       <h1 className="a-title-page">Les sujets d’examen</h1>
-      <p className="a-sub">Cinq sujets d’examen, avec le barème détaillé de chaque question.</p>
+      <p className="a-sub">Cinq sujets d’examen, avec le barème détaillé et le corrigé de chaque question.</p>
 
       <div className="xsm">
         <div>

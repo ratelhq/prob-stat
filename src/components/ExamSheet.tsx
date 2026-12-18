@@ -1,7 +1,10 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Formula } from '../lib/math'
 import { Tex } from './Tex'
+import { ExamFigure } from './ExamFigure'
+import { answersOf } from '../data/examAnswers'
+import { fitFormulas } from '../lib/fitmath'
 import type { ExamPaper, PaperExercise } from '../data/examPapers'
 
 const CHECK = (
@@ -23,15 +26,27 @@ const RETRY = (
     <path d="M4.5 19.5V15H9" />
   </svg>
 )
-const GLASS = (
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M8 3.5h8M8 20.5h8M8.5 3.5c0 4.5 3.5 5.5 3.5 8.5s-3.5 4-3.5 8.5M15.5 3.5c0 4.5-3.5 5.5-3.5 8.5s3.5 4 3.5 8.5" />
-  </svg>
-)
+
+/** The marks of each question, read from the barème printed in the exercise
+    title: « Exercice 2 (9 pts=2+2+1+1+1+2) » gives six marks, and a single
+    question « Exercice 4 (4 pts) » gives one. */
+function marksOf(ex: PaperExercise): string[] {
+  const split = ex.title.match(/=\s*([\d\s+]+)\)/)
+  if (split) {
+    return split[1]
+      .split('+')
+      .map((s) => s.trim())
+      .filter(Boolean)
+  }
+  const single = ex.title.match(/\((\d+)\s*pts?\)/)
+  return single ? [single[1]] : []
+}
 
 /** The sujet, on his sheet: the header where his header lines are, then each
-    exercise with its points, its statement, its table and its questions. */
+    exercise with its points, its statement, its table, its questions, and in
+    the correction the written answer under each question. */
 function Sheet({ paper, correction }: { paper: ExamPaper; correction: boolean }) {
+  const answers = answersOf(paper)
   return (
     <>
       {correction ? (
@@ -51,59 +66,107 @@ function Sheet({ paper, correction }: { paper: ExamPaper; correction: boolean })
         </span>
       </header>
 
-      {paper.exercises.map((ex: PaperExercise, i) => (
-        <section className="xs-ex" key={i}>
-          <h4 className="xs-ex-t">{ex.title}</h4>
-          {ex.intro ? (
-            <p className="xs-p">
-              <Tex>{ex.intro}</Tex>
-            </p>
-          ) : null}
-          {ex.display ? <Formula>{ex.display}</Formula> : null}
-          {ex.table ? (
-            <table className="xs-tb">
-              <thead>
-                <tr>
-                  {ex.table.head.map((h, k) => (
-                    <th key={k}>{h ? <Tex>{h}</Tex> : null}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {ex.table.rows.map((row, k) => (
-                  <tr key={k}>
-                    {row.map((c, j) => (
-                      <td key={j}>
-                        <Tex>{c}</Tex>
-                      </td>
+      {paper.missing ? <p className="xs-miss">{paper.missing}</p> : null}
+
+      {paper.exercises.map((ex: PaperExercise, i) => {
+        const marks = marksOf(ex)
+        const ans = correction ? answers?.[i] : undefined
+        return (
+          <section className="xs-ex" key={i}>
+            <h4 className="xs-ex-t">{ex.title}</h4>
+            {ex.intro ? (
+              <p className="xs-p">
+                <Tex>{ex.intro}</Tex>
+              </p>
+            ) : null}
+            {ex.display ? <Formula>{ex.display}</Formula> : null}
+            {ex.table ? (
+              <table className="xs-tb">
+                <thead>
+                  <tr>
+                    {ex.table.head.map((h, k) => (
+                      <th key={k}>{h ? <Tex>{h}</Tex> : null}</th>
                     ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          ) : null}
-          <ol className="xs-qs">
-            {ex.questions.map((q, k) => (
-              <li key={k}>
-                <Tex>{q}</Tex>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ))}
+                </thead>
+                <tbody>
+                  {ex.table.rows.map((row, k) => (
+                    <tr key={k}>
+                      {row.map((c, j) => (
+                        <td key={j}>
+                          <Tex>{c}</Tex>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : null}
+            <ol className="xs-qs">
+              {ex.questions.map((q, k) => {
+                const a = ans?.[k]
+                return (
+                  <li key={k}>
+                    <Tex>{q}</Tex>
+                    {marks[k] ? (
+                      <span className="xs-pt">
+                        {marks[k]} pt{marks[k] === '1' ? '' : 's'}
+                      </span>
+                    ) : null}
+                    {a ? (
+                      <div className="xs-ans">
+                        {a.body}
+                        {a.figure ? <ExamFigure data={a.figure} /> : null}
+                        {a.result ? (
+                          <div className="xs-res">
+                            <span className="xs-res-l">Réponse</span>
+                            <Formula>{a.result.value}</Formula>
+                            <p className="xs-p xs-res-s">{a.result.sentence}</p>
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </li>
+                )
+              })}
+            </ol>
+          </section>
+        )
+      })}
     </>
   )
 }
 
 /** The exam page, ported from his vExam: the head, the sheet, and the
-    Sujet/Corrigé switch with the flip once a correction exists. */
+    Sujet/Corrigé switch with the flip, the correction written on the back. */
 export function ExamSheet({ paper, onClose }: { paper: ExamPaper; onClose: () => void }) {
   const [corrige, setCorrige] = useState(false)
   const [flipped, setFlipped] = useState(false)
-  const hasCorrection = false
+  const box = useRef<HTMLDivElement | null>(null)
+  const hasCorrection = paper.ok
+
+  /* The sheet's formulas are set in the sheet's small type: each one steps down
+     until it fits its box, with a lower floor than the course pages because the
+     sheet is a paper. */
+  useEffect(() => {
+    if (!corrige) return
+    let frame = 0
+    const fit = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        if (box.current) fitFormulas(box.current, 8.5)
+      })
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('resize', fit)
+    }
+  }, [corrige, paper])
 
   return createPortal(
-    <div className="xover" role="dialog" aria-modal="true" aria-label={`Examen ${paper.year}`}>
+    <div className="xover" ref={box} role="dialog" aria-modal="true" aria-label={`Examen ${paper.year}`}>
       <div className="xbar">
         <button type="button" className="xback" onClick={onClose}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -123,9 +186,9 @@ export function ExamSheet({ paper, onClose }: { paper: ExamPaper; onClose: () =>
             </div>
           </div>
 
-          <span className="xp no">
-            {GLASS}
-            Corrigé en préparation
+          <span className={hasCorrection ? 'xp' : 'xp no'}>
+            {CHECK}
+            Corrigé disponible
           </span>
 
           {hasCorrection ? (
