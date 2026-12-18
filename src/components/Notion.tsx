@@ -13,7 +13,7 @@ export function Notion({
 }) {
   return (
     <div className="grid grid-cols-1 gap-x-7 border-t border-line py-5 md:grid-cols-[7.5rem_1fr]">
-      <div className={`eyebrow md:pt-1.5 ${tone === 'quiet' ? '' : 'text-accent'}`}>{label}</div>
+      <div className={`eyebrow md:pt-1.5 ${tone === 'quiet' ? '' : 'text-ink'}`}>{label}</div>
       <div className="course mt-2 text-[1rem] md:mt-0">{children}</div>
     </div>
   )

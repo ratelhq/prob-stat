@@ -48,7 +48,7 @@ export function Home() {
           </div>
           <div className="mt-3 h-px w-full bg-line">
             <div
-              className="h-px bg-accent"
+              className="h-px bg-line"
               style={{ width: `${Math.max(2, (writtenSections / totalSections) * 100)}%` }}
             />
           </div>
@@ -76,7 +76,7 @@ export function Home() {
                   to={`/chapitre/${c.slug}`}
                   className="group grid grid-cols-[2rem_1fr] items-baseline gap-x-4 gap-y-1 border-b border-line py-6 no-underline md:grid-cols-[3rem_1fr_9rem] md:py-7"
                 >
-                  <span className="font-serif text-[0.95rem] text-accent">{c.n}</span>
+                  <span className="font-serif text-[0.95rem] text-soft">{c.n}</span>
                   <span className="font-serif text-[1.22rem] leading-snug transition-colors group-hover:text-accent md:text-[1.45rem]">
                     {c.title}
                   </span>

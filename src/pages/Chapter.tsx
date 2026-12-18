@@ -32,7 +32,7 @@ export function ChapterPage({ slug: fixed }: { slug?: string } = {}) {
             const written = s.status === 'written' && s.slug
             const body = (
               <div className="grid grid-cols-[3rem_1fr] items-baseline gap-x-4 border-b border-line py-5">
-                <span className={`font-serif text-[0.95rem] ${written ? 'text-accent' : 'text-faint'}`}>{s.num}</span>
+                <span className={`font-serif text-[0.95rem] ${written ? 'text-ink' : 'text-faint'}`}>{s.num}</span>
                 <div>
                   <div className="flex flex-wrap items-baseline gap-x-3">
                     <span className={`font-serif text-[1.12rem] leading-snug ${written ? '' : 'text-faint'}`}>

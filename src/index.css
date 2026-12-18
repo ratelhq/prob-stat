@@ -10,19 +10,20 @@
    and rule weights do not, so nothing shifts when the mode changes. */
 :root,
 [data-theme='light'] {
-  --paper: 251 248 241;
-  --paper-raise: 255 253 248;
-  --ink: 27 25 22;
-  --ink-soft: 85 80 74;
-  --ink-faint: 132 127 112;
-  --line: 227 220 204;
+  --paper: 255 255 255;
+  --paper-raise: 255 255 255;
+  --ink: 17 17 17;
+  --ink-soft: 116 116 122;
+  --ink-faint: 179 179 179;
+  --line: 227 227 227;
+  /* The clay, kept for inline links and the active chapter marker only. */
   --accent: 161 116 31;
   /* The dock's ladder, mapped by role from the prototype and kept as steps:
      plate = the page itself (his white on white, held only by the shadow),
      tint = plate - 16, muted = plate - 76. */
-  --plate: 251 248 241;
-  --tint: 235 232 225;
-  --meta: 114 110 101;
+  --plate: 255 255 255;
+  --tint: 239 239 239;
+  --meta: 116 116 122;
   --sheet-shadow: 0 7px 10px rgb(0 0 0 / 0.11);
   /* The dock keeps his own palette, character for character: it is a port, so
      nothing of the site's cream reaches it. */
@@ -40,18 +41,18 @@
 }
 
 [data-theme='dark'] {
-  --paper: 20 19 16;
-  --paper-raise: 27 26 22;
-  --ink: 239 232 218;
-  --ink-soft: 169 162 150;
-  --ink-faint: 126 121 107;
-  --line: 46 43 36;
+  --paper: 14 14 16;
+  --paper-raise: 27 27 30;
+  --ink: 243 243 243;
+  --ink-soft: 142 142 148;
+  --ink-faint: 110 110 116;
+  --line: 42 42 46;
   --accent: 199 154 69;
   /* Same three steps on Nuit: plate = page + 13 (he lifts the plate in the
      dark), tint = plate + 15, muted = plate + 83. */
-  --plate: 33 32 29;
-  --tint: 48 46 42;
-  --meta: 148 143 132;
+  --plate: 27 27 30;
+  --tint: 42 42 46;
+  --meta: 142 142 148;
   --sheet-shadow: 0 7px 10px rgb(0 0 0 / 0.6);
   --d-bg: #0e0e10;
   --d-plate: #1b1b1e;
@@ -93,7 +94,7 @@
   }
 
   ::selection {
-    background: rgb(var(--accent) / 0.18);
+    background: rgb(var(--ink) / 0.12);
   }
 
   h1,
@@ -109,7 +110,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid rgb(var(--accent) / 0.55);
+    outline: 2px solid rgb(var(--ink) / 0.55);
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -205,7 +206,7 @@
   width: 2.25rem;
   height: 1px;
   margin: 0 auto 1.5rem;
-  background: rgb(var(--accent) / 0.55);
+  background: rgb(var(--line));
 }
 
 .result-body {
@@ -215,7 +216,7 @@
 
 .result-body > .katex-display > .katex {
   font-size: 1.7em;
-  color: rgb(var(--accent));
+  color: rgb(var(--ink));
 }
 
 .result-sentence {
@@ -313,13 +314,13 @@
   min-width: 1.85rem;
   height: 1.85rem;
   padding: 0 0.35rem;
-  border: 1px solid rgb(var(--accent) / 0.35);
+  border: 1px solid rgb(var(--line));
   border-radius: 0.4rem;
   font-family: theme(fontFamily.serif);
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-  color: rgb(var(--accent));
+  color: rgb(var(--ink));
 }
 
 .ex-level {
@@ -358,14 +359,6 @@
 
 /* Source card: a border with no fill, the label sitting in a real gap in the
    top border, three facts inside each on its own line. */
-.src-card {
-  border: 1px solid rgb(var(--line));
-  border-radius: 0;
-  margin: 0;
-  padding: 0.95rem 1.05rem 1.1rem;
-  min-inline-size: 0;
-}
-
 /* ------------------------------------------------------------ sources */
 
 /* Each document drawn as its own PDF sheet, tilted a couple of degrees,
@@ -563,13 +556,6 @@
   color: rgb(var(--ink-soft));
 }
 
-.src-kind-label {
-  font-family: theme(fontFamily.sans);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgb(var(--ink-soft));
-}
 
 /* Small caps label used for section numbers and eyebrows. */
 .eyebrow {
@@ -591,45 +577,13 @@
 
 /* Exercise numbering: the numeral is its own mark, in the margin. */
 .step-num {
-  @apply font-serif text-[0.95rem] leading-none text-accent;
+  @apply font-serif text-[0.95rem] leading-none text-ink;
   font-variant-numeric: tabular-nums;
   padding-top: 0.32em;
 }
 
 .step-label {
   @apply font-sans text-[0.72rem] uppercase tracking-[0.12em] text-ink;
-}
-
-/* One small control, low and to the right, where the thumb is. Nothing else
-   sits along the bottom of the page. */
-.fab {
-  transition: opacity 0.18s ease, transform 0.18s ease;
-  right: 1rem;
-  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 9999px;
-  border: 1px solid rgb(var(--line));
-  background: rgb(var(--paper) / 0.94);
-  color: rgb(var(--ink-soft));
-  backdrop-filter: blur(6px);
-  box-shadow: 0 6px 20px -14px rgba(26, 25, 20, 0.45);
-  transition: color 160ms ease, border-color 160ms ease;
-}
-
-.fab[data-visible='false'] {
-  opacity: 0;
-  transform: translateY(0.4rem) scale(0.94);
-  pointer-events: none;
-}
-
-.fab:hover,
-.fab:active {
-  color: rgb(var(--accent));
-  border-color: rgb(var(--accent) / 0.45);
 }
 
 /* The page must end clear of the bottom tab bar, home indicator included. */

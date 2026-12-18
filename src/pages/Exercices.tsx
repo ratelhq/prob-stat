@@ -30,7 +30,7 @@ export function Exercices() {
                       <span className="font-serif text-[1.1rem] leading-snug text-faint">{s.title}</span>
                     )}
                     {s.state === 'live' ? (
-                      <span className="eyebrow text-accent">en ligne</span>
+                      <span className="eyebrow text-soft">en ligne</span>
                     ) : (
                       <span className="eyebrow">en préparation</span>
                     )}
