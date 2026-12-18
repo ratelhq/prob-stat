@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { exams } from '../data/course'
+import { papers } from '../data/examPapers'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { ExamSheet } from '../components/ExamSheet'
 
@@ -32,20 +32,6 @@ const CHEV = (
     <path d="M9 5l7 7-7 7" />
   </svg>
 )
-
-type Paper = { year: string; session: 'Normale' | 'Rattrapage'; ok: boolean; detail: string }
-
-/** Our five papers, from the course deck: "Session normale 2018-2019" reads as
-    the session and the academic year. */
-const papers: Paper[] = exams.map((e) => {
-  const m = e.title.match(/^Session (normale|de rattrapage) (\d{4}-\d{4})$/)
-  return {
-    year: m?.[2] ?? e.title,
-    session: m?.[1] === 'de rattrapage' ? 'Rattrapage' : 'Normale',
-    ok: false,
-    detail: e.detail,
-  }
-})
 
 const years = [...new Set(papers.map((p) => p.year))].sort((a, b) => (a < b ? 1 : -1))
 const okCount = papers.filter((p) => p.ok).length
