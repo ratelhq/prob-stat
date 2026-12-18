@@ -1,5 +1,6 @@
 @import '@fontsource-variable/inter/index.css';
 @import '@fontsource-variable/newsreader/index.css';
+@import '@fontsource/instrument-serif/400.css';
 @import 'katex/dist/katex.min.css';
 
 @tailwind base;
@@ -16,6 +17,8 @@
   --ink-soft: 99 99 107;
   --ink-faint: 179 179 179;
   --line: 222 222 222;
+  /* His --edge: the line on every box, pill and button. Ink is for text. */
+  --edge: 14 14 14;
   /* The brand: olive from his exercises file. Tints, a rule, a link, an
      outline. Never a large fill. */
   --accent: 93 116 48;
@@ -54,6 +57,7 @@
   --ink-soft: 155 155 165;
   --ink-faint: 110 110 116;
   --line: 38 40 44;
+  --edge: 68 70 77;
   --accent: 168 188 118;
   --accent-edge: 97 109 68;
   --brand-tint: 45 59 39;
@@ -1005,7 +1009,7 @@
 }
 
 .ex-num {
-  font-family: theme(fontFamily.serif);
+  font-family: 'Instrument Serif', theme(fontFamily.serif);
   font-size: clamp(3rem, 8vw, 4.2rem);
   line-height: 1;
   color: transparent;
@@ -1036,7 +1040,7 @@
   gap: 6px;
   padding: 6px 12px 6px 10px;
   background: rgb(var(--brand-tint));
-  border: 1px solid rgb(var(--ink));
+  border: 1px solid rgb(var(--edge));
   border-radius: 999px;
   font-family: theme(fontFamily.sans);
   font-size: 0.78rem;
@@ -1148,7 +1152,7 @@
 .formula {
   margin: 12px 0 18px;
   padding: 14px 18px;
-  border: 1px solid rgb(var(--ink));
+  border: 1px solid rgb(var(--edge));
   border-radius: 12px;
   background: rgb(var(--paper-raise));
   text-align: center;
@@ -1188,7 +1192,7 @@
   gap: 8px;
   padding: 10px 20px;
   background: none;
-  border: 1px solid rgb(var(--ink));
+  border: 1px solid rgb(var(--edge));
   border-radius: 999px;
   color: rgb(var(--ink));
   font-family: theme(fontFamily.sans);
@@ -1254,7 +1258,7 @@
   width: 38px;
   height: 38px;
   background: rgb(var(--paper-raise));
-  border: 1px solid rgb(var(--ink));
+  border: 1px solid rgb(var(--edge));
   border-radius: 50%;
 }
 
