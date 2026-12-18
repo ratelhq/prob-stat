@@ -198,7 +198,6 @@ export function Dock({
         <button
           type="button"
           className="dock-tab dock-center"
-          data-active={active(2)}
           data-open={open}
           ref={orb}
           onClick={() => (open ? onClose() : onOpen())}
