@@ -3399,13 +3399,6 @@
   overflow-x: clip;
 }
 
-.ex-lead {
-  margin: 20px 0 18px;
-  max-width: 340px;
-  font: 400 15px/1.6 theme(fontFamily.sans);
-  color: rgb(var(--meta));
-}
-
 .ex-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -3457,6 +3450,7 @@
   display: flex;
   gap: 6px;
   flex: none;
+  margin-left: auto;
 }
 
 .ex-nv {
@@ -3644,10 +3638,6 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgb(var(--edge));
-}
-
-.ex-dots i.f {
   background: rgb(var(--ink));
 }
 

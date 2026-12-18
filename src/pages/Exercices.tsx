@@ -26,8 +26,6 @@ const all: ExerciseData[] = [
   ...revisionExercises,
 ]
 const LEVELS = ['Facile', 'Moyen', 'Difficile']
-const PLURAL = ['faciles', 'moyens', 'difficiles']
-const SINGLE = ['facile', 'moyen', 'difficile']
 const KEY = 'exo-v1'
 
 type State = { done: Record<string, boolean>; hint: Record<string, boolean>; ans: Record<string, boolean> }
@@ -157,23 +155,9 @@ export function Exercices() {
       return next
     })
 
-  const counts = (xs: ExerciseData[]) => {
-    const c = [0, 0, 0]
-    xs.forEach((x) => c[levelIndex(x.level)]++)
-    return c
-      .map((n, k) => (n ? `${n} ${n > 1 ? PLURAL[k] : SINGLE[k]}` : ''))
-      .filter(Boolean)
-      .join(' · ')
-  }
-
   return (
     <main className="accueil a-page ex-page">
       <ScreenHeader>Exercices</ScreenHeader>
-
-      <p className="ex-lead">
-        Entraîne-toi section par section : lis l’énoncé, demande un indice si tu bloques, puis ouvre la correction pour
-        te vérifier.
-      </p>
 
       <div className="ex-stats">
         <div>
@@ -199,7 +183,6 @@ export function Exercices() {
       />
 
       <div className="ex-subrow">
-        <p className="ex-sub">{list.length ? counts(list) : ''}</p>
         <div className="ex-nvs">
           <button
             type="button"
@@ -268,9 +251,9 @@ export function Exercices() {
                       <strong>{x.title}</strong>
                       <span className="ex-meta">
                         Exercice {x.n}
-                        <span className="ex-dots">
-                          {[0, 1, 2].map((k) => (
-                            <i key={k} className={k <= levelIndex(x.level) ? 'f' : undefined} />
+                        <span className="ex-dots" aria-hidden="true">
+                          {Array.from({ length: levelIndex(x.level) + 1 }, (_, k) => (
+                            <i key={k} />
                           ))}
                         </span>
                         {x.level}
