@@ -158,6 +158,10 @@ export function ExamSheet({ paper, onClose }: { paper: ExamPaper; onClose: () =>
       })
     }
     fit()
+    /* KaTeX's fonts arrive after the first paint: the formulas are measured
+       again once they are in place, or a fit made on the fallback font leaves
+       the widest ones cut. */
+    if (document.fonts?.ready) void document.fonts.ready.then(fit)
     window.addEventListener('resize', fit)
     return () => {
       cancelAnimationFrame(frame)
