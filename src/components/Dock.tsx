@@ -51,7 +51,6 @@ export function Dock({
   const hist = useRef<HTMLDivElement>(null)
   const scrubbing = useRef(false)
   const blob = useRef<HTMLSpanElement>(null)
-  const disc = useRef<HTMLSpanElement>(null)
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
   const orb = useRef<HTMLButtonElement>(null)
   const cur = sectionIndex(pathname)
@@ -92,19 +91,6 @@ export function Dock({
     b.style.transform = `translateX(${x}px)`
   }, [])
 
-  /* The disc moves on its own .6s curve from the stylesheet: 'animate' only
-     decides whether that transition is live or the move is placed. */
-  const setDisc = useCallback((x: number, animate = false) => {
-    const d = disc.current
-    if (!d) return
-    d.classList.toggle('no-anim', !animate)
-    d.style.transform = `translateX(${x + 7}px)`
-    if (!animate) {
-      void d.offsetWidth
-      d.classList.remove('no-anim')
-    }
-  }, [])
-
   const columnCentre = useCallback(
     (column: number) => {
       if (column === 2) return centreOf(orb.current)
@@ -125,27 +111,16 @@ export function Dock({
     setBlob(columnCentre(open ? 2 : dockColumn(cur)), 'settle')
   }, [cur, open, setBlob, columnCentre])
 
-  // The disc is the marker, not the liquid: it stays centred on the active tab
-  // (the one whose icon is lit, including mid-drag) and only moves when that
-  // tab changes, on a short ease of its own.
-  const seated = useRef(false)
-  useEffect(() => {
-    const col = open ? 2 : dockColumn(liveActive ?? cur)
-    setDisc(columnCentre(col), seated.current)
-    seated.current = true
-  }, [cur, open, liveActive, setDisc, columnCentre])
-
   // First paint, rotation and the fonts landing: placed, not animated.
   useEffect(() => {
     const place = () => {
       setBlob(columnCentre(open ? 2 : dockColumn(cur)), 'instant')
-      setDisc(columnCentre(open ? 2 : dockColumn(cur)))
     }
     place()
     window.addEventListener('resize', place)
     document.fonts?.ready.then(place).catch(() => {})
     return () => window.removeEventListener('resize', place)
-  }, [setBlob, setDisc, columnCentre, open, cur])
+  }, [setBlob, columnCentre, open, cur])
 
   // The dock steps out of the way while you read down, and comes back up.
   useEffect(() => {
@@ -221,7 +196,6 @@ export function Dock({
     const path = SECTIONS[index].path
     if (path === pathname) {
       setBlob(columnCentre(dockColumn(index)), 'settle')
-      setDisc(columnCentre(dockColumn(index)), true)
       return
     }
     try {
@@ -251,22 +225,15 @@ export function Dock({
 
       <div className="dock-fade" data-hide={hidden} aria-hidden="true" />
 
-      <nav
-        className="dock"
-        data-hide={hidden}
-        data-sheet={open}
-        aria-label="Navigation principale"
-      >
-        <div className="dock-shape">
-          <span className="dock-plate" />
-          <span className="dock-blob no-anim" ref={blob} />
+      <nav className="dock" data-hide={hidden} data-sheet={open} aria-label="Navigation principale">
+        <div className="shape">
+          <span className="plate" />
+          <span className="blob no-anim" ref={blob} />
         </div>
-        <span className="dock-disc no-anim" ref={disc} />
 
         <button
           type="button"
-          className="dock-tab"
-          data-active={active(0)}
+          className={`tab${active(0) ? ' active' : ''}`}
           ref={(el) => {
             tabs.current[0] = el
           }}
@@ -275,16 +242,16 @@ export function Dock({
           aria-current={active(0) ? 'page' : undefined}
         >
           <svg viewBox="0 0 24 24">
-            <path className="dock-fill" d="M5 10.8L12 5l7 5.8v8.4a.8.8 0 01-.8.8H5.8a.8.8 0 01-.8-.8z" />
-            <path className="dock-draw" pathLength={1} d="M10 20v-5h4v5" />
+            <path className="fl" d="M4.5 10.6L12 4l7.5 6.6V19a1 1 0 01-1 1h-13a1 1 0 01-1-1z" />
+            <path d="M4.5 10.6L12 4l7.5 6.6V19a1 1 0 01-1 1h-13a1 1 0 01-1-1z" />
+            <path className="dr" pathLength={1} d="M10 20v-4.4a.8.8 0 01.8-.8h2.4a.8.8 0 01.8.8V20" />
           </svg>
-          <span className="dock-lbl">Accueil</span>
+          <span className="lbl">Accueil</span>
         </button>
 
         <button
           type="button"
-          className="dock-tab"
-          data-active={active(1)}
+          className={`tab${active(1) ? ' active' : ''}`}
           ref={(el) => {
             tabs.current[1] = el
           }}
@@ -293,20 +260,17 @@ export function Dock({
           aria-current={active(1) ? 'page' : undefined}
         >
           <svg viewBox="0 0 24 24">
-            <path
-              className="dock-fill"
-              d="M12 7C10.3 5.6 8 5.2 4.5 5.2V18c3.5 0 5.8.4 7.5 1.8 1.7-1.4 4-1.8 7.5-1.8V5.2C16 5.2 13.7 5.6 12 7zM12 7v12.8"
-            />
-            <path className="dock-draw" pathLength={1} d="M7 9.5h2.5" />
-            <path className="dock-draw d2" pathLength={1} d="M14.5 9.5H17" />
+            <rect className="fl" x="5" y="3.5" width="14" height="17" rx="2" />
+            <rect x="5" y="3.5" width="14" height="17" rx="2" />
+            <path className="dr" pathLength={1} d="M9 3.5v17" />
+            <path className="dr d2" pathLength={1} d="M12.5 8.5H16" />
           </svg>
-          <span className="dock-lbl">Le cours</span>
+          <span className="lbl">Le cours</span>
         </button>
 
         <button
           type="button"
-          className="dock-tab dock-center"
-          data-open={open}
+          className={`tab center${open ? ' open' : ''}`}
           ref={orb}
           onClick={() => (open ? onClose() : onOpen())}
           aria-label="Sommaire"
@@ -327,8 +291,7 @@ export function Dock({
 
         <button
           type="button"
-          className="dock-tab"
-          data-active={active(2)}
+          className={`tab${active(2) ? ' active' : ''}`}
           ref={(el) => {
             tabs.current[2] = el
           }}
@@ -337,17 +300,19 @@ export function Dock({
           aria-current={active(2) ? 'page' : undefined}
         >
           <svg viewBox="0 0 24 24">
-            <path className="dock-fill dock-pencil" d="M5 19l.8-3.6L16 5.2a2 2 0 012.8 2.8L8.6 18.2z" />
-            <path d="M14.5 6.8l2.8 2.8" />
-            <path d="M12.5 20h7" />
+            <g className="pencil">
+              <path className="fl" d="M15.2 4.8l4 4L8.8 19.2 4 20l.8-4.8z" />
+              <path d="M15.2 4.8l4 4L8.8 19.2 4 20l.8-4.8z" />
+              <path className="dr" pathLength={1} d="M13 7l4 4" />
+            </g>
+            <path d="M13 20.5h7" />
           </svg>
-          <span className="dock-lbl">Exercices</span>
+          <span className="lbl">Exercices</span>
         </button>
 
         <button
           type="button"
-          className="dock-tab"
-          data-active={active(3)}
+          className={`tab${active(3) ? ' active' : ''}`}
           ref={(el) => {
             tabs.current[3] = el
           }}
@@ -356,11 +321,12 @@ export function Dock({
           aria-current={active(3) ? 'page' : undefined}
         >
           <svg viewBox="0 0 24 24">
-            <rect className="dock-fill" x="5.5" y="5" width="13" height="15" rx="2.5" />
-            <path d="M9.5 5V3.8h5V5" />
-            <path className="dock-draw" pathLength={1} d="M9 13l2.3 2.3L15.3 11" />
+            <path className="fl" d="M7 3.5h7.6L19 7.9V19.5a1 1 0 01-1 1H7a1 1 0 01-1-1v-15a1 1 0 011-1z" />
+            <path d="M7 3.5h7.6L19 7.9V19.5a1 1 0 01-1 1H7a1 1 0 01-1-1v-15a1 1 0 011-1z" />
+            <path className="dr" pathLength={1} d="M14.6 3.5v4.4H19" />
+            <path className="dr d2" pathLength={1} d="M9.5 14.3l2 2 3.8-4" />
           </svg>
-          <span className="dock-lbl">Examens</span>
+          <span className="lbl">Examens</span>
         </button>
       </nav>
 

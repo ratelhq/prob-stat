@@ -20,8 +20,9 @@ function store(theme: Theme) {
   }
 }
 
-/** The sun that becomes a crescent, and the drop of new theme that spreads
-    from the switch across the page. */
+/** His switch, third file: a flat pill, clouds in the light, stars in the dark,
+    the sun and the moon swapping in the knob while it travels, and the new
+    theme spreading from the switch as a drop of colour. */
 export function ThemeSwitch() {
   const [theme, setTheme] = useState<Theme>(readTheme)
   const button = useRef<HTMLButtonElement>(null)
@@ -67,7 +68,7 @@ export function ThemeSwitch() {
     <button
       ref={button}
       type="button"
-      className="theme-switch"
+      className="sw"
       onClick={toggle}
       aria-label="Changer de thème"
       aria-pressed={theme === 'dark'}
@@ -94,6 +95,8 @@ export function ThemeSwitch() {
       <i className="sd" aria-hidden="true" />
       <i className="sd" aria-hidden="true" />
       <i className="sd" aria-hidden="true" />
+      <b className="cl c1" aria-hidden="true" />
+      <b className="cl c2" aria-hidden="true" />
     </button>
   )
 }

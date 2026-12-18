@@ -17,6 +17,9 @@
   --line: 222 222 222;
   /* His --edge: the line on every box, pill and button. Ink is for text. */
   --edge: 14 14 14;
+  /* His --idle and --rim, from the third navigation file. */
+  --idle: #8a8a8f;
+  --rim: #5c5c62;
   /* The one green of the site: his, for the level marks and the progress. */
   --green: 77 122 92;
   /* The brand is the tint and nothing else: his olive, used as a surface
@@ -56,6 +59,8 @@
   --ink-faint: 110 110 116;
   --line: 38 40 44;
   --edge: 68 70 77;
+  --idle: #8d8d94;
+  --rim: #9a9aa1;
   --brand-tint: 45 59 39;
   /* Same three steps on Nuit: plate = page + 13 (he lifts the plate in the
      dark), tint = plate + 15, muted = plate + 83. */
@@ -455,13 +460,8 @@
 
 /* --------------------------------------------------------------- switch */
 
-/* His .theme, from the exercises file: absolute at the top of the page, in the
-   flow, 4px below the content's first line and right 0 in the page's gutter,
-   so it scrolls away with the page and never sits over the text. */
 .theme-corner {
   position: absolute;
-  /* The content starts 24px from the top; the switch sits on that first line,
-     4px lower, and scrolls away with it. */
   top: 28px;
   left: 0;
   right: 0;
@@ -483,36 +483,145 @@
   }
 }
 
-.theme-switch {
-  pointer-events: auto;
-  width: 40px;
-  height: 40px;
-  margin-right: 0;
-  border: 0;
+/* His switch, third file: a flat pill. The light shows clouds, the dark shows
+   stars; the sun and the moon swap inside the knob, which travels on the same
+   curve, and the whole icon turns a full circle on the way. */
+.sw {
+  position: fixed;
+  z-index: 12;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  right: calc(max(0px, (100vw - 430px) / 2) + 24px);
+  width: 60px;
+  height: 34px;
   padding: 0;
-  background: none;
-  color: rgb(var(--ink));
-  display: grid;
-  place-items: center;
+  border: 0;
+  border-radius: 17px;
+  background: var(--d-tint);
+  color: var(--d-bg);
   cursor: pointer;
-  border-radius: 50%;
-  flex: none;
+  overflow: hidden;
 }
 
-.theme-switch svg {
+.cl {
+  position: absolute;
+  display: block;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--d-bg);
+  transition:
+    transform 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) 0.2s,
+    opacity 0.3s 0.2s;
+}
+
+.cl::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.c1 {
+  left: 36px;
+  top: 10px;
+  width: 18px;
+}
+
+.c2 {
+  left: 32px;
+  top: 21px;
+  width: 12px;
+}
+
+.c2::before {
+  width: 6px;
+  height: 6px;
+  left: 2px;
+  bottom: 3px;
+}
+
+[data-theme='dark'] .cl {
+  transform: translateX(26px);
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+.kn {
+  position: absolute;
+  top: 3px;
+  left: 3px;
   width: 26px;
   height: 26px;
-  overflow: visible;
+  border-radius: 50%;
+  background: var(--d-ink);
+  display: grid;
+  place-items: center;
   transition:
-    transform 0.8s cubic-bezier(0.3, 1.35, 0.5, 1),
+    transform 0.6s cubic-bezier(0.3, 1.45, 0.5, 1),
     scale 0.25s;
 }
 
-.theme-switch:active svg {
-  scale: 0.85;
+.sw:active .kn {
+  scale: 0.88;
 }
 
-[data-theme='dark'] .theme-switch svg {
+.sw svg {
+  width: 18px;
+  height: 18px;
+  overflow: visible;
+  transition: transform 0.8s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+[data-theme='dark'] .kn {
+  transform: translateX(26px);
+}
+
+.sd {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--d-muted);
+  opacity: 0;
+  transform: scale(0);
+  transition:
+    opacity 0.3s,
+    transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.sd:nth-of-type(1) {
+  left: 9px;
+  top: 10px;
+}
+
+.sd:nth-of-type(2) {
+  left: 15px;
+  top: 19px;
+}
+
+.sd:nth-of-type(3) {
+  left: 7px;
+  top: 22px;
+}
+
+[data-theme='dark'] .sd {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.25s;
+}
+
+[data-theme='dark'] .sd:nth-of-type(2) {
+  transition-delay: 0.33s;
+}
+
+[data-theme='dark'] .sd:nth-of-type(3) {
+  transition-delay: 0.41s;
+}
+
+[data-theme='dark'] .sw svg {
   transform: rotate(360deg);
 }
 
@@ -557,15 +666,19 @@
   opacity: 0;
 }
 
-.theme-switch:focus-visible {
-  outline: 2px solid rgb(var(--ink));
+.sw:focus-visible {
+  outline: 2px solid var(--d-ink);
   outline-offset: 3px;
 }
 
 /* ---------------------------------------------------------------- marks */
 
 /* ----------------------------------------------------------------- dock */
-
+/* His third file, ported as it is: the plate and the blob are one surface,
+   fused by the goo filter, and the shadow is the only edge. The tinted disc is
+   gone: the selected tab works by the icon filling with ink from the bottom,
+   the stroke turning to the plate colour, the pencil writing, the icon lifting
+   21px and the label fading in behind it. */
 .dock-defs {
   position: absolute;
   width: 0;
@@ -576,8 +689,8 @@
 .dock {
   position: fixed;
   left: 50%;
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   width: min(400px, calc(100% - 28px));
   height: 68px;
   display: grid;
@@ -591,7 +704,7 @@
   transform: translate(-50%, 170%);
 }
 
-.dock-shape {
+.shape {
   position: absolute;
   inset: 0;
   filter: url(#dock-goo) drop-shadow(0 12px 22px rgba(0, 0, 0, 0.13))
@@ -599,52 +712,29 @@
   pointer-events: none;
 }
 
-.dock-plate {
+.plate {
   position: absolute;
   inset: 0;
   background: var(--d-plate);
   border-radius: 26px;
 }
 
-/* Plate, blob and disc are one paper surface: same token, so the goo filter
-   fuses them into a single shape and only the shadow draws the edge. */
-.dock-blob {
+.blob {
   position: absolute;
   top: -17px;
   left: 0;
   width: 60px;
   height: 60px;
-  aspect-ratio: 1;
   border-radius: 50%;
   background: var(--d-plate);
   transition: transform 0.6s cubic-bezier(0.3, 1.45, 0.5, 1);
 }
 
-.dock-disc {
-  position: absolute;
-  top: -10px;
-  left: 0;
-  width: 46px;
-  height: 46px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: rgb(var(--brand-tint));
-  transition:
-    transform 0.6s cubic-bezier(0.3, 1.45, 0.5, 1),
-    opacity 0.3s;
-  pointer-events: none;
-}
-
-.dock-blob.no-anim,
-.dock-disc.no-anim {
+.blob.no-anim {
   transition: none;
 }
 
-.dock[data-sheet='true'] .dock-disc {
-  opacity: 0;
-}
-
-.dock-tab {
+.tab {
   position: relative;
   z-index: 1;
   background: none;
@@ -653,12 +743,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--d-muted);
+  color: var(--idle);
   cursor: pointer;
   transition: color 0.25s;
 }
 
-.dock-tab svg {
+.tab svg {
   width: 26px;
   height: 26px;
   fill: none;
@@ -670,11 +760,11 @@
   transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
-.dock-tab:active svg {
+.tab:active svg {
   transform: scale(0.88);
 }
 
-.dock-lbl {
+.lbl {
   position: absolute;
   bottom: 19px;
   font-family: theme(fontFamily.sans);
@@ -688,52 +778,57 @@
     transform 0.3s;
 }
 
-.dock-tab[data-active='true'] {
+.tab.active {
   color: var(--d-ink);
 }
 
-.dock-tab[data-active='true'] svg {
+.tab.active svg {
   transform: translateY(-21px);
 }
 
-.dock-tab[data-active='true']:active svg {
+.tab.active:active svg {
   transform: translateY(-21px) scale(0.9);
 }
 
-.dock-tab[data-active='true'] .dock-lbl {
+.tab.active .lbl {
   opacity: 1;
   transform: none;
   transition-delay: 0.12s;
 }
 
-.dock-tab:focus-visible {
+.tab:focus-visible {
   outline: 2px solid var(--d-ink);
   outline-offset: -6px;
   border-radius: 20px;
 }
 
-.dock-fill {
-  fill: none;
-  transition: fill 0.3s;
+.fl {
+  fill: var(--d-ink);
+  stroke: none;
+  clip-path: inset(100% -4px -4px -4px);
+  transition: clip-path 0.5s cubic-bezier(0.3, 1, 0.5, 1);
 }
 
-.dock-tab[data-active='true'] .dock-fill {
-  fill: var(--d-plate);
+.tab.active .fl {
+  clip-path: inset(-4px);
+  transition-delay: 0.18s;
 }
 
-.dock-draw {
+.dr {
+  transition: stroke 0.3s;
+}
+
+.tab.active .dr {
+  stroke: var(--d-plate);
   stroke-dasharray: 1;
+  animation: draw 0.45s 0.4s ease backwards;
 }
 
-.dock-tab[data-active='true'] .dock-draw {
-  animation: dock-draw 0.45s 0.2s ease backwards;
+.tab.active .dr.d2 {
+  animation-delay: 0.52s;
 }
 
-.dock-tab[data-active='true'] .dock-draw.d2 {
-  animation-delay: 0.32s;
-}
-
-@keyframes dock-draw {
+@keyframes draw {
   from {
     stroke-dashoffset: 1;
   }
@@ -742,13 +837,13 @@
   }
 }
 
-.dock-tab[data-active='true'] .dock-pencil {
+.tab.active .pencil {
   transform-box: fill-box;
   transform-origin: 0 100%;
-  animation: dock-write 0.6s 0.2s ease;
+  animation: write 0.6s 0.2s ease;
 }
 
-@keyframes dock-write {
+@keyframes write {
   0% {
     transform: rotate(0);
   }
@@ -763,13 +858,11 @@
   }
 }
 
-/* The middle orb: the sigma turns into a cross when the sommaire is open. */
+/* The centre: his orb, and the sigma turning into a cross when the sommaire
+   opens. */
 .orb {
   width: 46px;
   height: 46px;
-  aspect-ratio: 1;
-  flex: none;
-  box-sizing: border-box;
   border-radius: 50%;
   background: linear-gradient(160deg, var(--d-orb1), var(--d-orb2));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
@@ -779,39 +872,19 @@
   transition: transform 0.55s cubic-bezier(0.3, 1.5, 0.5, 1);
 }
 
-.orb svg {
-  width: 24px;
-  height: 24px;
-}
-
-.orb svg path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.dock-center:active .orb {
+.center:active .orb {
   transform: scale(0.9);
 }
 
-/* The orb rises with the blob when the sommaire opens, exactly as it does for
-   an active tab: the two circles then sit on the same centre. */
-.dock-center[data-open='true'] .orb {
-  transform: translateY(-21px);
-}
-
-.dock-center[data-open='true']:active .orb {
+.center.open:active .orb {
   transform: translateY(-21px) scale(0.9);
 }
 
-.dock-center[data-active='true'] .orb {
-  transform: translateY(-21px);
-}
-
-.dock-center[data-active='true']:active .orb {
-  transform: translateY(-21px) scale(0.9);
+.center .orb svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 2;
+  transition: none;
 }
 
 .sig,
@@ -830,13 +903,17 @@
   transform: scale(0.3) rotate(-90deg);
 }
 
-.dock-center[data-open='true'] .sig {
+.center.open .orb {
+  transform: translateY(-21px);
+}
+
+.open .sig {
   opacity: 0;
   transform: scale(0.3) rotate(90deg);
 }
 
-.dock-center[data-open='true'] .x1,
-.dock-center[data-open='true'] .x2 {
+.open .x1,
+.open .x2 {
   opacity: 1;
   transform: none;
 }
@@ -1866,205 +1943,161 @@
   transition: none;
 }
 
-/* ------------------------------------------- his floating switch, second file */
-/* The pill floats over the page; the content starts 76px down so it never
-   covers a line. The knob is the ink disc, the icon rides in it, and in the
-   dark three dots appear beside it. */
-.theme-switch {
-  position: fixed;
-  z-index: 12;
-  top: calc(12px + env(safe-area-inset-top, 0px));
-  right: calc(max(0px, (100vw - 430px) / 2) + 14px);
-  width: 60px;
-  height: 34px;
-  padding: 0;
-  border: 1px solid rgb(var(--tint));
-  border-radius: 17px;
-  /* No cast shadow: the depth comes from the plate's own edges. */
-  background: linear-gradient(to bottom, #ffffff, #f5f5f3);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(17, 17, 17, 0.07);
-  color: rgb(var(--ink));
-  cursor: pointer;
-}
-
-[data-theme='dark'] .theme-switch {
-  background: linear-gradient(to bottom, #242427, #1a1a1d);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.6);
-}
-
-.theme-switch .kn {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  /* The knob is the green: pale face with a deeper edge in the light, deep
-     face with a lighter edge in the dark. */
-  background: rgb(var(--brand-tint));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.75),
-    inset 0 -1px 0 rgba(45, 59, 39, 0.38);
-  color: rgb(var(--ink));
-  display: grid;
-  place-items: center;
-  transition:
-    transform 0.6s cubic-bezier(0.3, 1.45, 0.5, 1),
-    scale 0.25s;
-}
-
-[data-theme='dark'] .theme-switch .kn {
-  box-shadow:
-    inset 0 1px 0 rgba(176, 200, 152, 0.34),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.5);
-}
-
-.theme-switch:active .kn {
-  scale: 0.88;
-}
-
-.theme-switch .kn svg {
-  width: 18px;
-  height: 18px;
-  overflow: visible;
-  transition: transform 0.8s cubic-bezier(0.3, 1.35, 0.5, 1);
-}
-
-.theme-switch .sd {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: rgb(var(--ink-faint));
-  opacity: 0;
-  transform: scale(0);
-  transition:
-    opacity 0.3s,
-    transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-
-.theme-switch .sd:nth-of-type(1) {
-  left: 9px;
-  top: 10px;
-}
-
-.theme-switch .sd:nth-of-type(2) {
-  left: 15px;
-  top: 19px;
-}
-
-.theme-switch .sd:nth-of-type(3) {
-  left: 7px;
-  top: 22px;
-}
-
-[data-theme='dark'] .theme-switch .kn {
-  transform: translateX(26px);
-}
-
-[data-theme='dark'] .theme-switch .sd {
-  opacity: 1;
-  transform: none;
-  transition-delay: 0.25s;
-}
-
-[data-theme='dark'] .theme-switch .sd:nth-of-type(2) {
-  transition-delay: 0.33s;
-}
-
-[data-theme='dark'] .theme-switch .sd:nth-of-type(3) {
-  transition-delay: 0.41s;
-}
-
-/* ------------------------------------------- previous and next, his cards */
+/* ------------------------------------------- previous and next, his pills */
+/* His shape: a centred row, a soft pill on the left, an ink pill on the right,
+   the dots between them. No rule, no container. */
 .pn {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  margin-top: 44px;
-  border-top: 1px solid rgb(var(--tint));
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
 }
 
-/* The row closes the page, so it owns the only space between the content and
-   its rule: the last block on the page gives up its own bottom padding, and
-   nothing pushes the row down to fill the viewport. */
-.swipe-screen > .mx-auto > :last-child {
-  padding-bottom: 0;
-  margin-bottom: 0;
+.pl {
+  display: grid;
+  /* minmax(0,…): a long section title shrinks and cuts with an ellipsis
+     instead of pushing the dots out of the row. */
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.pn.in .pl {
+  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 }
 
 .pc {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 18px 0 4px;
-  background: none;
-  border: 0;
-  color: rgb(var(--ink));
-  font-family: theme(fontFamily.serif);
-  text-align: left;
-  cursor: pointer;
-}
-
-.pc small {
-  font-family: theme(fontFamily.sans);
-  font-weight: 600;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: rgb(var(--ink-soft));
-}
-
-.pc .row {
-  display: flex;
   align-items: center;
-  gap: 10px;
-}
-
-.pc b {
+  gap: 6px;
+  height: 46px;
+  min-width: 0;
+  /* His pills are sized by their label; ours can be longer than the column,
+     so the pill never grows past it and the label cuts with an ellipsis. */
+  max-width: 100%;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 23px;
+  font-family: theme(fontFamily.serif);
   font-weight: 500;
-  font-size: 17px;
-  line-height: 1.25;
-  transition: opacity 0.2s;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
-.pc svg {
+/* Ours are section titles, not tab names: one line, cut with an ellipsis. */
+.pc b {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.pv {
+  justify-self: start;
+  background: var(--d-soft);
+  color: var(--d-ink);
+  padding-left: 12px;
+}
+
+.nx {
+  justify-self: end;
+  background: var(--d-ink);
+  color: var(--d-bg);
+  padding-right: 12px;
+}
+
+.ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.ic svg {
   width: 18px;
   height: 18px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.8;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 
-.pc:active b {
-  opacity: 0.5;
-}
-
-.pc:focus-visible {
-  outline: 2px solid rgb(var(--ink));
-  outline-offset: 2px;
-  border-radius: 8px;
-}
-
-.nx {
-  grid-column: 2;
-  align-items: flex-end;
-  text-align: right;
+.pc:active {
+  transform: scale(0.95);
 }
 
 .nx:active svg {
-  transform: translateX(7px);
+  transform: translateX(4px);
 }
 
 .pv:active svg {
-  transform: translateX(-7px);
+  transform: translateX(-4px);
+}
+
+.pc:focus-visible,
+.dots button:focus-visible {
+  outline: 2px solid var(--d-ink);
+  outline-offset: 2px;
+  border-radius: 18px;
+}
+
+.dots {
+  display: flex;
+}
+
+.dots button {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 36px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--d-muted);
+  opacity: 0.55;
+}
+
+.dots .on i {
+  width: 14px;
+  background: var(--d-ink);
+  opacity: 1;
+}
+
+.pn.in .dots .on i {
+  animation: grow 0.6s 0.12s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+
+@keyframes grow {
+  from {
+    width: 5px;
+  }
+}
+
+/* The row closes the page, so it owns the only space between the content and
+   its foot: the last block gives up its own bottom padding. */
+.swipe-screen > .mx-auto > :last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
 }
 
 /* ------------------------------------------- the histogram tightens */
