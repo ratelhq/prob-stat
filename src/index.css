@@ -212,3 +212,14 @@
 .tabbar {
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
+
+/* The page must end clear of the bottom tab bar, home indicator included. */
+.page-foot {
+  padding-bottom: 2rem;
+}
+
+@media (max-width: 767px) {
+  .page-foot {
+    padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+  }
+}

@@ -103,7 +103,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <main className="flex-1 pb-20 md:pb-0">{children}</main>
 
       <footer className="mt-20 border-b border-line md:border-b-0">
-        <div className="mx-auto flex w-full max-w-page flex-col gap-2 px-5 py-8 pb-24 text-[0.78rem] text-faint md:flex-row md:items-baseline md:justify-between md:px-8 md:pb-8">
+        <div className="page-foot mx-auto flex w-full max-w-page flex-col gap-2 px-5 pt-8 text-[0.78rem] text-faint md:flex-row md:items-baseline md:justify-between md:px-8">
           <p className="m-0">
             Contenu tiré du cours, des séries de TD et des sujets d’examen du module de Probabilités et statistique.
           </p>
