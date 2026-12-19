@@ -4484,25 +4484,21 @@
 }
 
 /* ------------------------------------------------------ the desktop layout */
-/* A computer is not a big phone. From 1024 px: a 1120 px grid for the lists and
-   1200 px for the reading pages, a floating header the width of the grid, rows
-   that read across, cards two by two, and the type taking the step up the room
-   allows. The phone keeps every rule it had: nothing here applies below
-   1024 px. */
+/* A computer is not a big phone. From 1024 px: one 1200 px grid for every
+   screen, so the text starts on the same left edge everywhere; the header out
+   of the way; the chapters as rows that read across; the reading page split
+   into an article and a column that follows the reader; the exercises and the
+   sujets two by two. The type takes a measured step up, not the phone's sizes
+   with more air around them. Nothing here applies below 1024 px. */
 @media (min-width: 1024px) {
-  /* ---- the frame */
+  /* ---- one grid, one left edge, on every screen */
   .accueil,
-  .home {
-    width: 100%;
-    max-width: 1120px;
-    margin-inline: auto;
-    padding: 16px 56px 72px;
-  }
-
+  .home,
   .max-w-page.max-w-page {
     width: 100%;
     max-width: 1200px;
-    padding: 16px 56px 72px;
+    margin-inline: auto;
+    padding: 20px 56px 72px;
   }
 
   /* ---- no bar on a computer. The page's own first line stays in the flow, in
@@ -4512,12 +4508,12 @@
   .sh {
     position: static;
     height: auto;
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     padding: 0;
     border: 0;
     background: none;
     box-shadow: none;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
     color: var(--d-muted);
   }
@@ -4530,52 +4526,55 @@
     display: none;
   }
 
-  /* ---- the words take the step up */
+  /* ---- the words, one step up from the phone and no more */
   .a-title-page {
-    font-size: 34px;
-    margin-bottom: 12px;
+    font-size: 27px;
+    line-height: 1.18;
+    letter-spacing: -0.022em;
+    margin-bottom: 10px;
   }
 
   .a-sub {
-    font-size: 17px;
-    max-width: 68ch;
-    margin-bottom: 32px;
+    font-size: 15.5px;
+    line-height: 1.6;
+    max-width: 62ch;
+    margin-bottom: 26px;
   }
 
   .a-num {
-    font-size: 56px;
+    font-size: 42px;
   }
 
   .a-title {
-    font-size: 27px;
+    font-size: 21px;
   }
 
   .a-sectitle {
-    font-size: 22px;
-  }
-
-  .a-covers {
-    font-size: 16px;
+    font-size: 18px;
   }
 
   .a-secnum {
-    font-size: 26px;
+    font-size: 21px;
+  }
+
+  .a-covers {
+    font-size: 14.5px;
   }
 
   .home .num {
-    font-size: 48px;
+    font-size: 38px;
   }
 
   .home .title {
-    font-size: 27px;
+    font-size: 21px;
   }
 
   /* ---- a chapter row reads across: the number, the title, then the count and
      the state at the far end of the row */
   .a-row {
-    grid-template-columns: 104px 1fr;
+    grid-template-columns: 84px 1fr;
     align-items: center;
-    padding: 30px 0;
+    padding: 22px 0;
   }
 
   .a-row .a-foot {
@@ -4583,13 +4582,13 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 32px;
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   .home .row {
-    grid-template-columns: 96px 1fr 18px;
+    grid-template-columns: 76px 1fr 18px;
     align-items: center;
-    padding: 30px 0;
+    padding: 22px 0;
   }
 
   .home .row .foot {
@@ -4604,7 +4603,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
-    margin-top: 34px;
+    margin-top: 30px;
   }
 
   .yh {
@@ -4614,11 +4613,11 @@
 
   .xc {
     margin-bottom: 0;
-    padding: 22px 24px 22px 22px;
+    padding: 20px 22px 20px 20px;
   }
 
   .xsm {
-    padding: 24px 28px;
+    padding: 22px 26px;
   }
 
   /* ---- the exercises, two by two; an open one takes the whole width so its
@@ -4634,33 +4633,64 @@
     grid-column: 1 / -1;
   }
 
-  /* ---- the reading page: 720 px of article, a 216 px column beside it that
-     follows the reader */
+  /* ---- the reading page: the article at a comfortable measure, and a column
+     beside it that follows the reader. Its rule starts on the same line as the
+     title, so the two columns open together. */
   .max-w-page [class~='lg:grid'] {
     grid-template-columns: minmax(0, 1fr) 216px;
     gap: 64px;
   }
 
   .course {
-    max-width: 45rem;
-    font-size: 18px;
-    line-height: 1.72;
+    max-width: 43rem;
+    font-size: 16.5px;
+    line-height: 1.7;
   }
 
   .course h2 {
-    font-size: 26px;
+    font-size: 20px;
+    letter-spacing: -0.015em;
   }
 
   .course h3 {
-    font-size: 20px;
+    font-size: 17px;
   }
 
   .course .formula-body > .katex-display > .katex {
-    font-size: 1.15em;
+    font-size: 1.06em;
+  }
+
+  /* The reading page's own head takes the article's measure, and its title the
+     same size as every other page title: one line, not two. */
+  .max-w-page header.max-w-prose {
+    max-width: 43rem;
+  }
+
+  .max-w-page .page-title {
+    font-size: 27px;
+    line-height: 1.18;
+    letter-spacing: -0.022em;
+  }
+
+  .max-w-page .page-sub {
+    font-size: 15.5px;
+    line-height: 1.6;
+    max-width: 60ch;
   }
 
   .max-w-page aside nav {
+    margin-top: 0;
+    padding-top: 0;
     position: sticky;
-    top: 96px;
+    top: 24px;
+  }
+
+  .max-w-page aside .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .max-w-page aside a {
+    font-size: 12.5px;
   }
 }
