@@ -166,6 +166,7 @@ export function Exercices() {
   return (
     <main className="accueil a-page ex-page">
       <ScreenHeader>Exercices</ScreenHeader>
+      <h1 className="vh">Exercices</h1>
 
       <div className="ex-stats">
         <div>

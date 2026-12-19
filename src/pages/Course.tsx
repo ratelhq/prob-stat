@@ -10,6 +10,7 @@ export function Course() {
   return (
     <main className="accueil">
       <ScreenHeader>Le cours</ScreenHeader>
+      <h1 className="vh">Le cours</h1>
 
       <ol className="a-list">
         {chapters.map((chapter, i) => {
