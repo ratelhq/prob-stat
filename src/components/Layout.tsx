@@ -117,7 +117,7 @@ export function Layout() {
       {/* Every screen carries its own sticky header with the switch in it;
           only the not-found page has none, so it keeps the floating one. */}
       {known(pathname) ? null : <ThemeSwitch />}
-      {known(pathname) ? page : <main>{page}</main>}
+      {known(pathname) ? <div className="pg">{page}</div> : <main>{page}</main>}
       <Dock open={sheet} onOpen={() => setSheet(true)} onClose={() => setSheet(false)} />
     </div>
   )

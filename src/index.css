@@ -4741,3 +4741,17 @@
     font-size: 12.5px;
   }
 }
+
+
+/* The page's last card has to clear the dock: room under every page while the
+   dock sits at the foot of the phone. */
+@media (max-width: 1023px) {
+  .pg {
+    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* An anchor never lands under the sticky header. */
+[id] {
+  scroll-margin-top: 84px;
+}
