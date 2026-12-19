@@ -4537,17 +4537,20 @@
      small grey: the site name on Accueil, the breadcrumb on a chapter. No
      plate, no border, no shadow, nothing stuck to the top edge. The switch
      lives in the rail, so the one in here is not drawn. */
+  /* The bar stays a bar on a desktop: same height, same hairline, same
+     stickiness as on the phone. */
   .sh {
-    position: static;
-    height: auto;
-    margin: 0 0 20px;
-    padding: 0;
-    border: 0;
-    background: none;
+    position: sticky;
+    top: 0;
+    height: 56px;
+    margin: 0;
+    padding: 0 32px;
+    border-bottom: 1px solid var(--d-line);
+    background: var(--d-bg);
     box-shadow: none;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--d-muted);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--d-ink);
   }
 
   .sh h1 {
@@ -4783,4 +4786,66 @@
 }
 .sh-nav a:hover {
   color: rgb(var(--ink));
+}
+
+/* The Accueil's bar sits directly in the shell, so it carries its own padding
+   instead of the negative margins the inner pages use. */
+.sh--home {
+  margin: 0;
+  padding-left: 22px;
+  padding-right: 22px;
+}
+@media (min-width: 1024px) {
+  .sh--home {
+    padding-left: 56px;
+    padding-right: 56px;
+  }
+  /* One switch, in the bar, on every page. */
+  .rail-theme {
+    display: none;
+  }
+}
+
+/* The one bar: full width in the shell, its content on the page gutter, and
+   the page's own line portalled into the slot beside the switch. */
+.sh {
+  width: 100%;
+  margin: 0;
+  padding: 0 22px;
+  gap: 10px;
+}
+.sh-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sh-name {
+  font: 700 15px/1 inherit;
+  letter-spacing: -0.01em;
+  color: rgb(var(--ink));
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sh .sw {
+  display: flex;
+  margin-left: auto;
+}
+@media (min-width: 1024px) {
+  .sh {
+    height: 56px;
+    padding: 0 56px;
+  }
+}
+
+/* With the sheet open the dock goes under the backdrop: nothing of the page
+   stays visible or tappable behind it. */
+body.hm-locked .dock {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
 }

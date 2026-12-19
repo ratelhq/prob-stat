@@ -117,7 +117,19 @@ export function Layout() {
       {/* Every screen carries its own sticky header with the switch in it;
           only the not-found page has none, so it keeps the floating one. */}
       {known(pathname) ? null : <ThemeSwitch />}
-      {known(pathname) ? <div className="pg">{page}</div> : <main>{page}</main>}
+      {known(pathname) ? (
+        <>
+          {/* One bar for the whole site, owned here so no page can inset it
+              or carry one of its own. */}
+          <header className="sh">
+            <div id="sh-slot" className="sh-slot" />
+            <ThemeSwitch />
+          </header>
+          <div className="pg">{page}</div>
+        </>
+      ) : (
+        <main>{page}</main>
+      )}
       <Dock open={sheet} onOpen={() => setSheet(true)} onClose={() => setSheet(false)} />
     </div>
   )

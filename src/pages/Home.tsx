@@ -168,13 +168,8 @@ export function Home() {
 
   return (
     <>
-      <ScreenHeader>
-        <nav className="sh-nav" aria-label="Le site">
-          <Link to="/">Statistique Inférentielle</Link>
-          <Link to="/cours">Cours</Link>
-          <Link to="/exercices">Exercices</Link>
-          <Link to="/examens">Examens</Link>
-        </nav>
+      <ScreenHeader bare>
+        <b className="sh-name">Statistique Inférentielle</b>
       </ScreenHeader>
       <div className={`hm${panel !== null ? ' hopen' : ''}`}>
       <section className="hero">
