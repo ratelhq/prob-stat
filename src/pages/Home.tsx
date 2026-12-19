@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { chapters } from '../data/course'
-import { homeExercises } from '../data/homeExercises'
+import { homeExercises, sectionExerciseCounts } from '../data/homeExercises'
 import { papers } from '../data/examPapers'
 import { readList } from '../lib/progress'
 import '../home.css'
@@ -144,7 +144,8 @@ export function Home() {
     })
   }
 
-  const countFor = (num: string) => homeExercises.filter((e) => e.section === num).length
+  const countFor = (num: string) =>
+    sectionExerciseCounts[num] ?? homeExercises.filter((e) => e.section === num).length
   const chapterDone = (n: number) => chapters.find((c) => c.n === n)?.sections.filter((s) => read.has(s.num)).length ?? 0
   const pct = (n: number) => {
     const c = chapters.find((x) => x.n === n)

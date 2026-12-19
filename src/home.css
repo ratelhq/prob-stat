@@ -675,12 +675,27 @@ html[data-theme='dark'] .hm .tm .mn {
 .hm .end {
   height: 80px;
 }
+/* his phone order: title, description, the figure, the facts, then the button */
+.hm .figure {
+  order: 2;
+}
+.hm .facts {
+  order: 3;
+}
+.hm .go {
+  order: 4;
+}
 
 /* ================= his desktop layout, from 900px ================= */
 @media (min-width: 900px) {
   .hm {
     --p: 56px;
     font-size: 15.5px;
+  }
+  .hm .figure,
+  .hm .facts,
+  .hm .go {
+    order: 0;
   }
   .hm .mo {
     display: none;

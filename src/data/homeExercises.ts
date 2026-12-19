@@ -10,6 +10,19 @@ export type HomeExercise = {
   title: string
 }
 
+/** How many exercises each section's own page holds, as that page states it.
+ *  Section 1.1 carries the three urn questions; section 1.6 carries those same
+ *  three plus the nine end-of-chapter exercises, so the chapter's twelve
+ *  exercises appear on both pages. Every other section holds its own only. */
+export const sectionExerciseCounts: Record<string, number> = {
+  '1.1': 3,
+  '1.6': 12,
+  '2.4': 4,
+  '3.3': 7,
+  '4.6': 8,
+  '4.7': 8,
+}
+
 export const homeExercises: HomeExercise[] = [
   { n: 1, chapter: 1, section: '1.1', level: 'Facile', title: 'Combien de tirages différents peut‑on obtenir ?' },
   { n: 2, chapter: 1, section: '1.1', level: 'Moyen', title: 'Combien de tirages avec exactement deux rouges ?' },
