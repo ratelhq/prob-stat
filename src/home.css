@@ -1015,3 +1015,92 @@ html[data-theme='dark'] .hm .tm .mn {
     cursor: pointer;
   }
 }
+
+/* ---- collapsed groups: exercises by difficulty, exams by year */
+.hm .gh {
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hm .ghr {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 0.72rem 'IBM Plex Mono', monospace;
+  color: var(--mute);
+}
+.hm .car {
+  transition: transform 0.2s;
+}
+.hm .gp.on .car,
+.hm .exgrp.on .car {
+  transform: rotate(180deg);
+}
+.hm .gp {
+  border-top: 1px solid var(--line);
+  padding: 12px 0 0;
+  margin-top: 12px;
+}
+.hm .gp .gh {
+  padding-bottom: 10px;
+}
+.hm .xr .arr {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+}
+.hm .xr .solvedtag {
+  flex: none;
+  font: 600 0.62rem 'IBM Plex Mono', monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--mute);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+.hm .xr.solved .t {
+  color: var(--mute);
+}
+.hm .exg {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 0 var(--p);
+}
+.hm .exgrp {
+  border-top: 1px solid var(--line);
+  padding: 12px 0 0;
+}
+.hm .exgrp + .exgrp {
+  margin-top: 12px;
+}
+.hm .exgrp .gh {
+  padding-bottom: 10px;
+}
+.hm .exgrp .gh b {
+  font: 600 0.95rem 'IBM Plex Mono', monospace;
+}
+.hm .exg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0 6px;
+}
+.hm .exg-list .card {
+  margin: 0 6px 6px 0;
+}

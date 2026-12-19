@@ -704,9 +704,14 @@
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  /* anchored to the real bottom edge: the air under it is padding, so a
+     browser whose innerHeight grows (a phone's URL bar collapsing) can never
+     push the dock off the screen */
+  bottom: 0;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   width: min(400px, calc(100% - 28px));
-  height: 68px;
+  height: calc(68px + 14px + env(safe-area-inset-bottom, 0px));
+  align-items: start;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   z-index: 30;
@@ -4754,4 +4759,28 @@
 /* An anchor never lands under the sticky header. */
 [id] {
   scroll-margin-top: 84px;
+}
+
+/* The Accueil's bar carries the site name and the three destinations, in the
+   same bar the inner pages use. */
+.sh-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sh-nav a {
+  color: var(--d-meta);
+  text-decoration: none;
+  font: inherit;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+.sh-nav a:first-child {
+  color: rgb(var(--ink));
+}
+.sh-nav a:hover {
+  color: rgb(var(--ink));
 }

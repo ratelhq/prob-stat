@@ -4,6 +4,7 @@ import { chapters } from '../data/course'
 import { homeExercises, sectionExerciseCounts } from '../data/homeExercises'
 import { papers } from '../data/examPapers'
 import { readList } from '../lib/progress'
+import { ScreenHeader } from '../components/ScreenHeader'
 import '../home.css'
 
 /* The Accueil, built from his own file: the hero with its figure, the four
@@ -20,11 +21,6 @@ const SHORT: Record<number, string> = {
 }
 
 const DONE_KEY = 'exo-v1'
-const tick = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round">
-    <path d="M4 12l5 5L20 6" />
-  </svg>
-)
 
 const readDone = (): Set<number> => {
   try {
@@ -35,16 +31,6 @@ const readDone = (): Set<number> => {
   }
 }
 
-const writeDone = (set: Set<number>) => {
-  try {
-    const raw = JSON.parse(localStorage.getItem(DONE_KEY) ?? '{}')
-    const done: Record<string, boolean> = {}
-    set.forEach((n) => (done[String(n)] = true))
-    localStorage.setItem(DONE_KEY, JSON.stringify({ ...raw, done }))
-  } catch {
-    /* private mode: the ticks simply do not persist */
-  }
-}
 
 const S = {
   fill: 'none',
@@ -107,8 +93,13 @@ const ILL = [
 
 export function Home() {
   const [panel, setPanel] = useState<number | null>(null)
+  const bd = useRef<HTMLDivElement>(null)
+  const drag = useRef<{ y: number; t: number; dy: number } | null>(null)
+  const dragged = useRef(false)
+  const [openG, setOpenG] = useState<Record<string, boolean>>({})
+  const [openY, setOpenY] = useState<Record<string, boolean>>({})
   const [tab, setTab] = useState(1)
-  const [done, setDone] = useState<Set<number>>(readDone)
+  const [done] = useState<Set<number>>(readDone)
   const read = useMemo(() => new Set(readList()), [])
   const sheet = useRef<HTMLDivElement>(null)
 
@@ -125,24 +116,37 @@ export function Home() {
     return () => document.body.classList.remove('hm-locked')
   }, [panel])
 
-  const toggleTheme = () => {
-    const root = document.documentElement
-    const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
-    root.dataset.theme = next
-    try {
-      localStorage.setItem('ps-theme', next)
-    } catch {
-      /* private mode */
-    }
-  }
 
-  const toggleDone = (n: number) => {
-    setDone((prev) => {
-      const next = new Set(prev)
-      next.has(n) ? next.delete(n) : next.add(n)
-      writeDone(next)
-      return next
-    })
+  
+
+  /* The sheet follows the finger down from the handle and from its header, and
+     closes when it is dragged past a third of its height or flicked; anything
+     shorter springs back, so a small accidental drag never closes it. */
+  const sheetDown = (e: React.PointerEvent) => {
+    drag.current = { y: e.clientY, t: performance.now(), dy: 0 }
+    dragged.current = false
+    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
+    if (sheet.current) sheet.current.style.transition = 'none'
+  }
+  const sheetMove = (e: React.PointerEvent) => {
+    const d = drag.current
+    if (!d || !sheet.current) return
+    d.dy = Math.max(0, e.clientY - d.y)
+    if (d.dy > 4) dragged.current = true
+    sheet.current.style.transform = `translateY(${d.dy}px)`
+    if (bd.current) bd.current.style.opacity = String(Math.max(0, 1 - d.dy / 320))
+  }
+  const sheetUp = () => {
+    const d = drag.current
+    const el = sheet.current
+    drag.current = null
+    if (!d || !el) return
+    const ms = Math.max(1, performance.now() - d.t)
+    const speed = d.dy / ms
+    el.style.transition = ''
+    el.style.transform = ''
+    if (bd.current) bd.current.style.opacity = ''
+    if (d.dy > el.offsetHeight * 0.3 || (d.dy > 36 && speed > 0.5)) setPanel(null)
   }
 
   const countFor = (num: string) =>
@@ -163,20 +167,18 @@ export function Home() {
   const worked = list.filter((e) => done.has(e.n)).length
 
   return (
-    <div className={`hm${panel !== null ? ' hopen' : ''}`}>
+    <>
+      <ScreenHeader>
+        <nav className="sh-nav" aria-label="Le site">
+          <Link to="/">Statistique Inférentielle</Link>
+          <Link to="/cours">Cours</Link>
+          <Link to="/exercices">Exercices</Link>
+          <Link to="/examens">Examens</Link>
+        </nav>
+      </ScreenHeader>
+      <div className={`hm${panel !== null ? ' hopen' : ''}`}>
       <section className="hero">
-        <div className="t0">
-          <span className="kick">COURS · EXERCICES · EXAMENS</span>
-          <button className="tm" onClick={toggleTheme} aria-label="Changer de thème">
-            <svg className="sn" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round">
-              <circle cx="12" cy="12" r="4" />
-              <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
-            </svg>
-            <svg className="mn" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20 14.5A8.5 8.5 0 119.5 4 7 7 0 0020 14.5z" />
-            </svg>
-          </button>
-        </div>
+
         <h1>
           <span>Statistique Inférentielle</span>
         </h1>
@@ -282,8 +284,8 @@ export function Home() {
         <div className="sec" id="exsec">
           <h2>Les exercices</h2>
           <p className="hint">
-            39 exercices rangés par chapitre, puis par difficulté. Touchez un exercice pour le cocher quand
-            vous l’avez travaillé.
+            39 exercices rangés par chapitre, puis par difficulté. Ouvrez une difficulté, touchez un exercice pour
+            l’ouvrir.
           </p>
           <div className="chips">
             {chapters.map((c) => (
@@ -315,9 +317,15 @@ export function Home() {
                   {levels.map(([label, lvl]) => {
                     const rows = list.filter((e) => (e.level === 'Facile' ? 1 : e.level === 'Moyen' ? 2 : 3) === lvl)
                     if (!rows.length) return null
+                    const key = `${tab}-${label}`
+                    const open = !!openG[key]
                     return (
-                      <div className="gp" key={label}>
-                        <div className="gh">
+                      <div className={`gp${open ? ' on' : ''}`} key={label}>
+                        <button
+                          className="gh"
+                          onClick={() => setOpenG((g) => ({ ...g, [key]: !g[key] }))}
+                          aria-expanded={open}
+                        >
                           <span>
                             <span className="lvl">
                               {[1, 2, 3].map((q) => (
@@ -326,27 +334,29 @@ export function Home() {
                             </span>
                             <b>{label}</b>
                           </span>
-                          <span>{rows.length}</span>
-                        </div>
-                        {rows.map((e) => (
-                          <div
-                            className={`xr${done.has(e.n) ? ' d' : ''}`}
-                            key={e.n}
-                            onClick={() => toggleDone(e.n)}
-                            role="button"
-                            tabIndex={0}
-                            onKeyDown={(ev) => {
-                              if (ev.key === 'Enter' || ev.key === ' ') {
-                                ev.preventDefault()
-                                toggleDone(e.n)
-                              }
-                            }}
-                          >
-                            <span className="n">{String(e.n).padStart(2, '0')}</span>
-                            <span className="t">{e.title}</span>
-                            <span className="ckc">{tick}</span>
-                          </div>
-                        ))}
+                          <span className="ghr">
+                            {rows.length}
+                            <svg className="car" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M6 9l6 6 6-6" />
+                            </svg>
+                          </span>
+                        </button>
+                        {open &&
+                          rows.map((e) => {
+                            const [c, i] = e.section.split('.')
+                            return (
+                              <Link className={`xr${done.has(e.n) ? ' solved' : ''}`} key={e.n} to={`/chapitre/${c}/${c}-${i}`}>
+                                <span className="n">{String(e.n).padStart(2, '0')}</span>
+                                <span className="t">{e.title}</span>
+                                {done.has(e.n) && <span className="solvedtag">Fait</span>}
+                                <span className="arr" aria-hidden="true">
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M5 12h13M13 6l6 6-6 6" />
+                                  </svg>
+                                </span>
+                              </Link>
+                            )
+                          })}
                       </div>
                     )
                   })}
@@ -358,65 +368,98 @@ export function Home() {
 
         <div className="sec">
           <h2>Les examens</h2>
-          <p className="hint">Cinq sujets corrigés. La barre montre le barème de chaque exercice.</p>
-          <div className="rail" id="em">
-            {papers.map((p) => {
-              const pts = p.exercises.map((e) => Number(/\((\d+)\s*pts/.exec(e.title)?.[1] ?? 0))
-              const total = Number(p.total.split(' ')[0])
+          <p className="hint">Cinq sujets corrigés, rangés par année. La barre montre le barème de chaque exercice.</p>
+          <div className="exg" id="em">
+            {['2018-2019', '2017-2018', '2016-2017'].map((year) => {
+              const ps = papers.filter((p) => p.year === year)
+              const open = !!openY[year]
               return (
-                <Link className="card" key={`${p.year}-${p.session}`} to="/examens">
-                  <div className="face">
-                    <div className="hxh">
-                      <span className="kick">{p.year}</span>
-                      <span className={`pill${p.session === 'Normale' ? '' : ' r'}`}>{p.session}</span>
+                <div className={`exgrp${open ? ' on' : ''}`} key={year}>
+                  <button className="gh" onClick={() => setOpenY((g) => ({ ...g, [year]: !g[year] }))} aria-expanded={open}>
+                    <span>
+                      <b>{year}</b>
+                    </span>
+                    <span className="ghr">
+                      {ps.length} sujet{ps.length > 1 ? 's' : ''}
+                      <svg className="car" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    </span>
+                  </button>
+                  {open && (
+                    <div className="exg-list">
+                      {ps.map((p) => {
+                        const pts = p.exercises.map((e) => Number(/(\d+)\s*pts/.exec(e.title)?.[1] ?? 0))
+                        const total = Number(p.total.split(' ')[0])
+                        return (
+                          <Link className="card" key={`${p.year}-${p.session}`} to="/examens">
+                            <div className="face">
+                              <div className="hxh">
+                                <span className="kick">{p.year}</span>
+                                <span className={`pill${p.session === 'Normale' ? '' : ' r'}`}>{p.session}</span>
+                              </div>
+                              <div className="tot">
+                                {total}
+                                <small>points</small>
+                              </div>
+                              <div className="sg">
+                                {pts.map((n, i) => (
+                                  <div key={i} style={{ flex: n }}>
+                                    <b>{n}</b>
+                                    <i />
+                                    <span>Ex {i + 1}</span>
+                                  </div>
+                                ))}
+                              </div>
+                              <div className="hxf">
+                                <span>
+                                  {pts.length} exercice{pts.length > 1 ? 's' : ''}
+                                </span>
+                                <span className="arr" aria-hidden="true">
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M5 12h13M13 6l6 6-6 6" />
+                                  </svg>
+                                </span>
+                              </div>
+                            </div>
+                          </Link>
+                        )
+                      })}
                     </div>
-                    <div className="tot">
-                      {total}
-                      <small>points</small>
-                    </div>
-                    <div className="sg">
-                      {pts.map((n, i) => (
-                        <div key={i} style={{ flex: n }}>
-                          <b>{n}</b>
-                          <i />
-                          <span>Ex {i + 1}</span>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="hxf">
-                      <span>
-                        {pts.length} exercice{pts.length > 1 ? 's' : ''}
-                      </span>
-                      <span>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M4 12l5 5L20 6" />
-                        </svg>
-                        Corrigé
-                      </span>
-                    </div>
-                  </div>
-                </Link>
+                  )}
+                </div>
               )
             })}
           </div>
-          <div className="hdots" id="d2">
-            {papers.map((p) => (
-              <i key={`${p.year}-${p.session}`} className={p === papers[0] ? 'on' : undefined} />
-            ))}
-          </div>
+          
         </div>
       </div>
 
       <div className="end" />
 
-      <div className="bd" onClick={() => setPanel(null)} />
+      <div className="bd" ref={bd} onClick={() => setPanel(null)} />
       <div className="sht" ref={sheet}>
-        <div className="grip" onClick={() => setPanel(null)}>
+        <div
+          className="grip"
+          onClick={() => {
+            if (!dragged.current) setPanel(null)
+            dragged.current = false
+          }}
+          onPointerDown={sheetDown}
+          onPointerMove={sheetMove}
+          onPointerUp={sheetUp}
+          onPointerCancel={sheetUp}
+        >
           <i />
         </div>
         {panel !== null && (
           <>
-            <header>
+            <header
+              onPointerDown={sheetDown}
+              onPointerMove={sheetMove}
+              onPointerUp={sheetUp}
+              onPointerCancel={sheetUp}
+            >
               <button className="xb" onClick={() => setPanel(null)} aria-label="Fermer">
                 ✕
               </button>
@@ -451,5 +494,6 @@ export function Home() {
         )}
       </div>
     </div>
+    </>
   )
 }

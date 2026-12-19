@@ -65,8 +65,6 @@ export function Layout() {
 
   /* The Accueil is his own page now: full width, no dock, no track. Every
      other screen keeps the shell it had. */
-  if (pathname === '/') return <Home />
-
   const slug = pathname.match(/^\/chapitre\/([^/]+)/)?.[1] ?? '1'
   /* A written reading page: /chapitre/<chapter>/<num>-<k>. */
   /* /chapitre/4/4-7 is chapter 4, section 7: the first digit is the chapter,
@@ -98,7 +96,9 @@ export function Layout() {
   /* One route, one page: the URL decides what is on screen, so a cold load, a
      click, the back button and a refresh all land on the same page. */
   const page =
-    pathname === '/cours' || pathname.startsWith('/cours/') ? (
+    pathname === '/' ? (
+      <Home />
+    ) : pathname === '/cours' || pathname.startsWith('/cours/') ? (
       <Course />
     ) : pathname === '/exercices' ? (
       <Exercices />
