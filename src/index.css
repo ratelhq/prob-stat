@@ -4460,3 +4460,174 @@
     padding-bottom: 2rem;
   }
 }
+
+/* ------------------------------------------------------ the desktop layout */
+/* A computer is not a big phone. From 1024 px: a 1120 px grid for the lists and
+   1200 px for the reading pages, a floating header the width of the grid, rows
+   that read across, cards two by two, and the type taking the step up the room
+   allows. The phone keeps every rule it had: nothing here applies below
+   1024 px. */
+@media (min-width: 1024px) {
+  /* ---- the frame */
+  .accueil,
+  .home {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding: 16px 56px 72px;
+  }
+
+  .max-w-page.max-w-page {
+    width: 100%;
+    max-width: 1200px;
+    padding: 16px 56px 72px;
+  }
+
+  /* ---- the floating header: the width of the grid, a gap under the top edge,
+     over the content as it scrolls */
+  .sh {
+    top: 16px;
+    height: 64px;
+    margin: 0 0 24px;
+    padding: 0 24px;
+    border: 1px solid var(--d-line);
+    border-radius: 18px;
+    background: var(--d-plate);
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.06);
+    font-size: 16px;
+  }
+
+  /* ---- the words take the step up */
+  .a-title-page {
+    font-size: 34px;
+    margin-bottom: 12px;
+  }
+
+  .a-sub {
+    font-size: 17px;
+    max-width: 68ch;
+    margin-bottom: 32px;
+  }
+
+  .a-num {
+    font-size: 56px;
+  }
+
+  .a-title {
+    font-size: 27px;
+  }
+
+  .a-sectitle {
+    font-size: 22px;
+  }
+
+  .a-covers {
+    font-size: 16px;
+  }
+
+  .a-secnum {
+    font-size: 26px;
+  }
+
+  .home .num {
+    font-size: 48px;
+  }
+
+  .home .title {
+    font-size: 27px;
+  }
+
+  /* ---- a chapter row reads across: the number, the title, then the count and
+     the state at the far end of the row */
+  .a-row {
+    grid-template-columns: 104px 1fr;
+    align-items: center;
+    padding: 30px 0;
+  }
+
+  .a-row .a-foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 32px;
+    margin-top: 10px;
+  }
+
+  .home .row {
+    grid-template-columns: 96px 1fr 18px;
+    align-items: center;
+    padding: 30px 0;
+  }
+
+  .home .row .foot {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  /* ---- the sujets, two by two, each year heading across both columns */
+  .yg {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 34px;
+  }
+
+  .yh {
+    grid-column: 1 / -1;
+    margin-bottom: 2px;
+  }
+
+  .xc {
+    margin-bottom: 0;
+    padding: 22px 24px 22px 22px;
+  }
+
+  .xsm {
+    padding: 24px 28px;
+  }
+
+  /* ---- the exercises, two by two; an open one takes the whole width so its
+     answer still reads as one column */
+  .ex-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+  }
+
+  .ex-card.open {
+    grid-column: 1 / -1;
+  }
+
+  /* ---- the reading page: 720 px of article, a 216 px column beside it that
+     follows the reader */
+  .max-w-page [class~='lg:grid'] {
+    grid-template-columns: minmax(0, 1fr) 216px;
+    gap: 64px;
+  }
+
+  .course {
+    max-width: 45rem;
+    font-size: 18px;
+    line-height: 1.72;
+  }
+
+  .course h2 {
+    font-size: 26px;
+  }
+
+  .course h3 {
+    font-size: 20px;
+  }
+
+  .course .formula-body > .katex-display > .katex {
+    font-size: 1.15em;
+  }
+
+  .max-w-page aside nav {
+    position: sticky;
+    top: 96px;
+  }
+}
