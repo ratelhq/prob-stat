@@ -101,7 +101,7 @@ export const chapters: Chapter[] = [
   },
   {
     n: 2,
-    slug: '1-6',
+    slug: '2',
     title: 'Statistique descriptive',
     goal:
       'Décrire une population à partir d’une ou de deux variables : tableaux, paramètres de position et de dispersion, puis statistique bivariée.',
