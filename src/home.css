@@ -466,12 +466,16 @@ html[data-theme='dark'] .hm {
 
 /* ---- hero pieces */
 .hm .t0 {
+  min-height: 42px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 .hm .tm {
-  position: relative;
+  position: fixed;
+  top: 22px;
+  right: 22px;
+  z-index: 8;
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -669,12 +673,7 @@ html[data-theme='dark'] .hm .tm .mn {
 .hm .de {
   display: none;
 }
-.hm .sec {
-  margin-top: 56px;
-}
-.hm .end {
-  height: 80px;
-}
+
 /* his phone order: title, description, the figure, the facts, then the button */
 .hm .figure {
   order: 2;
@@ -725,6 +724,10 @@ html[data-theme='dark'] .hm .tm .mn {
   .hm h1 span::after {
     height: 7px;
     bottom: -9px;
+  }
+  .hm .tm {
+    top: 34px;
+    right: 56px;
   }
   .hm .bd2 {
     display: grid;

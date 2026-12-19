@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { ThemeSwitch } from './ThemeSwitch'
 
 /** His sticky course header, on every screen: solid, a hairline under it, the
@@ -8,9 +9,9 @@ export function ScreenHeader({ children }: { children: ReactNode }) {
   return (
     <header className="sh">
       {/* The way back to the Accueil, on every inner screen. */}
-      <a className="sh-home" href="/">
+      <Link className="sh-home" to="/">
         <span aria-hidden="true">←</span> Accueil
-      </a>
+      </Link>
       <span className="sh-sep" aria-hidden="true">
         /
       </span>

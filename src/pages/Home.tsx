@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { chapters } from '../data/course'
 import { homeExercises, sectionExerciseCounts } from '../data/homeExercises'
 import { papers } from '../data/examPapers'
@@ -363,7 +364,7 @@ export function Home() {
               const pts = p.exercises.map((e) => Number(/\((\d+)\s*pts/.exec(e.title)?.[1] ?? 0))
               const total = Number(p.total.split(' ')[0])
               return (
-                <a className="card" key={`${p.year}-${p.session}`} href="/examens">
+                <Link className="card" key={`${p.year}-${p.session}`} to="/examens">
                   <div className="face">
                     <div className="hxh">
                       <span className="kick">{p.year}</span>
@@ -394,7 +395,7 @@ export function Home() {
                       </span>
                     </div>
                   </div>
-                </a>
+                </Link>
               )
             })}
           </div>
@@ -427,7 +428,10 @@ export function Home() {
                 const n = countFor(s.num)
                 return (
                   <li key={s.num}>
-                    <a href={`/chapitre/${chapters[panel].n}/${s.num.replace('.', '-')}`} onClick={() => setPanel(null)}>
+                    <Link
+                      to={`/chapitre/${chapters[panel].n}/${s.num.replace('.', '-')}`}
+                      onClick={() => setPanel(null)}
+                    >
                       <span className="n">{s.num}</span>
                       <div>
                         <strong>{s.title}</strong>
@@ -438,7 +442,7 @@ export function Home() {
                           </span>
                         )}
                       </div>
-                    </a>
+                    </Link>
                   </li>
                 )
               })}

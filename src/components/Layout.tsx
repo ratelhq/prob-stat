@@ -17,7 +17,6 @@ import { Section16 } from '../pages/Section16'
 import { fitFormulas } from '../lib/fitmath'
 import { markRead } from '../lib/progress'
 import { Dock } from './Dock'
-import { SwipeTrack } from './SwipeTrack'
 import { ThemeSwitch } from './ThemeSwitch'
 
 const known = (pathname: string) =>
@@ -70,8 +69,10 @@ export function Layout() {
 
   const slug = pathname.match(/^\/chapitre\/([^/]+)/)?.[1] ?? '1'
   /* A written reading page: /chapitre/<chapter>/<num>-<k>. */
-  const secMatch = pathname.match(/^\/chapitre\/(\d)\/(\d)-\d$/)
-  const section = secMatch ? `${secMatch[1]}-${secMatch[2]}` : undefined
+  /* /chapitre/4/4-7 is chapter 4, section 7: the first digit is the chapter,
+     the second the section inside it. */
+  const secMatch = pathname.match(/^\/chapitre\/(\d)\/(\d)-(\d)$/)
+  const section = secMatch ? `${secMatch[1]}-${secMatch[3]}` : undefined
   const written: Record<string, React.ReactNode> = {
     '1-1': <Section11 />,
     '1-2': <Section12 />,
@@ -94,23 +95,29 @@ export function Layout() {
     '4-6': <Section46 />,
     '4-7': <Section47 />,
   }
-  const course = section ? written[section] : pathname.startsWith('/cours') ? <Course /> : <ChapterPage slug={slug} />
-  const screens = [<div key="home" />, course, <Exercices />, <Examens />]
+  /* One route, one page: the URL decides what is on screen, so a cold load, a
+     click, the back button and a refresh all land on the same page. */
+  const page =
+    pathname === '/cours' || pathname.startsWith('/cours/') ? (
+      <Course />
+    ) : pathname === '/exercices' ? (
+      <Exercices />
+    ) : pathname === '/examens' ? (
+      <Examens />
+    ) : section && written[section] ? (
+      written[section]
+    ) : pathname.startsWith('/chapitre') ? (
+      <ChapterPage slug={slug} />
+    ) : (
+      <NotFound />
+    )
 
   return (
     <div className="app-shell relative flex flex-col">
       {/* Every screen carries its own sticky header with the switch in it;
           only the not-found page has none, so it keeps the floating one. */}
       {known(pathname) ? null : <ThemeSwitch />}
-
-      {known(pathname) ? (
-        <SwipeTrack screens={screens} />
-      ) : (
-        <main>
-          <NotFound />
-        </main>
-      )}
-
+      {known(pathname) ? page : <main>{page}</main>}
       <Dock open={sheet} onOpen={() => setSheet(true)} onClose={() => setSheet(false)} />
     </div>
   )
