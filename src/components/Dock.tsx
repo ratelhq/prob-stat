@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { chapters } from '../data/course'
 import { SECTIONS, dock, dockColumn, sectionIndex } from '../lib/sections'
+import { ThemeSwitch } from './ThemeSwitch'
 
 const BLOB = 60
 
@@ -357,6 +358,13 @@ export function Dock({
           </svg>
           <span className="lbl">Examens</span>
         </button>
+
+        {/* On a computer the switch comes down into the rail, at its foot. */}
+        {rail ? (
+          <div className="rail-theme">
+            <ThemeSwitch />
+          </div>
+        ) : null}
       </nav>
 
       <AnimatePresence>

@@ -4406,6 +4406,27 @@
     border-radius: 30px;
   }
 
+  /* The switch comes down into the rail, under the five places, behind a
+     hairline: the same switch, the same travel, its own row. */
+  .dock[data-rail] {
+    grid-template-rows: repeat(5, 62px) auto;
+  }
+
+  .rail-theme {
+    display: flex;
+    justify-content: center;
+    margin: 8px 8px 0;
+    padding-top: 11px;
+    border-top: 1px solid var(--d-line);
+  }
+
+  .rail-theme .sw {
+    position: relative;
+    top: auto;
+    right: auto;
+    margin: 0;
+  }
+
   /* The bump the blob makes in the goo stands to the left of the rail, not
      above the bar. */
   .dock .blob {
@@ -4483,18 +4504,29 @@
     padding: 16px 56px 72px;
   }
 
-  /* ---- the floating header: the width of the grid, a gap under the top edge,
-     over the content as it scrolls */
+  /* ---- no bar on a computer. The page's own first line stays in the flow, in
+     small grey: the site name on Accueil, the breadcrumb on a chapter. No
+     plate, no border, no shadow, nothing stuck to the top edge. The switch
+     lives in the rail, so the one in here is not drawn. */
   .sh {
-    top: 16px;
-    height: 64px;
-    margin: 0 0 24px;
-    padding: 0 24px;
-    border: 1px solid var(--d-line);
-    border-radius: 18px;
-    background: var(--d-plate);
-    box-shadow: 0 10px 28px rgb(0 0 0 / 0.06);
-    font-size: 16px;
+    position: static;
+    height: auto;
+    margin: 0 0 22px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--d-muted);
+  }
+
+  .sh h1 {
+    color: var(--d-muted);
+  }
+
+  .sh .sw {
+    display: none;
   }
 
   /* ---- the words take the step up */
