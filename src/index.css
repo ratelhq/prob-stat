@@ -4633,6 +4633,26 @@
     grid-column: 1 / -1;
   }
 
+  /* ---- the section readout: the number is a plate beside the title, sitting
+     on the title's own baseline, not a second headline. */
+  .sn-read {
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 22px;
+  }
+
+  .sn-num {
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--d-muted);
+  }
+
+  .sn-read div {
+    padding-bottom: 0;
+  }
+
   /* ---- the reading page: the article at a comfortable measure, and a column
      beside it that follows the reader. Its rule starts on the same line as the
      title, so the two columns open together. */
