@@ -177,7 +177,7 @@ export function Home() {
           </button>
         </div>
         <h1>
-          <span>Probabilités &amp; Statistique</span>
+          <span>Statistique Inférentielle</span>
         </h1>
         <div className="bd2">
           <div className="lc">

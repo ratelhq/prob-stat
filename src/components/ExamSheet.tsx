@@ -60,7 +60,7 @@ function Sheet({ paper, correction }: { paper: ExamPaper; correction: boolean })
         <span className="xs-meta">
           Examen · {paper.year} · session {paper.session === 'Normale' ? 'normale' : 'de rattrapage'}
         </span>
-        <h3 className="xs-t">Épreuve de Probabilités et Statistique</h3>
+        <h3 className="xs-t">Épreuve de Statistique Inférentielle</h3>
         <span className="xs-meta">
           {paper.total} · {paper.exercises.length} exercice{paper.exercises.length > 1 ? 's' : ''}
         </span>
