@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { DecisionKey, Examples, Notion } from '../components/Notion'
 import { PageHead } from '../components/PageHead'
+import { Pager } from '../components/Pager'
+import { PdfSource } from '../components/PdfSource'
+import { VideoSource } from '../components/VideoSource'
 import { Sources } from '../components/Sources'
 import { chapters } from '../data/course'
 import { Formula, FormulaRow, M } from '../lib/math'
@@ -370,6 +373,10 @@ export function Section11() {
               différents, on retombe sur le calcul du début de la page :{' '}
               <M>{String.raw`10 \times 9 \times 8 \times 7 = 5040`}</M>.
             </p>
+
+            <PdfSource name="Cours ProbStat.pdf" pages="p. 4 à 6" />
+            <VideoSource num="1.1" />
+      <Pager />
 
             <Sources
               items={sectionSources}

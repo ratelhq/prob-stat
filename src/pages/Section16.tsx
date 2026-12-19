@@ -2,6 +2,9 @@ import { Link } from 'react-router-dom'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { ExerciseList } from '../components/Exercise'
 import { PageHead } from '../components/PageHead'
+import { Pager } from '../components/Pager'
+import { PdfSource } from '../components/PdfSource'
+import { VideoSource } from '../components/VideoSource'
 import { exercises } from './Section11Exercises'
 import { chapterExercises } from '../data/chapterExercises'
 
@@ -27,6 +30,10 @@ export function Section16() {
         <section className="py-8">
           <ExerciseList items={[...exercises, ...chapterExercises]} />
         </section>
+
+        <PdfSource name="Cours ProbStat.pdf" pages="p. 21 à 23" />
+        <VideoSource num="1.6" />
+      <Pager />
       </div>
     </div>
   )

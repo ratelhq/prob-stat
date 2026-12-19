@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom'
 import { ScreenHeader } from '../components/ScreenHeader'
 import { PageHead } from '../components/PageHead'
+import { Pager } from '../components/Pager'
+import { PdfSource } from '../components/PdfSource'
+import { VideoSource } from '../components/VideoSource'
 import { Formula, M, Result } from '../lib/math'
 
 /* The four sections that follow 1.1, written from the course itself
@@ -150,6 +153,10 @@ export function Section12() {
         l’univers, puis on compte. Tout le reste du chapitre n’est que ce geste, répété avec des outils de plus en plus
         précis.
       </p>
+
+      <PdfSource name="Cours ProbStat.pdf" pages="p. 6 à 18" />
+      <VideoSource num="1.2" />
+      <Pager />
     </Page>
   )
 }
@@ -250,6 +257,10 @@ export function Section13() {
         Ce découpage servira deux fois dans le chapitre : pour la formule des probabilités totales, et pour la loi d’une
         variable aléatoire, qui n’est rien d’autre qu’un système complet vu depuis les valeurs prises.
       </p>
+
+      <PdfSource name="Cours ProbStat.pdf" pages="p. 6 à 18" />
+      <VideoSource num="1.3" />
+      <Pager />
     </Page>
   )
 }
@@ -463,6 +474,10 @@ export function Section14() {
         que le malade soit réellement atteint : la question posée n’est pas celle dont on connaît la réponse, et Bayes
         est le seul moyen de passer de l’une à l’autre.
       </p>
+
+      <PdfSource name="Cours ProbStat.pdf" pages="p. 6 à 18" />
+      <VideoSource num="1.4" />
+      <Pager />
     </Page>
   )
 }
@@ -629,6 +644,10 @@ export function Section15() {
         C’est la même chose que sur un dé, en continu : une valeur centrale au milieu, et une dispersion qui croît avec
         la largeur de l’intervalle.
       </p>
+
+      <PdfSource name="Cours ProbStat.pdf" pages="p. 6 à 18" />
+      <VideoSource num="1.5" />
+      <Pager />
     </Page>
   )
 }

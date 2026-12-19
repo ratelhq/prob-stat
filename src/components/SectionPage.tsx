@@ -3,6 +3,10 @@ import { Link } from 'react-router-dom'
 import { ScreenHeader } from './ScreenHeader'
 import { PageHead } from './PageHead'
 import { Sources, type SourceItem } from './Sources'
+import { Pager } from './Pager'
+import { PdfSource } from './PdfSource'
+import { VideoSource } from './VideoSource'
+import '../sources3d.css'
 
 /** One reading page of the course: the sticky header with its breadcrumb, the
     title, the prose, and the sources it was written from at the foot. Every
@@ -56,6 +60,9 @@ export function Page({
           <PageHead title={`${num} ${title}`} sub={lead} meta={meta} />
           <div ref={body}>{children}</div>
           <Sources items={sources} />
+          {first && /^Cours/i.test(first.name) && <PdfSource name={first.name} pages={first.pages} />}
+          <VideoSource num={num} />
+          <Pager />
         </article>
       </div>
     </div>

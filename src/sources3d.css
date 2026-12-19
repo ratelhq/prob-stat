@@ -1,0 +1,478 @@
+/* His 3D components, from composants-3d, scoped so they cannot touch the rest
+   of the site. Geometry, colours and timings are his. */
+.p3,
+.src3d {
+  --ink: #1b1b1b;
+  --card: #fff;
+  --mut: #6b6b6b;
+  --dash: #d4d4d4;
+  --sh: #1b1b1b;
+  --fill: #e4e4e4;
+  --mono: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  margin: 34px 0 8px;
+}
+[data-theme='dark'] .p3,
+[data-theme='dark'] .src3d {
+  --ink: #d9d9df;
+  --card: #151518;
+  --mut: #9c9ca7;
+  --dash: #383841;
+  --sh: #4d4d57;
+  --fill: #26262d;
+}
+.p3 button,
+.src3d button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.b3d {
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 var(--sh);
+  transition: transform 0.12s, box-shadow 0.12s, opacity 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  text-decoration: none;
+}
+.b3d:active:not(:disabled) {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--sh);
+}
+.b3d.off,
+.b3d:disabled {
+  opacity: 0.3;
+  box-shadow: 2px 2px 0 var(--sh);
+  transform: translate(3px, 3px);
+  cursor: default;
+}
+.b3d.dark {
+  background: var(--ink);
+  color: var(--card);
+}
+.p3 .card {
+  background: var(--card);
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 7px 7px 0 var(--sh);
+  padding: 18px;
+  display: block;
+}
+.p3-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  justify-content: center;
+}
+.p3-row.between {
+  justify-content: space-between;
+  gap: 12px;
+}
+.p3 .arr {
+  width: 64px;
+  height: 64px;
+  border-radius: 22px;
+}
+.p3 .arr svg,
+.p3 .pill svg {
+  width: 28px;
+  height: 28px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.p3 .arr.go-n svg {
+  animation: p3nx 0.45s;
+}
+.p3 .arr.go-p svg {
+  animation: p3pv 0.45s;
+}
+@keyframes p3nx {
+  40% {
+    transform: translateX(14px);
+    opacity: 0;
+  }
+  41% {
+    transform: translateX(-14px);
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes p3pv {
+  40% {
+    transform: translateX(-14px);
+    opacity: 0;
+  }
+  41% {
+    transform: translateX(14px);
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+.p3 .pill {
+  height: 56px;
+  padding: 0 8px 0 16px;
+  border-radius: 28px;
+  gap: 10px;
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 13.5px;
+  flex: 1 1 0;
+  min-width: 0;
+  justify-content: center;
+}
+.p3 .pill.prev {
+  padding: 0 16px 0 8px;
+  flex-direction: row-reverse;
+}
+.p3 .pill i {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--card);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.p3 .pill i svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.25s;
+}
+.p3 .pill.next:hover i svg {
+  transform: translateX(3px);
+}
+.p3 .pill.prev:hover i svg {
+  transform: translateX(-3px);
+}
+.p3 .pill:disabled i {
+  background: var(--mut);
+}
+.p3-card {
+  margin-top: 28px;
+}
+.p3-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--mut);
+}
+.p3-title {
+  font-family: var(--mono);
+  font-size: 19px;
+  font-weight: 600;
+  margin: 6px 0 16px;
+  min-height: 52px;
+  color: var(--ink);
+}
+.p3-title.fn {
+  animation: p3fn 0.35s;
+}
+.p3-title.fp {
+  animation: p3fp 0.35s;
+}
+@keyframes p3fn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes p3fp {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+.p3 .p3-dots {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.p3 .p3-dots span {
+  height: 8px;
+  width: 8px;
+  border-radius: 8px;
+  background: var(--dash);
+  transition: 0.3s;
+}
+.p3 .p3-dots span.a {
+  width: 28px;
+  background: var(--ink);
+}
+
+/* PDF bar */
+.src3d .doc {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+.src3d .pdfbar {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  height: 64px;
+  border-radius: 20px;
+  padding: 0 0 0 12px;
+  gap: 12px;
+  justify-content: flex-start;
+}
+.src3d .pdfbar .fill {
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background: var(--fill);
+  transition: width 0.12s linear;
+}
+.src3d .pdfbar > *:not(.fill) {
+  position: relative;
+}
+.src3d .pdfic {
+  width: 38px;
+  height: 44px;
+  flex: none;
+}
+.src3d .pdfic svg {
+  width: 38px;
+  height: 44px;
+  display: block;
+  overflow: visible;
+}
+.src3d .pdfic .sh {
+  fill: var(--sh);
+}
+.src3d .pdfic .sheet {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.src3d .pdfic .ln {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.src3d .pdfic .tab {
+  fill: var(--ink);
+}
+.src3d .pdfic text {
+  font: 700 7.5px var(--mono);
+  fill: var(--card);
+  letter-spacing: 0.04em;
+}
+.src3d .pdfmain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+.src3d .pdfname {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-right: 12px;
+}
+.src3d .pdfname b {
+  font: 600 14px/18px var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.src3d .pdfname small {
+  font: 500 11px var(--mono);
+  color: var(--mut);
+  flex: none;
+  white-space: nowrap;
+}
+.src3d .dl {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  flex: none;
+}
+.src3d .ic svg {
+  width: 26px;
+  height: 26px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.src3d .dl.load .ar {
+  animation: p3drop 0.8s ease-in infinite;
+}
+@keyframes p3drop {
+  0% {
+    transform: translateY(-5px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(7px);
+    opacity: 0;
+  }
+}
+.src3d .ic .ck {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+  display: none;
+}
+.src3d .dl.done .ck {
+  display: block;
+  animation: p3draw 0.5s forwards;
+}
+.src3d .dl.done .ar,
+.src3d .dl.done .tr {
+  display: none;
+}
+@keyframes p3draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.src3d .refs {
+  display: flex;
+  gap: 16px;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 22px), transparent);
+}
+.src3d .refs::-webkit-scrollbar {
+  display: none;
+}
+.src3d .refs::after {
+  content: '';
+  flex: none;
+  width: 8px;
+}
+.src3d .ref {
+  flex: none;
+  scroll-snap-align: start;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 0 0 2px;
+  font: 600 12px/16px var(--mono);
+  color: var(--mut);
+  transition: color 0.2s, border-color 0.2s;
+}
+.src3d .ref.s {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+/* YouTube bar, his */
+.src3d .ytrow {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+.src3d .ytlink {
+  flex: 1;
+  min-width: 0;
+  height: 64px;
+  border-radius: 20px;
+  padding: 0 10px 0 14px;
+  gap: 12px;
+  justify-content: flex-start;
+  text-decoration: none;
+  color: var(--ink);
+}
+.src3d .ytic {
+  width: 34px;
+  height: 24px;
+  flex: none;
+}
+.src3d .ytlink .txt {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.src3d .ytlink .txt small {
+  display: block;
+  font: 500 11px var(--mono);
+  letter-spacing: 0.12em;
+  color: var(--mut);
+}
+.src3d .ytlink .txt b {
+  display: block;
+  font: 600 14px var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+.src3d .ytlink .go {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--card);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.src3d .ytlink .go svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s;
+}
+.src3d .ytlink:hover .go svg {
+  transform: translateX(3px);
+}
+.src3d .cp {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  flex: none;
+}
+.src3d .cp svg {
+  width: 26px;
+  height: 26px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.src3d .cp .ok {
+  display: none;
+}
+.src3d .cp.copied .ok {
+  display: block;
+}
+.src3d .cp.copied .cpy {
+  display: none;
+}

@@ -1,4 +1,5 @@
 import { Children, useEffect, useId, useState } from 'react'
+import { ExerciseVideo } from './VideoSource'
 import { Formula } from '../lib/math'
 
 export type ExerciseData = {
@@ -165,6 +166,7 @@ export function Exercise({ data, open, onToggle }: { data: ExerciseData; open: b
                 </div>
               </div>
             </div>
+            <ExerciseVideo n={data.n} />
           </div>
         </div>
       </div>
