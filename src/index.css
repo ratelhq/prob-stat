@@ -792,16 +792,11 @@
   font-weight: 600;
   font-size: 10.5px;
   line-height: normal;
-  left: 0;
-  right: 0;
-  max-width: 100%;
-  text-align: center;
-  white-space: nowrap;
   opacity: 0;
-  /* every label sits on the same baseline: the active one shows by weight
-     and colour, never by lifting out of the bar */
-  transform: none;
-  transition: opacity 0.3s;
+  transform: translateY(5px);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
 }
 
 .tab.active {
