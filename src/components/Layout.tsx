@@ -28,7 +28,11 @@ const known = (pathname: string) =>
   pathname.startsWith('/examens')
 
 export function Layout() {
-  const { pathname } = useLocation()
+  /* A deep link can arrive with a trailing slash (a host that redirects a
+     clean path to its directory form adds one), so the routes are matched
+     against the path without it. '/' itself is left alone. */
+  const { pathname: raw } = useLocation()
+  const pathname = raw.length > 1 ? raw.replace(/\/+$/, '') : raw
   const [sheet, setSheet] = useState(false)
 
   useEffect(() => {
