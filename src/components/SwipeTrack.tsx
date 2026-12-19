@@ -102,7 +102,7 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
       const w = width()
       const cur = indexRef.current
       let d = mx
-      if ((cur === 0 && d > 0) || (cur === SECTIONS.length - 1 && d < 0)) d *= 0.35
+      if ((cur === 1 && d > 0) || (cur === SECTIONS.length - 1 && d < 0)) d *= 0.35
       dx = d
       x.set(-cur * w + d)
       const p = Math.max(0, Math.min(SECTIONS.length - 1, cur - d / w))
@@ -131,7 +131,7 @@ export function SwipeTrack({ screens }: { screens: React.ReactNode[] }) {
         const speed = Math.abs(dx) / Math.max(1, performance.now() - st)
         let next = cur
         if (Math.abs(dx) > w * 0.22 || speed > 0.45) {
-          next = dx < 0 ? Math.min(SECTIONS.length - 1, cur + 1) : Math.max(0, cur - 1)
+          next = dx < 0 ? Math.min(SECTIONS.length - 1, cur + 1) : Math.max(1, cur - 1)
         }
         if (next !== cur) {
           /* His timings, nothing scaled: the panel travels on .45s and the blob

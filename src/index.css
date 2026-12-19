@@ -60,39 +60,39 @@
 }
 
 [data-theme='dark'] {
-  --paper: 14 14 16;
-  --paper-raise: 27 27 30;
-  --ink: 243 243 243;
-  --ink-soft: 155 155 165;
-  --ink-faint: 110 110 116;
-  --line: 38 40 44;
-  --edge: 68 70 77;
-  --idle: #8d8d94;
-  --rim: #9a9aa1;
-  --d-line: #2a2a2e;
-  --d-press: #18181b;
-  --d-meta: #8a8a90;
-  --d-faint: #4a4a50;
+  /* His dark palette, the one he drew the Accueil with, applied to the whole
+     site: the page, the raised card, the hairline, the three steps of text. */
+  --paper: 14 14 16; /* #0E0E10 */
+  --paper-raise: 21 21 24; /* #151518 */
+  --ink: 217 217 223; /* #d9d9df */
+  --ink-soft: 156 156 167; /* #9c9ca7 */
+  --ink-faint: 77 77 87; /* #4d4d57 */
+  --line: 36 36 43; /* #24242b */
+  --edge: 77 77 87; /* #4d4d57 */
+  --idle: #9c9ca7;
+  --rim: #b8b8c2;
+  --d-line: #24242b;
+  --d-press: #1b1b20;
+  --d-meta: #9c9ca7;
+  --d-faint: #4d4d57;
   --d-green: #7fb592;
   --brand-tint: 45 59 39;
-  /* Same three steps on Nuit: plate = page + 13 (he lifts the plate in the
-     dark), tint = plate + 15, muted = plate + 83. */
-  --plate: 27 27 30;
-  --tint: 42 42 46;
-  --meta: 155 155 165;
+  --plate: 21 21 24;
+  --tint: 27 27 32; /* #1b1b20 */
+  --meta: 156 156 167;
   --sheet-shadow: 0 7px 10px rgb(0 0 0 / 0.6);
   --d-bg: #0e0e10;
-  --d-plate: #1b1b1e;
-  --d-ink: #f3f3f3;
-  --d-muted: #6e6e74;
-  --d-tint: #2a2a2e;
-  --d-soft: #232326;
+  --d-plate: #151518;
+  --d-ink: #d9d9df;
+  --d-muted: #9c9ca7;
+  --d-tint: #1b1b20;
+  --d-soft: #1b1b20;
   --d-orb1: #f6f6f6;
   --d-orb2: #d4d4d7;
   --d-orbfg: #111;
   --d-wash: 14, 14, 16;
-  --d-item: #b2b2b2;
-  --d-dim: #868686;
+  --d-item: #b8b8c2;
+  --d-dim: #9c9ca7;
   color-scheme: dark;
   --green: 127 181 146;
   --green-tint: 31 43 36;
@@ -2688,6 +2688,33 @@
 .sh h1 {
   font: inherit;
   margin: 0;
+}
+
+/* The way back to the Accueil, at the head of every inner screen. */
+.sh-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  color: var(--d-meta);
+  text-decoration: none;
+  font-family: theme(fontFamily.sans);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0;
+  transition: color 0.2s;
+}
+
+.sh-home:hover {
+  color: rgb(var(--ink));
+}
+
+.sh-sep {
+  flex: none;
+  color: var(--d-line);
+  font-family: theme(fontFamily.sans);
+  font-weight: 400;
+  font-size: 13px;
 }
 
 .sh .a-crumb {

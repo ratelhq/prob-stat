@@ -1,0 +1,999 @@
+/* The Accueil, built from his own file: his palette, his type, his cards with
+   the offset shadow, his carousels on a phone and his 900px layout on a
+   computer, his sections panel. Every rule below is his, scoped to .hm so it
+   never touches the inner pages. */
+
+.hm {
+  --bg: #fff;
+  --card: #fff;
+  --ink: #1d1d1d;
+  --edge: #1d1d1d;
+  --soft: #f2f2f2;
+  --soft2: #e6e6e6;
+  --mute: #6b6b6b;
+  --body: #444;
+  --track: #c9c9c9;
+  --line: #e6e6e6;
+  --p: 22px;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 14px/1.55 'IBM Plex Sans', system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.35s, color 0.35s;
+}
+
+html[data-theme='dark'] .hm {
+  --bg: #0e0e10;
+  --card: #151518;
+  --ink: #d9d9df;
+  --edge: #4d4d57;
+  --soft: #1b1b20;
+  --soft2: #26262d;
+  --mute: #9c9ca7;
+  --body: #b8b8c2;
+  --track: #383841;
+  --line: #24242b;
+}
+
+.hm * {
+  box-sizing: border-box;
+}
+.hm .bgf {
+  fill: var(--card);
+}
+.hm h1,
+.hm h2,
+.hm h3,
+.hm .m {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  margin: 0;
+}
+.hm h2 {
+  font-size: 1.2rem;
+  line-height: 1.15;
+  font-weight: 600;
+  padding: 0 var(--p);
+}
+.hm .hint {
+  padding: 6px var(--p) 24px;
+  color: var(--mute);
+  font-size: 0.88rem;
+  margin: 0;
+}
+.hm .kick {
+  font: 500 0.72rem 'IBM Plex Mono', monospace;
+  letter-spacing: 0.14em;
+  color: var(--mute);
+}
+
+/* ---- hero */
+.hm .hero {
+  display: flex;
+  flex-direction: column;
+  padding: calc(env(safe-area-inset-top) + 22px) var(--p) calc(env(safe-area-inset-bottom) + 24px);
+}
+.hm h1 {
+  font-size: min(1.45rem, calc((100vw - 44px) / 15.4));
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  margin: 16px 0 0;
+  white-space: nowrap;
+}
+.hm h1 span {
+  display: block;
+  position: relative;
+  width: max-content;
+}
+.hm h1 span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 4px;
+  background: var(--ink);
+  border-radius: 6px;
+  transform-origin: left;
+  animation: hm-ul 1s 0.4s both cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes hm-ul {
+  from {
+    transform: scaleX(0);
+  }
+}
+.hm .fig {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  margin: 14px -6px 0;
+  min-height: 230px;
+}
+.hm .fig svg {
+  width: 100%;
+  height: auto;
+  max-height: 46svh;
+  overflow: visible;
+}
+.hm .draw {
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  animation: hm-dr 1.8s 0.3s forwards ease-out;
+}
+@keyframes hm-dr {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.hm .go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font: 600 0.9rem 'IBM Plex Mono', monospace;
+  color: var(--ink);
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: 14px;
+  padding: 15px 18px;
+  box-shadow: 5px 5px 0 var(--edge);
+  text-decoration: none;
+  transition: 0.12s;
+  cursor: pointer;
+}
+.hm .go:active {
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 var(--edge);
+}
+
+/* ---- carousels */
+.hm .rail {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px var(--p) 18px;
+  scroll-padding: 0 var(--p);
+  scrollbar-width: none;
+}
+.hm .rail::-webkit-scrollbar {
+  display: none;
+}
+.hm .rail > * {
+  scroll-snap-align: start;
+  flex: 0 0 80%;
+}
+.hm .hdots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 6px;
+}
+.hm .hdots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 8px;
+  border: 2px solid var(--ink);
+  transition: 0.25s;
+}
+.hm .hdots i.on {
+  width: 26px;
+  background: var(--ink);
+}
+
+/* ---- the card, his 3D offset */
+.hm .card {
+  position: relative;
+  margin: 0 10px 10px 0;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.hm .card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translate(9px, 9px);
+  border: 2.5px solid var(--edge);
+  border-radius: 20px;
+  background: var(--card);
+}
+.hm .face {
+  position: relative;
+  height: 100%;
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.15s;
+}
+.hm .card:active .face {
+  transform: translate(4px, 4px);
+}
+.hm .ill {
+  background: var(--soft);
+  border-radius: 12px;
+  margin-bottom: 14px;
+  padding: 12px;
+}
+.hm .ill svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.hm .face h3 {
+  font-size: 0.98rem;
+  line-height: 1.2;
+  margin: 5px 0 7px;
+}
+.hm .face p {
+  font-size: 0.84rem;
+  color: var(--body);
+  flex: 1;
+  margin: 0;
+}
+.hm .meta {
+  font: 500 0.74rem 'IBM Plex Mono', monospace;
+  margin: 12px 0 8px;
+  display: flex;
+  justify-content: space-between;
+}
+.hm .pb {
+  height: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.hm .pb i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+}
+.hm .vsec {
+  margin-top: 14px;
+  font: 600 0.82rem 'IBM Plex Mono', monospace;
+  display: flex;
+  justify-content: space-between;
+  border-top: 2px dashed var(--track);
+  padding-top: 12px;
+}
+
+/* ---- the exercise card */
+.hm .xw {
+  padding: 0 var(--p);
+}
+.hm .chip small {
+  display: none;
+}
+.hm .gps,
+.hm .gp {
+  display: block;
+}
+.hm .chips {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px var(--p) 22px;
+  scrollbar-width: none;
+}
+.hm .chips::-webkit-scrollbar {
+  display: none;
+}
+.hm .chip {
+  flex: none;
+  font: 600 0.8rem 'IBM Plex Mono', monospace;
+  padding: 8px 14px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--ink);
+  transition: 0.2s;
+  cursor: pointer;
+}
+.hm .chip.on {
+  background: var(--ink);
+  color: var(--bg);
+}
+.hm .xs3 {
+  display: flex;
+  gap: 3px;
+  margin: 14px 0 6px;
+}
+.hm .xs3 i {
+  flex: 1;
+  height: 8px;
+  border-radius: 6px;
+  background: var(--track);
+  transition: 0.25s;
+}
+.hm .xs3 i.d {
+  background: var(--ink);
+}
+.hm .gh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0 4px;
+  font: 500 0.72rem 'IBM Plex Mono', monospace;
+  color: var(--mute);
+}
+.hm .gh span:first-child {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.hm .gh b {
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.hm .lvl {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+}
+.hm .lvl i {
+  width: 6px;
+  border-radius: 2px;
+  border: 2px solid var(--ink);
+}
+.hm .lvl i.f {
+  background: var(--ink);
+}
+.hm .xr {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.hm .xr .n {
+  font: 600 0.85rem 'IBM Plex Mono', monospace;
+  min-width: 26px;
+}
+.hm .xr .t {
+  flex: 1;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  transition: color 0.2s;
+}
+.hm .xr.d .t {
+  color: var(--mute);
+}
+.hm .xr .lvl i {
+  width: 5px;
+}
+.hm .ckc {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  display: grid;
+  place-items: center;
+  color: var(--bg);
+  transition: 0.2s;
+}
+.hm .ckc svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.hm .xr.d .ckc {
+  background: var(--ink);
+}
+.hm .xr.d .ckc svg {
+  opacity: 1;
+}
+
+/* ---- the exam cards */
+.hm .hxh {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hm .pill {
+  font: 600 0.66rem 'IBM Plex Mono', monospace;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  padding: 1px 10px;
+}
+.hm .pill.r {
+  background: var(--ink);
+  color: var(--bg);
+}
+.hm .tot {
+  font: 600 2.3rem/1 'IBM Plex Mono', monospace;
+  margin: 16px 0 0;
+}
+.hm .tot small {
+  font-size: 0.75rem;
+  color: var(--mute);
+  margin-left: 5px;
+  font-weight: 500;
+}
+.hm .sg {
+  display: flex;
+  gap: 4px;
+  margin: 16px 0 0;
+}
+.hm .sg div {
+  min-width: 0;
+  text-align: center;
+}
+.hm .sg b {
+  display: block;
+  font: 600 0.72rem 'IBM Plex Mono', monospace;
+  margin-bottom: 4px;
+}
+.hm .sg i {
+  display: block;
+  height: 10px;
+  border-radius: 6px;
+  background: var(--ink);
+}
+.hm .sg div:nth-child(even) i {
+  background: var(--mute);
+}
+.hm .sg span {
+  display: block;
+  font: 500 0.6rem 'IBM Plex Mono', monospace;
+  color: var(--mute);
+  margin-top: 4px;
+}
+.hm .hxf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--track);
+  font: 500 0.72rem 'IBM Plex Mono', monospace;
+}
+.hm .hxf span:last-child {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-weight: 600;
+}
+
+/* ---- hero pieces */
+.hm .t0 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hm .tm {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2.5px solid var(--ink);
+  background: var(--card);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--edge);
+  transition: 0.12s;
+  padding: 0;
+}
+.hm .tm:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--edge);
+}
+.hm .tm svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.4, 1), opacity 0.3s;
+}
+.hm .tm .mn {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+html[data-theme='dark'] .hm .tm .sn {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.4);
+}
+html[data-theme='dark'] .hm .tm .mn {
+  opacity: 1;
+  transform: none;
+}
+.hm .desc {
+  font-size: 0.9rem;
+  color: var(--body);
+  margin-top: 16px;
+  max-width: 36ch;
+}
+.hm .figure {
+  display: flex;
+  margin: 24px 10px 0 0;
+}
+.hm .figure .face {
+  flex: 1;
+  height: auto;
+  align-self: stretch;
+  justify-content: space-between;
+  padding: 16px 16px 14px;
+}
+.hm .figure svg {
+  width: 100%;
+  height: auto;
+  margin: auto 0;
+  display: block;
+}
+.hm .cap {
+  font: 500 0.7rem 'IBM Plex Mono', monospace;
+  color: var(--mute);
+  border-top: 2px dashed var(--track);
+  padding-top: 10px;
+  margin-top: 10px;
+}
+.hm .cap b {
+  color: var(--ink);
+  margin-right: 6px;
+}
+.hm .facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 28px 0 20px;
+}
+.hm .facts div {
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
+}
+.hm .facts div:first-child {
+  padding: 0;
+  border: 0;
+}
+.hm .facts b {
+  display: block;
+  font: 600 1.3rem/1.1 'IBM Plex Mono', monospace;
+}
+.hm .facts span {
+  font-size: 0.68rem;
+  color: var(--mute);
+}
+
+/* ---- the sections panel */
+.hm .bd {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.3s;
+  z-index: 9;
+}
+.hm .sht {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 86svh;
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-bottom: 0;
+  border-radius: 26px 26px 0 0;
+  transform: translateY(105%);
+  transition: transform 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.hm.hopen .bd {
+  opacity: 1;
+  pointer-events: auto;
+}
+.hm.hopen .sht {
+  transform: none;
+}
+.hm .grip {
+  padding: 12px;
+  touch-action: none;
+  cursor: pointer;
+}
+.hm .grip i {
+  display: block;
+  width: 44px;
+  height: 5px;
+  background: var(--ink);
+  border-radius: 5px;
+  margin: auto;
+}
+.hm .sht header {
+  padding: 0 var(--p) 12px;
+}
+.hm .sht header h3 {
+  font-size: 1.15rem;
+  margin-top: 4px;
+}
+.hm .sht ol {
+  list-style: none;
+  overflow: auto;
+  padding: 0 var(--p) 20px;
+  margin: 0;
+}
+.hm .sht li {
+  display: flex;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.hm .sht li a {
+  display: flex;
+  gap: 14px;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.hm .sht .n {
+  font: 600 0.9rem 'IBM Plex Mono', monospace;
+  min-width: 34px;
+}
+.hm .sht strong {
+  font-weight: 500;
+  display: block;
+}
+.hm .sht small {
+  display: block;
+  color: var(--mute);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+.hm .tag {
+  display: inline-block;
+  margin-top: 6px;
+  font: 600 0.68rem 'IBM Plex Mono', monospace;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  padding: 0 9px;
+}
+.hm .xb {
+  display: none;
+}
+.hm .lc,
+.hm .bd2,
+.hm .tx {
+  display: contents;
+}
+.hm .de {
+  display: none;
+}
+.hm .sec {
+  margin-top: 56px;
+}
+.hm .end {
+  height: 80px;
+}
+
+/* ================= his desktop layout, from 900px ================= */
+@media (min-width: 900px) {
+  .hm {
+    --p: 56px;
+    font-size: 15.5px;
+  }
+  .hm .mo {
+    display: none;
+  }
+  .hm .de {
+    display: inline;
+  }
+  .hm .hero,
+  .hm .sec {
+    max-width: 1320px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+  .hm .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: min(100vh, 900px);
+    padding: 34px var(--p) 56px;
+  }
+  .hm .hero h1 {
+    font-size: clamp(2.4rem, 4.7vw, 3.7rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    margin: 8vh 0 0;
+  }
+  .hm h1 span::after {
+    height: 7px;
+    bottom: -9px;
+  }
+  .hm .bd2 {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 7vh;
+    flex: 1;
+  }
+  .hm .lc {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hm .desc {
+    font-size: 1.12rem;
+    max-width: 40ch;
+    margin: 0;
+  }
+  .hm .facts {
+    width: 100%;
+    max-width: 540px;
+    margin: 44px 0 44px;
+  }
+  .hm .facts div {
+    padding-left: 18px;
+  }
+  .hm .facts b {
+    font-size: 2.4rem;
+  }
+  .hm .facts span {
+    font-size: 0.82rem;
+  }
+  .hm .go {
+    width: auto;
+    display: inline-flex;
+    gap: 44px;
+    padding: 19px 30px;
+    font-size: 1rem;
+    border-radius: 16px;
+    cursor: pointer;
+  }
+  .hm .figure {
+    margin: 0 14px 0 0;
+  }
+  .hm .figure .face {
+    padding: 40px 42px 24px;
+    border-radius: 26px;
+  }
+  .hm .figure .card::before,
+  .hm .figure::before {
+    border-radius: 26px;
+  }
+  .hm .cap {
+    font-size: 0.82rem;
+    padding-top: 14px;
+    margin-top: 16px;
+  }
+  .hm .sec {
+    margin-top: 120px;
+    padding: 0 var(--p);
+  }
+  .hm h2,
+  .hm .hint {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .hm h2 {
+    font-size: 2.1rem;
+    letter-spacing: -0.02em;
+  }
+  .hm .hint {
+    font-size: 1.02rem;
+    padding-top: 10px;
+    padding-bottom: 44px;
+    max-width: 62ch;
+  }
+  .hm .rail {
+    padding: 4px 0 28px;
+  }
+  .hm #d1,
+  .hm #d2 {
+    display: none;
+  }
+  .hm #ch.rail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 52px 56px;
+    overflow: visible;
+  }
+  .hm #ch.rail > * {
+    flex: auto;
+  }
+  .hm #ch .card {
+    margin: 0 14px 14px 0;
+  }
+  .hm #ch .face {
+    flex-direction: row;
+    gap: 30px;
+    padding: 24px;
+    border-radius: 24px;
+  }
+  .hm #ch .card::before {
+    border-radius: 24px;
+  }
+  .hm #ch .ill {
+    flex: 0 0 42%;
+    margin: 0;
+    padding: 22px 16px;
+    display: flex;
+    align-items: center;
+    border-radius: 16px;
+  }
+  .hm #ch .tx {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+  .hm #ch h3 {
+    font-size: 1.3rem;
+    line-height: 1.2;
+    margin: 6px 0 10px;
+  }
+  .hm #ch .face p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  .hm #ch .meta {
+    font-size: 0.8rem;
+    margin: 18px 0 10px;
+  }
+  .hm #exsec {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    column-gap: 52px;
+    align-items: start;
+  }
+  .hm #exsec > h2,
+  .hm #exsec > .hint {
+    grid-column: 1 / -1;
+  }
+  .hm .chips {
+    flex-direction: column;
+    overflow: visible;
+    padding: 2px 0 0;
+    gap: 16px;
+  }
+  .hm .chip {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    text-align: left;
+    padding: 17px 20px;
+    border-radius: 16px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .hm .chip small {
+    display: block;
+    font: 500 0.76rem 'IBM Plex Sans', sans-serif;
+    opacity: 0.72;
+  }
+  .hm .xw {
+    padding: 0;
+  }
+  .hm #xc {
+    padding: 30px 34px 20px;
+    border-radius: 24px;
+  }
+  .hm .xw .card::before {
+    border-radius: 24px;
+  }
+  .hm #xc h3 {
+    font-size: 1.5rem !important;
+    margin-top: 8px !important;
+  }
+  .hm .gps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 38px;
+    margin-top: 10px;
+  }
+  .hm .xr {
+    padding: 15px 0;
+  }
+  .hm .xr .t {
+    font-size: 0.92rem;
+  }
+  .hm .xr:hover .t {
+    color: var(--ink);
+  }
+  .hm #em.rail {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 48px 52px;
+    overflow: visible;
+  }
+  .hm #em.rail > * {
+    flex: auto;
+    grid-column: span 2;
+  }
+  .hm #em.rail > *:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .hm #em .face {
+    padding: 24px 26px;
+  }
+  .hm #em .tot {
+    font-size: 3.1rem;
+    margin-top: 20px;
+  }
+  .hm #em .sg {
+    margin-top: 22px;
+  }
+  .hm #em .sg i {
+    height: 13px;
+  }
+  .hm #em .kick {
+    font-size: 0.8rem;
+  }
+  .hm #em .pill {
+    font-size: 0.72rem;
+  }
+  .hm .card,
+  .hm .xr,
+  .hm .chip,
+  .hm .tm {
+    cursor: pointer;
+  }
+  .hm .card .face {
+    transition: transform 0.18s;
+  }
+  .hm .card:hover .face {
+    transform: translate(-4px, -4px);
+  }
+  .hm .card:active .face {
+    transform: translate(4px, 4px);
+  }
+  .hm .end {
+    height: 130px;
+  }
+  .hm .sht {
+    left: auto;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 520px;
+    max-height: none;
+    border: 0;
+    border-left: 2.5px solid var(--edge);
+    border-radius: 30px 0 0 30px;
+    transform: translateX(105%);
+    padding: 8px 0;
+  }
+  .hm .grip {
+    display: none;
+  }
+  .hm .sht header {
+    padding: 34px 40px 18px;
+    position: relative;
+  }
+  .hm .sht header h3 {
+    font-size: 1.4rem;
+    margin-top: 8px;
+    padding-right: 50px;
+  }
+  .hm .sht ol {
+    padding: 0 40px 34px;
+  }
+  .hm .xb {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 26px;
+    right: 32px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2.5px solid var(--ink);
+    background: var(--card);
+    color: var(--ink);
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+}

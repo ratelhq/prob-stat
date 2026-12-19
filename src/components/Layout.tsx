@@ -64,6 +64,10 @@ export function Layout() {
     }
   }, [pathname])
 
+  /* The Accueil is his own page now: full width, no dock, no track. Every
+     other screen keeps the shell it had. */
+  if (pathname === '/') return <Home />
+
   const slug = pathname.match(/^\/chapitre\/([^/]+)/)?.[1] ?? '1'
   /* A written reading page: /chapitre/<chapter>/<num>-<k>. */
   const secMatch = pathname.match(/^\/chapitre\/(\d)\/(\d)-\d$/)
@@ -91,7 +95,7 @@ export function Layout() {
     '4-7': <Section47 />,
   }
   const course = section ? written[section] : pathname.startsWith('/cours') ? <Course /> : <ChapterPage slug={slug} />
-  const screens = [<Home />, course, <Exercices />, <Examens />]
+  const screens = [<div key="home" />, course, <Exercices />, <Examens />]
 
   return (
     <div className="app-shell relative flex flex-col">

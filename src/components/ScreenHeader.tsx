@@ -7,6 +7,13 @@ import { ThemeSwitch } from './ThemeSwitch'
 export function ScreenHeader({ children }: { children: ReactNode }) {
   return (
     <header className="sh">
+      {/* The way back to the Accueil, on every inner screen. */}
+      <a className="sh-home" href="/">
+        <span aria-hidden="true">←</span> Accueil
+      </a>
+      <span className="sh-sep" aria-hidden="true">
+        /
+      </span>
       {children}
       <ThemeSwitch />
     </header>
