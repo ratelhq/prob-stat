@@ -711,6 +711,9 @@
   padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   width: min(400px, calc(100% - 28px));
   height: calc(68px + 14px + env(safe-area-inset-bottom, 0px));
+  /* the tabs keep the height they had before the label fix: the dock's own
+     box never moved, and neither do the icons inside it */
+  align-items: start;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   z-index: 30;
