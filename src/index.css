@@ -750,6 +750,26 @@
   transition: none;
 }
 
+/* His disc, from his file: 46px, tinted, ten pixels up, riding seven pixels
+   in from the blob so it shows under the icon that has left the bar. */
+.disc {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--d-tint);
+  transition:
+    transform 0.6s cubic-bezier(0.3, 1.45, 0.5, 1),
+    opacity 0.3s;
+  pointer-events: none;
+}
+
+.disc.no-anim {
+  transition: none;
+}
+
 .tab {
   position: relative;
   z-index: 1;
