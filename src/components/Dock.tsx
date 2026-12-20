@@ -66,6 +66,9 @@ export function Dock({
   const [capIn, setCapIn] = useState(0)
   const hist = useRef<HTMLDivElement>(null)
   const scrubbing = useRef(false)
+  /* When the X closed the drawer on release, the click that may follow the
+     same gesture is ignored. */
+  const tapped = useRef(0)
   const blob = useRef<HTMLSpanElement>(null)
   const disc = useRef<HTMLSpanElement>(null)
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
@@ -333,7 +336,21 @@ export function Dock({
           type="button"
           className={`tab center${open ? ' open' : ''}`}
           ref={orb}
-          onClick={() => (open ? onClose() : onOpen())}
+          onClick={() => {
+            /* The click that follows a release is the same gesture: it must
+               not undo the close the release just did. */
+            if (performance.now() - tapped.current < 500) return
+            if (open) onClose()
+            else onOpen()
+          }}
+          /* The X closes on the release itself: a tap on a phone can end
+             without ever producing a click, and a layer that only hears
+             clicks is a layer that sometimes does not close. */
+          onPointerUp={() => {
+            if (!open) return
+            tapped.current = performance.now()
+            onClose()
+          }}
           aria-label="Sommaire"
           aria-expanded={open}
         >
@@ -404,6 +421,7 @@ export function Dock({
             <motion.div
               className="sheet-scrim"
               onClick={onClose}
+              onPointerUp={onClose}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
