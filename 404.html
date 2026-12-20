@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Reads the path back when 404.html handed the browser a deep link.
+      (function () {
+        var l = window.location;
+        if (l.search && l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })();
+    </script>
+    <title>Statistique Inférentielle — le cours, du début</title>
+    <meta
+      name="description"
+      content="Le cours de statistique inférentielle expliqué depuis le début, avec les exercices corrigés pas à pas et les sujets d'examen."
+    />
+    <script>
+      // Light is the default, whatever the phone or laptop is set to.
+      try {
+        var param = new URLSearchParams(window.location.search).get('theme')
+        var saved = localStorage.getItem('ps-theme')
+        document.documentElement.dataset.theme =
+          param === 'dark' || param === 'light' ? param : saved === 'dark' ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <script type="module" crossorigin src="/prob-stat/assets/index-B0w__PoQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/prob-stat/assets/index-CEsM6vk-.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
