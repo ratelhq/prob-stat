@@ -206,6 +206,19 @@ export function Dock({
     return best
   }
 
+  /* Escape closes the drawer, like any other layer. */
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation()
+        onClose()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
   /* His commit: the sheet closes, then the course screen opens. */
   const commit = () => {
     const target = sections[sel]
@@ -389,8 +402,14 @@ export function Dock({
             >
               <div className="sheet-head">
                 <h2>Sommaire</h2>
-                <span className="sheet-count">
-                  Ch. {sections[sel].chapterN} · {sel + 1} / {sections.length}
+                <span className="sheet-side">
+                  <span className="sheet-count">
+                    Ch. {sections[sel].chapterN} · {sel + 1} / {sections.length}
+                  </span>
+                  {/* On a phone the rail is not on screen, so the switch rides
+                      here: the drawer is the navigation, and the theme is part
+                      of it. */}
+                  {rail ? null : <ThemeSwitch />}
                 </span>
               </div>
 

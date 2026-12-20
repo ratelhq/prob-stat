@@ -988,7 +988,9 @@
     0 12px 40px rgba(0, 0, 0, 0.14),
     0 2px 8px rgba(0, 0, 0, 0.06);
   padding: 22px 10px 0;
-  z-index: 25;
+  /* Above every bar the shell can put on the screen: the drawer is the top
+     layer, never tucked under a header. */
+  z-index: 45;
   transform-origin: 50% 100%;
 }
 
@@ -1829,6 +1831,11 @@
 /* ------------------------------------------------- the sommaire, his new sheet */
 /* One bar per section on his bell curve, a caption under it, and a scrub
    selection. His geometry and timings; the dock's own palette. */
+.sheet-side {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 .sheet-head {
   display: flex;
   align-items: baseline;

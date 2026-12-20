@@ -118,15 +118,9 @@ export function Layout() {
           only the not-found page has none, so it keeps the floating one. */}
       {known(pathname) ? null : <ThemeSwitch />}
       {known(pathname) ? (
-        <>
-          {/* One bar for the whole site, owned here so no page can inset it
-              or carry one of its own. */}
-          <header className="sh">
-            <div id="sh-slot" className="sh-slot" />
-            <ThemeSwitch />
-          </header>
-          <div className="pg">{page}</div>
-        </>
+        /* No top bar: the drawer in the dock is the navigation, and the theme
+           switch lives there too. The page starts at the top of the screen. */
+        <div className="pg">{page}</div>
       ) : (
         <main>{page}</main>
       )}
