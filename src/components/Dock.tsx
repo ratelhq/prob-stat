@@ -65,6 +65,10 @@ export function Dock({
   const [liveActive, setLiveActive] = useState<number | null>(null)
   const [capIn, setCapIn] = useState(0)
   const hist = useRef<HTMLDivElement>(null)
+  /* On a phone the sheet has no X: it closes by being pulled down by its
+     head, which is also the one part of it that never scrolls. */
+  const sheetEl = useRef<HTMLDivElement>(null)
+  const pull = useRef<{ y: number; last: number; live: boolean }>({ y: 0, last: 0, live: false })
   const scrubbing = useRef(false)
   /* When the X closed the drawer on release, the click that may follow the
      same gesture is ignored. */
@@ -429,6 +433,7 @@ export function Dock({
             />
             <motion.div
               className="sheet"
+              ref={sheetEl}
               role="dialog"
               aria-label="Sommaire"
               initial={{ opacity: 0, y: 20, scale: 0.96 }}
@@ -436,7 +441,42 @@ export function Dock({
               exit={{ opacity: 0, y: 20, scale: 0.96 }}
               transition={{ duration: 0.4, ease: [0.34, 1.35, 0.5, 1] }}
             >
-              <div className="sheet-head">
+              <div
+                className="sheet-head"
+                onTouchStart={(e) => {
+                  const t = e.touches[0]
+                  if (!t) return
+                  pull.current = { y: t.clientY, last: t.clientY, live: true }
+                }}
+                onTouchMove={(e) => {
+                  const t = e.touches[0]
+                  if (!pull.current.live || !t || !sheetEl.current) return
+                  pull.current.last = t.clientY
+                  const dy = Math.max(0, t.clientY - pull.current.y)
+                  sheetEl.current.style.transition = 'none'
+                  sheetEl.current.style.transform = `translateY(${dy}px)`
+                }}
+                onTouchEnd={() => {
+                  if (!pull.current.live) return
+                  pull.current.live = false
+                  const el = sheetEl.current
+                  if (!el) return
+                  const dy = Math.max(0, pull.current.last - pull.current.y)
+                  el.style.transition = ''
+                  el.style.transform = ''
+                  /* Past 80px, or past a third of the sheet: it closes.
+                     Anything shorter springs back where it was. */
+                  if (dy > Math.min(80, el.getBoundingClientRect().height / 3)) onClose()
+                }}
+                onTouchCancel={() => {
+                  pull.current.live = false
+                  const el = sheetEl.current
+                  if (el) {
+                    el.style.transition = ''
+                    el.style.transform = ''
+                  }
+                }}
+              >
                 <h2>Sommaire</h2>
                 <span className="sheet-count">
                   Ch. {sections[sel].chapterN} · {sel + 1} / {sections.length}

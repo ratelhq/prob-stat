@@ -954,6 +954,20 @@
   transform: none;
 }
 
+/* His rule for the phone: there is no X. The sheet closes by being pulled
+   down by its head, or by a tap outside it. The computer keeps the X. */
+@media (max-width: 1023px) {
+  .center.open .sig {
+    opacity: 1;
+    transform: none;
+  }
+  .center.open .x1,
+  .center.open .x2 {
+    opacity: 0;
+    transform: scale(0.3) rotate(-90deg);
+  }
+}
+
 /* Text never runs into the dock: the page fades out above it. */
 .dock-fade {
   position: fixed;
