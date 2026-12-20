@@ -704,16 +704,11 @@
   position: fixed;
   left: 50%;
   transform: translateX(-50%);
-  /* anchored to the real bottom edge: the air under it is padding, so a
-     browser whose innerHeight grows (a phone's URL bar collapsing) can never
-     push the dock off the screen */
-  bottom: 0;
-  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  /* His bar, character for character: 68 px tall, 14 px of air under it,
+     the tabs stretched to the bar so an icon and its label both sit inside. */
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
   width: min(400px, calc(100% - 28px));
-  height: calc(68px + 14px + env(safe-area-inset-bottom, 0px));
-  /* the tabs keep the height they had before the label fix: the dock's own
-     box never moved, and neither do the icons inside it */
-  align-items: start;
+  height: 68px;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   z-index: 30;
@@ -752,6 +747,26 @@
 }
 
 .blob.no-anim {
+  transition: none;
+}
+
+/* His tinted disc: the marker under the icon that has been lifted out of the
+   bar, merged into it by the goo filter. */
+.disc {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--d-tint);
+  transition:
+    transform 0.6s cubic-bezier(0.3, 1.45, 0.5, 1),
+    opacity 0.3s;
+  pointer-events: none;
+}
+
+.disc.no-anim {
   transition: none;
 }
 

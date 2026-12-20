@@ -67,6 +67,7 @@ export function Dock({
   const hist = useRef<HTMLDivElement>(null)
   const scrubbing = useRef(false)
   const blob = useRef<HTMLSpanElement>(null)
+  const disc = useRef<HTMLSpanElement>(null)
   const tabs = useRef<Array<HTMLButtonElement | null>>([])
   const orb = useRef<HTMLButtonElement>(null)
   const rail = useRail()
@@ -113,6 +114,13 @@ export function Dock({
       mode.current = next
     }
     b.style.transform = rail ? `translateY(${x}px)` : `translateX(${x}px)`
+    /* His tinted marker rides the same spot, seven pixels in: the soft disc
+       under the icon that has been lifted out of the bar. */
+    const d = disc.current
+    if (d) {
+      d.style.transform = rail ? `translateY(${x + 7}px)` : `translateX(${x + 7}px)`
+      d.classList.toggle('no-anim', next === 'instant')
+    }
   }, [rail])
 
   const columnCentre = useCallback(
@@ -129,6 +137,13 @@ export function Dock({
     dock.isSheetOpen = () => open
     dock.setActive = setLiveActive
   }, [setBlob, columnCentre, open])
+
+  /* With the drawer open nothing in the bar is current, so the marker goes. */
+  useEffect(() => {
+    const d = disc.current
+    if (!d) return
+    d.style.opacity = open ? '0' : ''
+  }, [open])
 
   // The page changed: the blob re-seats on the tab that is now current.
   useEffect(() => {
@@ -272,6 +287,7 @@ export function Dock({
         <div className="shape">
           <span className="plate" />
           <span className="blob no-anim" ref={blob} />
+          <span className="disc no-anim" ref={disc} />
         </div>
 
         <button
@@ -402,14 +418,8 @@ export function Dock({
             >
               <div className="sheet-head">
                 <h2>Sommaire</h2>
-                <span className="sheet-side">
-                  <span className="sheet-count">
-                    Ch. {sections[sel].chapterN} · {sel + 1} / {sections.length}
-                  </span>
-                  {/* On a phone the rail is not on screen, so the switch rides
-                      here: the drawer is the navigation, and the theme is part
-                      of it. */}
-                  {rail ? null : <ThemeSwitch />}
+                <span className="sheet-count">
+                  Ch. {sections[sel].chapterN} · {sel + 1} / {sections.length}
                 </span>
               </div>
 
