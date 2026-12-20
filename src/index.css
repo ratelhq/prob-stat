@@ -1836,6 +1836,13 @@
   align-items: center;
   gap: 12px;
 }
+/* The switch is fixed to the top-right corner by default, because it was made
+   for the bar. In the drawer's head it is just a thing in a row. */
+.sheet-side .sw {
+  position: relative;
+  top: auto;
+  right: auto;
+}
 .sheet-head {
   display: flex;
   align-items: baseline;
